@@ -1,8 +1,8 @@
 {
-  "built_at": "2026-12-26T01:39:09.041Z",
+  "built_at": "2026-12-26T08:35:19.316Z",
   "source": "/workspace/a17/work/app",
   "out": "/workspace/a17/work/dist",
-  "version": "ac2b01e9b24e",
+  "version": "9772bf35e593",
   "html_bytes": 489043,
   "inline_script_bytes": 431273,
   "inline_style_bytes": 36448,
@@ -163,7 +163,13 @@
     "camera.js",
     "ocr.js"
   ],
-  "ocr_assets": "tesseract core/lang are loaded from cdn.jsdelivr.net at first OCR use (needs network once; the language model is then kept in IndexedDB). Not shipped, not precached.",
+  "ocr_assets": "The OCR engine and language data ship with the app as vendor-ocr-* files; nothing is fetched from a CDN at runtime. What the service worker warms after the first visit: the Arabic traineddata, the SIMD core, tesseract.min.js and worker.min.js. Shipped but NOT warmed (cached on first use, which is online by definition): vendor-ocr-eng.traineddata.gz and the non-SIMD core, vendor-ocr-core-lstm.wasm.js.",
+  "ocr_warm": [
+    "vendor-ocr-ara.traineddata.gz",
+    "vendor-ocr-core-simd-lstm.wasm.js",
+    "vendor-ocr-tesseract.min.js",
+    "vendor-ocr-worker.min.js"
+  ],
   "modules_inlined": [
     "i18n",
     "text",
