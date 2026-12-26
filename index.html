@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F6F2EA">
 <!-- Content-Security-Policy: no inline script can run unless the build put it there and
      hashed it. connect-src is limited to the provider endpoints the app can call. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net 'sha256-kwOy2dN1WMQmtgSPUxRfq77OoaV6BAmhzSOoZpzfALg='; style-src 'self' 'sha256-S7m0LOmr8l7//gHmLhg94oqzxDp5KR7AOB5JaDySEIo=' 'sha256-dB6rU8g5yPE8HlVfJmeO5SS8unCaJ669TSAdx2Dcgbk='; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://generativelanguage.googleapis.com https://api.groq.com https://api.openai.com; worker-src 'self' blob: https://cdn.jsdelivr.net; child-src 'self' blob:; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net 'sha256-d7H5bQuGEXVyE+DTRTtwfzh+7NFSXwUtP/tPGLHvVY4='; style-src 'self' 'sha256-S7m0LOmr8l7//gHmLhg94oqzxDp5KR7AOB5JaDySEIo=' 'sha256-dB6rU8g5yPE8HlVfJmeO5SS8unCaJ669TSAdx2Dcgbk='; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://generativelanguage.googleapis.com https://api.groq.com https://api.openai.com; worker-src 'self' blob: https://cdn.jsdelivr.net; child-src 'self' blob:; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
@@ -1115,6 +1115,23 @@ const STR = {
     'toast.copyFailed': 'تعذّر النسخ من المتصفح.',
     'toast.librarySaved': 'حُفظت في مكتبتي',
     'toast.allDone': 'تم تنزيل المخرجات الخمسة',
+    'lib.protectTitle': 'حماية مكتبتك',
+    'lib.deviceOnly': 'المكتبة محفوظة على هذا الجهاز فقط — لا توجد نسخة على أي خادم.',
+    'lib.persistGranted': 'المتصفح وافق على الاحتفاظ ببيانات التطبيق، فلا يحذفها عند نقص المساحة.',
+    'lib.persistAsk': 'لم يوافق المتصفح بعد على الاحتفاظ ببيانات التطبيق. اطلب الحماية الآن لمنع الحذف التلقائي.',
+    'lib.persistAskBtn': 'اطلب حماية التخزين',
+    'lib.persistUnsupported': 'هذا المتصفح لا يدعم طلب حماية التخزين. ثبّت التطبيق على الشاشة الرئيسية، وصدّر نسخة احتياطية كل فترة.',
+    'lib.persistIos': 'سفاري على آيفون يحذف بيانات الموقع بعد سبعة أيام بلا استخدام. ثبّت التطبيق من زر المشاركة ← «إضافة إلى الشاشة الرئيسية»، وصدّر نسخة احتياطية.',
+    'lib.installTitle': 'ثبّت التطبيق على الشاشة الرئيسية',
+    'lib.installBody': 'التثبيت يفتح التطبيق خارج المتصفح، ويقلّل احتمال أن يمسح النظام بياناته.',
+    'lib.installBtn': 'ثبّت التطبيق',
+    'lib.installIosBody': 'من سفاري: اضغط زر المشاركة ← «إضافة إلى الشاشة الرئيسية».',
+    'lib.backupAt': 'آخر نسخة احتياطية: {when}',
+    'lib.backupNever': 'آخر نسخة احتياطية: لم تُصدَّر بعد',
+    'lib.backupNow': 'صدّر نسخة احتياطية الآن',
+    'values.deleteRow': 'احذف هذا السطر',
+    'values.deleted': 'حُذف السطر من الجدول.',
+    'values.inferredBadge': 'مستنتج',
     'unit.section': ['لا أقسام', 'قسم واحد', 'قسمان', '{n} أقسام', '{n} قسمًا'],
     'unit.char': ['لا أحرف', 'حرف واحد', 'حرفان', '{n} أحرف', '{n} حرفًا'],
     'unit.question': ['لا أسئلة', 'سؤال واحد', 'سؤالان', '{n} أسئلة', '{n} سؤالًا'],
@@ -1312,6 +1329,23 @@ const STR = {
     'toast.copyFailed': 'The browser refused the copy.',
     'toast.librarySaved': 'Saved to your library',
     'toast.allDone': 'All five outputs downloaded',
+    'lib.protectTitle': 'Protecting your library',
+    'lib.deviceOnly': 'The library is stored on this device only — there is no copy on a server.',
+    'lib.persistGranted': 'The browser agreed to keep this app’s data, so it will not clear it when space runs low.',
+    'lib.persistAsk': 'The browser has not agreed to keep this app’s data yet. Ask for protection now to stop automatic cleanup.',
+    'lib.persistAskBtn': 'Ask for storage protection',
+    'lib.persistUnsupported': 'This browser cannot be asked for storage protection. Install the app to the home screen, and export a backup from time to time.',
+    'lib.persistIos': 'Safari on iPhone deletes a site’s data after seven days without a visit. Install the app from Share → “Add to Home Screen”, and export a backup.',
+    'lib.installTitle': 'Install the app on your home screen',
+    'lib.installBody': 'Installing opens the app outside the browser and makes it less likely the system clears its data.',
+    'lib.installBtn': 'Install the app',
+    'lib.installIosBody': 'In Safari: tap Share → “Add to Home Screen”.',
+    'lib.backupAt': 'Last backup: {when}',
+    'lib.backupNever': 'Last backup: none yet',
+    'lib.backupNow': 'Export a backup now',
+    'values.deleteRow': 'Delete this row',
+    'values.deleted': 'Row removed from the table.',
+    'values.inferredBadge': 'inferred',
     'unit.section': ['0 sections', '1 section', '2 sections', '{n} sections', '{n} sections'],
     'unit.char': ['0 characters', '1 character', '2 characters', '{n} characters', '{n} characters'],
     'unit.question': ['0 questions', '1 question', '2 questions', '{n} questions', '{n} questions'],
@@ -1420,11 +1454,45 @@ const CLOSERS = '"\u00BB\u201D\u2019)]}';
 // free of the word it belongs to. Both break sentence splitting, so repair the
 // text first: a stray space before a terminator is dropped, and a terminator
 // glued to a letter gets the space it lost. Decimals (36.5) are left alone.
-function repairTerminators(text) {
+function repairTerminators(text, opts = {}) {
+  // arabicOnly: a PDF reconstruction loses the space between a full stop and
+  // the Arabic word that follows it, but a Latin abbreviation keeps its dots
+  // ("e.g.", "S.C.U", "Dr."). On extraction output only the Arabic side is
+  // repaired, so no abbreviation is ever rewritten.
+  const next = opts.arabicOnly ? '(?=[\u0600-\u06FF])' : '(?=[^\d\s])';
   return String(text)
     .replace(/[ \t\u00A0]+([.!?\u061F\u2026\u06D4])/g, '$1')
-    .replace(/([^\d\s])([.!?\u061F\u2026\u06D4])(?=[^\d\s])/g, '$1$2 ')
-    .replace(/([\d])([.!?\u061F\u2026\u06D4])(?=[^\d\s])/g, '$1$2 ');
+    .replace(new RegExp('([^\d\s])([.!?\u061F\u2026\u06D4])' + next, 'g'), '$1$2 ')
+    .replace(new RegExp('([\d])([.!?\u061F\u2026\u06D4])' + next, 'g'), '$1$2 ');
+}
+
+// A producer that leaves neither a space glyph nor a gap fuses two words into
+// one token ("الفحص الطبيللدم", "تناولالفول"). No rule splits every fused token
+// safely, so the document is its own dictionary, exactly as it is for lam-alef:
+// a token is split only when both halves are used as words of their own at
+// least twice in the same text, and the fused token itself is not.
+function repairGluedWords(text) {
+  const src = String(text);
+  const words = src.match(/[ء-ي]{6,}/g) || [];
+  if (!words.length) return src;
+  const seen = new Map();
+  for (const w of src.match(/[ء-ي]+/g) || []) seen.set(w, (seen.get(w) || 0) + 1);
+  const cache = new Map();
+  return repairScriptBoundaries(src).replace(/[ء-ي]+/g, (word) => {
+    if (cache.has(word)) return cache.get(word);
+    let out = word;
+    if (word.length >= 8 && (seen.get(word) || 0) <= 1) {
+      for (let i = 3; i <= word.length - 3; i++) {
+        const a = word.slice(0, i);
+        const b = word.slice(i);
+        if ((seen.get(a) || 0) < 2 || (seen.get(b) || 0) < 2) continue;
+        out = a + ' ' + b;
+        break;
+      }
+    }
+    cache.set(word, out);
+    return out;
+  });
 }
 
 function splitSentences(text) {
@@ -1507,8 +1575,18 @@ function sectionize(blocks, target = 4800) {
   return sections.length ? sections : [[]];
 }
 
+// A Latin letter and an Arabic letter are never letters of the same word: a
+// producer that draws a line break without a space (a DOCX list item with a
+// nested list, a PDF line whose gap was too small) fuses them. No dictionary is
+// needed for this boundary, so it is repaired everywhere, not only in PDF text.
+function repairScriptBoundaries(text) {
+  return String(text)
+    .replace(/([A-Za-z])([\u0621-\u064A])/g, '$1 $2')
+    .replace(/([\u0621-\u064A])([A-Za-z])/g, '$1 $2');
+}
+
 function blocksToText(blocks) {
-  return blocks.map((b) => b.text).join('\n\n');
+  return repairScriptBoundaries(blocks.map((b) => b.text).join('\n\n'));
 }
 
 function shorten(s, max) {
@@ -1951,6 +2029,13 @@ const DEF_PATTERNS = [
   /^(?<term>[A-Z][^،؛:.!?]{2,60}?)\s+(?:is|are|means|refers to)\s+(?<def>.{8,})$/i
 ];
 
+// The definite article is not part of a term's identity: «الثلاسيميا» and
+// «ثلاسيميا» are one entry, and «الأنيميا» is not a second entry beside
+// «الأنيميا المنجلية».
+function termKey(t) {
+  return normalizeAr(t).replace(/^ال/, '').replace(/\s+/g, ' ').trim();
+}
+
 function extractGlossary(blocks, limit = 24) {
   const rows = [];
   const seen = new Set();
@@ -1973,8 +2058,17 @@ function extractGlossary(blocks, limit = 24) {
         if (!/^ال/.test(term) && termToks.length > 2) continue;
         if (!/^ال/.test(term) && s.indexOf(':') !== -1) continue;
         if (!def || def.split(/\s+/).length < 3) continue;
-        const key = normalizeAr(term);
+        const key = termKey(term);
         if (seen.has(key)) continue;
+        // one entry per concept: a term that is the head of an entry already
+        // taken (or that already contains one) is the same entry, not a second
+        // one with a different title.
+        let duplicate = false;
+        for (const r of rows) {
+          const other = termKey(r.term);
+          if (other.indexOf(key) === 0 || key.indexOf(other) === 0) { duplicate = true; break; }
+        }
+        if (duplicate) continue;
         seen.add(key);
         rows.push({ term, definition: def, heading });
         break;
@@ -2020,6 +2114,28 @@ function clauseAround(sentence, start, end) {
 // A lecture often writes the number without its unit («الحرارة 36.5»، «النبض
 // 60-100»). When the sentence names the measurement, the unit is inferred from
 // it and flagged, so the table never puts words in the lecture's mouth.
+//
+// A row is a measurement, not a number that happens to be in the text. A list
+// item («5-تجنب المشاكل الاجتماعية») is a step number, a bare single number is
+// not a measurement, and the unit has to come from the closed list above — the
+// nearest word in the sentence is not a unit.
+const LIST_START = /^[\s(\[]*(?:[-*•·–—]\s*)?(?:\d{1,3}|[٠-٩]{1,3})[)\].,:\-–—]\s*\S/;
+const LIST_AFTER_NUMBER = /^[\s]*[)\].,:\-–—]/;
+
+function isListSentence(s) {
+  const t = String(s).trim();
+  if (!t) return true;
+  if (/^[-*•·–—]\s+/.test(t)) return true;
+  return LIST_START.test(t);
+}
+
+// A measurement is written inside a sentence that says what is measured. A
+// fragment, a heading or a label is not a sentence.
+function isFullSentence(s) {
+  const t = String(s).trim();
+  if (t.length < 35) return false;
+  return t.split(/\s+/).filter(Boolean).length >= 6;
+}
 const UNIT_HINTS = [
   { re: /(درجة\s+الحرارة|الحرارة|حرارة)/, unit: 'درجة مئوية' },
   { re: /(معدل\s+النبض|النبضات|نبضات|النبض)/, unit: 'نبضة في الدقيقة' },
@@ -2054,6 +2170,7 @@ function extractValues(blocks, limit = 40) {
     if (b.type !== 'p') { heading = b.text; continue; }
     for (const raw of splitSentences(b.text)) {
       const s = raw.trim();
+      if (!isFullSentence(s) || isListSentence(s)) continue;
       const found = [];
       let m;
       const bp = new RegExp(BP_RE.source, 'g');
@@ -2075,9 +2192,16 @@ function extractValues(blocks, limit = 40) {
           const start = m.index;
           const end = m.index + m[0].length;
           if (found.some((f) => start < f.end && end > f.start)) continue;
-          const after = s[end] || '';
-          const isListNumber = start === 0 && /[.)]/.test(after);
-          if (isListNumber) continue;
+          const after = s.slice(end, end + 3);
+          // a list marker in front of the number, or right behind it, means the
+          // number numbers a step and measures nothing
+          if (start === 0 && LIST_AFTER_NUMBER.test(after)) continue;
+          if (/[)\].:\-–—]\s*$/.test(s.slice(Math.max(0, start - 3), start))) continue;
+          // a single bare number is never a row: it is a row only inside a
+          // range, or when a unit follows it directly
+          const range = /[-–—]|إلى|to/.test(m[0]);
+          const unitAfter = UNIT_ONLY.test(s.slice(end, end + 26));
+          if (!range && !unitAfter) continue;
           // the unit comes from the clause the number sits in, so «النبل 60-100،
           // والتنفس 12-20» does not give both numbers the pulse unit
           const unit = inferUnit(clauseAround(s, start, end)) || hintUnit;
@@ -2106,7 +2230,7 @@ function extractValues(blocks, limit = 40) {
   return rows.slice(0, limit);
 }
 
-return { toArabicDigits, fmtNum, countOf, stripTashkeel, normalizeAr, tokenize, AR_STOP, contentTokens, repairTerminators, splitSentences, splitParagraphs, stripMarkdown, sectionize, blocksToText, shorten, mapLabel, firstLine, keyTerms, scoreSentences, groupByHeadings, isoDate, esc, medianOf, numberingDepth, isJunkLine, toArabicDigitsWords, looksLikeHeading, blocksFromPlainText, blocksFromLines, idfAcross, scoreTfidf, mmrPick, isNearDuplicate, trimClause, tokenSpans, extractGlossary, extractValues };
+return { toArabicDigits, fmtNum, countOf, stripTashkeel, normalizeAr, tokenize, AR_STOP, contentTokens, repairTerminators, repairGluedWords, splitSentences, splitParagraphs, stripMarkdown, sectionize, repairScriptBoundaries, blocksToText, shorten, mapLabel, firstLine, keyTerms, scoreSentences, groupByHeadings, isoDate, esc, medianOf, numberingDepth, isJunkLine, toArabicDigitsWords, looksLikeHeading, blocksFromPlainText, blocksFromLines, idfAcross, scoreTfidf, mmrPick, isNearDuplicate, trimClause, tokenSpans, extractGlossary, extractValues };
 })();
 
 /* ---- bidi.js ---- */
@@ -2246,6 +2370,11 @@ const { stripMarkdown } = __a17mods['text'];
 const { sectionize } = __a17mods['text'];
 const { blocksToText } = __a17mods['text'];
 const { firstLine } = __a17mods['text'];
+const { repairTerminators } = __a17mods['text'];
+const { repairGluedWords } = __a17mods['text'];
+const { repairScriptBoundaries } = __a17mods['text'];
+const { numberingDepth } = __a17mods['text'];
+const { isJunkLine } = __a17mods['text'];
 const { decompose } = __a17mods['bidi'];
 const { reverseVisual } = __a17mods['bidi'];
 const { mirrorText } = __a17mods['bidi'];
@@ -2375,6 +2504,13 @@ function foldOverlaps(items) {
     if (used.has(i)) continue;
     const a = items[i];
     if (a.str.indexOf(' ') === -1) { out.push(a); continue; }
+    // An item that is nothing but spaces is a space glyph, not a container.
+    // Word and LibreOffice draw one wide space item across a whole line (324
+    // points in a measured lecture); treating it as a container injects every
+    // word inside its range into its gaps, and because those words are already
+    // on the line the phrase is emitted twice (four whole phrases repeated
+    // verbatim). A container must have words of its own around its gaps.
+    if (!a.str.trim()) { out.push(a); continue; }
     const inner = [];
     for (let j = 0; j < items.length; j++) {
       if (j === i || used.has(j)) continue;
@@ -2475,6 +2611,7 @@ function orderRtl(items, reverseChars) {
   const pieces = [];
   let prevLeft = null;
   let prevH = 10;
+  let prevCls = null;
   let i = 0;
   while (i < seq.length) {
     let j = i;
@@ -2508,9 +2645,14 @@ function orderRtl(items, reverseChars) {
       left = groupLeft(group);
       right = Math.max.apply(null, group.map((g) => g.x + g.w));
     }
-    pieces.push({ text, gap: !explicit && prevLeft !== null && prevLeft - right > Math.max(1.2, 0.18 * Math.min(prevH, groupH)) });
+    // An Arabic word and a Latin word are never one word: when the producer
+    // draws them touching ("G6PDینتج", "Salbutamol4-2يستخدم") the boundary is
+    // still a word boundary.
+    const bridge = prevCls !== null && prevCls !== 'N' && cls[i] !== 'N' && ((prevCls === 'L') !== (cls[i] === 'L'));
+    pieces.push({ text, gap: bridge || (!explicit && prevLeft !== null && prevLeft - right > Math.max(1.2, 0.18 * Math.min(prevH, groupH))) });
     if (left !== null) prevLeft = left;
     prevH = groupH;
+    prevCls = cls[i];
     i = j;
   }
   return joinPieces(pieces);
@@ -2534,6 +2676,7 @@ function orderLtr(items) {
   const pieces = [];
   let end = null;
   let prevH = 10;
+  let prevCls = null;
   let i = 0;
   while (i < seq.length) {
     let j = i;
@@ -2552,9 +2695,11 @@ function orderLtr(items) {
       const right = Math.max.apply(null, group.map((g) => g.x + g.w));
       const edge = groupLeft(group);
       // the run is read from its right end, but the space before it sits at its left edge
-      pieces.push({ text, gap: end !== null && edge !== null && edge - end > Math.max(1.2, 0.18 * Math.min(prevH, groupH)) });
+      const bridge = prevCls === 'O';
+      pieces.push({ text, gap: bridge || (end !== null && edge !== null && edge - end > Math.max(1.2, 0.18 * Math.min(prevH, groupH))) });
       end = right;
       prevH = groupH;
+      prevCls = 'A';
       i = j;
       continue;
     }
@@ -2562,8 +2707,10 @@ function orderLtr(items) {
       const text = decompose(it.str);
       if (!text) continue;
       if (it.w >= 0.5) {
-        pieces.push({ text, gap: end !== null && it.x - end > Math.max(1.2, 0.18 * Math.min(prevH, it.h || 10)) });
+        const bridge = prevCls === 'A';
+        pieces.push({ text, gap: bridge || (end !== null && it.x - end > Math.max(1.2, 0.18 * Math.min(prevH, it.h || 10))) });
         end = it.x + it.w;
+        prevCls = 'O';
       } else {
         pieces.push({ text });
       }
@@ -2653,6 +2800,22 @@ function pageItemsToText(items, pageNo) {
     out.push({ text: list[0].t, y: line.y, h: line.h, page: pageNo || 0 });
   }
 
+  // A producer that draws the full stop at the visual left edge of a line puts
+  // it at the start of the reconstructed line (".الإصابة مدى الحياة"). The
+  // terminator belongs to the end of the line above it.
+  const TERM_ONLY = /^([.!?\u061F\u2026\u06D4]+)\s*/;
+  for (let i = 1; i < out.length; i++) {
+    const m = TERM_ONLY.exec(out[i].text);
+    if (!m) continue;
+    const prev = out[i - 1];
+    if (!prev.text) continue;
+    // the line above already carries a full stop: this one is the same mark
+    // drawn twice, not a second sentence
+    if (!/[.!?\u061F\u2026\u06D4]$/.test(prev.text)) prev.text = prev.text.replace(/\s+$/, '') + m[1];
+    out[i].text = out[i].text.slice(m[0].length);
+  }
+  for (let i = out.length - 1; i >= 0; i--) if (!out[i].text) out.splice(i, 1);
+
   let text = '';
   for (let i = 0; i < out.length; i++) {
     if (i > 0) {
@@ -2694,6 +2857,41 @@ async function runOcr(file, pages, onStatus, signal) {
   }
 }
 
+// The OCR pass over a whole file can run for minutes on a phone. It reports the
+// page it is on through the caller's onStatus, and it can be stopped: these two
+// events are how the shell knows to show a cancel control while it runs, so a
+// long read is never a page the student cannot get out of.
+let ocrJob = null;
+
+function emitExtract(name, detail) {
+  try {
+    if (typeof document !== 'undefined' && document.dispatchEvent && typeof CustomEvent === 'function') {
+      document.dispatchEvent(new CustomEvent(name, { detail: detail || {} }));
+    }
+  } catch (e) { /* a listener that throws must not stop the extraction */ }
+}
+
+function beginOcrJob(pages) {
+  ocrJob = typeof AbortController === 'function' ? new AbortController() : null;
+  emitExtract('a17:ocr-start', { pages });
+  return ocrJob ? ocrJob.signal : undefined;
+}
+
+function endOcrJob(detail) {
+  ocrJob = null;
+  emitExtract('a17:ocr-end', detail || {});
+}
+
+function cancelExtraction() {
+  if (!ocrJob) return false;
+  try { ocrJob.abort(); } catch (e) { /* already finished */ }
+  return true;
+}
+
+if (typeof document !== 'undefined' && document.addEventListener) {
+  document.addEventListener('a17:cancel-extraction', () => { cancelExtraction(); });
+}
+
 // A text layer can be present and still be nonsense: a font whose glyphs map to
 // the wrong characters gives letters that never appear in Arabic (the \u063B and
 // \u063C shapes) and almost none of the words every Arabic text uses. Both
@@ -2719,15 +2917,29 @@ function textLooksBroken(text) {
   if (arabic < 200) return false;
   const toks = str.split(/\s+/).filter(Boolean);
   if (toks.length < 50) return false;
-  let common = 0;
+  // The rare-letter share is the measurement that does not depend on the kind of
+  // document: a font whose glyphs map to the wrong characters produces letters
+  // Arabic does not use, in any file.
+  if (rare / Math.max(1, arabic) > RARE_LETTER_LIMIT) return true;
+  // The function-word share only means something for a document that is mostly
+  // Arabic prose. A terminology sheet, a glossary or a bilingual handout carries
+  // its Latin terms beside the Arabic by design — half its words are English, so
+  // the Arabic function words are naturally few and the ratio says nothing.
+  const latin = (str.match(/[A-Za-z]/g) || []).length;
+  if (latin > (arabic + latin) * 0.25) return false;
+  const arabicToks = [];
   for (const raw of toks) {
     const t = raw.replace(/[^\u0600-\u06FF]/g, '');
-    if (t && COMMON_AR.has(t)) common++;
+    if (t) arabicToks.push(t);
   }
-  return rare / Math.max(1, arabic) > RARE_LETTER_LIMIT || common / toks.length < FUNCTION_WORD_FLOOR;
+  // Too few Arabic words to judge the words themselves.
+  if (arabicToks.length < 50) return false;
+  let common = 0;
+  for (const t of arabicToks) if (COMMON_AR.has(t)) common++;
+  return common / arabicToks.length < FUNCTION_WORD_FLOOR;
 }
 
-async function extractPdf(file, onStatus) {
+async function extractPdf(file, onStatus, signal) {
   const lib = window.pdfjsLib;
   if (!lib) throw new ExtractError('err.read');
   // The worker URL cannot come from the module's own URL: the shipped build
@@ -2774,41 +2986,133 @@ async function extractPdf(file, onStatus) {
     }
     page.cleanup();
   }
+
+  // A file that is nothing but pictures of pages has no text layer to show, so
+  // here OCR is not a repair for bad text: it is the only way to a lecture at
+  // all. It runs once, over every page, with the caller's page progress and a
+  // cancel. If it cannot run — the engine is not cached on this device yet, the
+  // phone is offline, the reader stopped it — the file is still handed back
+  // instead of thrown away: the pane opens on it and «اقرأه صور» is there to
+  // try again. A dead end is the one outcome this shape must never get, because
+  // a photographed handout is the file students upload most.
+  // "Nothing but pictures" has to include the file that carries one line of
+  // furniture: a stamped header, a channel name, a page number. 103 characters
+  // over 37 pages is not a document either, it is a scan with a watermark, and
+  // the all-image rule alone would let it through as a lecture of 103 letters.
+  const rawChars = chunks.join('').replace(/\s/g, '').length;
+  const mostlyImages = pages > 0 && sparsePages.length >= Math.ceil(pages * 0.8);
+  const tooLittleText = pages > 0 && rawChars < 60 * pages;
+  if (pages > 0 && (sparsePages.length === pages || (mostlyImages && tooLittleText))) {
+    const jobSignal = signal || beginOcrJob(pages);
+    const ocr = await runOcr(file, null, onStatus, jobSignal);
+    const ocrText = cleanText((ocr && ocr.text) || '');
+    const ocrChars = ocrText.replace(/\s/g, '').length;
+    if (ocr && !ocr.error && ocrChars >= 60 && !textLooksBroken(ocrText)) {
+      endOcrJob({ ok: true, pages });
+      const unread = (ocr.pages || []).filter((pg) => pg.confidence != null && pg.confidence < 50).map((pg) => pg.page);
+      const ocrLines = [];
+      for (const pg of ocr.pages || []) {
+        for (const line of String(pg.text || '').split('\n')) {
+          const t = line.trim();
+          if (t) ocrLines.push({ text: t, h: 0, page: pg.page });
+        }
+      }
+      return {
+        text: ocrText,
+        pages,
+        lines: [{ text: ocrText, h: 0, page: 1 }],
+        ocr: {
+          used: true,
+          empty: !!ocr.empty,
+          langs: ocr.langs,
+          unreadPages: unread,
+          review: true,
+          pagesRead: (ocr.pages || []).length,
+          chars: ocrText.length,
+          wholeFile: true
+        },
+        titleMode: 'ocr',
+        titleHints: { repeated: repeatedKeys(ocrLines, pages), page1Largest: '' }
+      };
+    }
+    const reason = (ocr && ocr.error) || (ocrChars < 60 ? 'ocr.empty' : 'ocr.unreadable');
+    endOcrJob({ ok: false, reason, cancelled: reason === 'ocr.cancelled' });
+    emitExtract('a17:ocr-pending', { pages, reason });
+    return {
+      text: '',
+      pages,
+      lines: [],
+      ocrPending: true,
+      titleMode: 'ocr',
+      ocr: { used: false, pending: true, reason, pages, langs: (ocr && ocr.langs) || null }
+    };
+  }
+
   if (sparsePages.length && sparsePages.length < pages) {
     const ocr = await runOcr(file, sparsePages, onStatus);
     if (ocr && !ocr.error && ocr.text) {
       const t = cleanText(ocr.text);
       if (t) chunks.push(t);
+    } else if (ocr && ocr.error && chunks.join('').replace(/\s/g, '').length < 60 * pages) {
+      // The image pages were most of the file and the read did not run: hand
+      // back a pane the student can press, not a hundred characters of header.
+      emitExtract('a17:ocr-pending', { pages, reason: ocr.error });
+      return {
+        text: '',
+        pages,
+        lines: [],
+        ocrPending: true,
+        titleMode: 'ocr',
+        ocr: { used: false, pending: true, reason: ocr.error, pages, langs: (ocr && ocr.langs) || null }
+      };
     }
   }
 
   const keptLines = stripChromeLines(allLines, pages);
   const rawText = cleanText(keptLines.length ? linesToText(keptLines) : chunks.join('\n\n'));
-  const text = repairLamAlefByDocument(rawText);
+  // The reconstruction can leave a full stop glued to the word after it; the
+  // same repair the sentence splitter uses belongs here, on the text the rest
+  // of the app reads.
+  const text = repairTerminators(repairGluedWords(repairLamAlefByDocument(rawText)), { arabicOnly: true });
   if (text.replace(/\s/g, '').length < 60) {
     throw new ExtractError('err.pdfScanned');
   }
   if (textLooksBroken(text)) {
     // The text layer is there but it is not Arabic. Read the pages as images
     // when the OCR module is present; never hand nonsense to the generator.
-    const ocr = await runOcr(file, null, onStatus);
+    const jobSignal = signal || beginOcrJob(pages);
+    const ocr = await runOcr(file, null, onStatus, jobSignal);
     const ocrText = cleanText((ocr && ocr.text) || '');
     if (ocr && ocr.error) {
+      endOcrJob({ ok: false, reason: ocr.error, cancelled: ocr.error === 'ocr.cancelled' });
       // no engine cached yet, no module, or the read failed: refuse honestly
       throw new ExtractError(ocr.error === 'ocr.cancelled' ? 'ocr.cancelled' : 'err.pdfScanned');
     }
     if (!ocrText || textLooksBroken(ocrText) || ocrText.replace(/\s/g, '').length < 60) {
+      endOcrJob({ ok: false, reason: 'ocr.empty' });
       throw new ExtractError('err.pdfScanned');
     }
+    endOcrJob({ ok: true, pages });
     const unread = (ocr.pages || []).filter((pg) => pg.confidence != null && pg.confidence < 50).map((pg) => pg.page);
     return {
       text: ocrText,
       pages,
       lines: [{ text: ocrText, h: 0, page: 1 }],
-      ocr: { used: true, empty: !!ocr.empty, langs: ocr.langs, unreadPages: unread, review: true }
+      ocr: { used: true, empty: !!ocr.empty, langs: ocr.langs, unreadPages: unread, review: true },
+      titleMode: 'ocr'
     };
   }
-  return { text, pages, lines: keptLines.map((l) => ({ text: l.text, h: l.h, page: l.page })) };
+  // What the page layout proves about the file's structure, for the heading
+  // detector and for the title: the lines that repeat on page after page (never
+  // structure), and the largest line of page one.
+  const repeated = repeatedKeys(keptLines, pages);
+  const body = bodyHeightOf(keptLines);
+  return {
+    text,
+    pages,
+    lines: keptLines.map((l) => ({ text: l.text, h: l.h, page: l.page })),
+    titleHints: { repeated, page1Largest: largestLabelOnPage(keptLines, 1, body) }
+  };
 }
 
 // Running headers, footers, page numbers and the repeated furniture of a
@@ -2970,43 +3274,319 @@ function cleanupBlocks(blocks, opts) {
   return { blocks: out, stats };
 }
 
-// PDF blocks from the lines, using the height each line was drawn at: the body
-// height is the most common line height in the file, and anything clearly
-// taller is a heading. A PDF carries no <h1>, only a font size, so this is the
-// only signal a printed document gives about its structure.
-function pdfBlocksFromLines(lines) {
-  const list = (lines || []).filter((l) => l && l.text && String(l.text).trim());
-  if (!list.length) return [];
+// ---------- structure: what is a heading, and what titles the file ----------
+// One rule serves a printed page, a Word file and a slide deck. A source that
+// states its structure (an <h1>, a slide's title placeholder) is believed
+// directly; everything else is decided from the line itself, the type size
+// where the format records one, and where the line sits on the page. A PDF text
+// layer carries no bold flag and a DOCX carries no font size, so each rule uses
+// only what its source can prove.
+const SENT_END = /[.!?\u061F\u2026]$/;
+const CLAUSE_PUNCT = /[\u060C\u061B,;]/;
+// A section word at the start of a short line opens a section.
+const HEAD_HINT = /^(?:ال)?(?:فصل|باب|وحدة|محاضرة|درس|مقدمة|خاتمة|ملخص|خلاصة|مراجع|أهداف|خطوات|مضاعفات|أسباب|علامات|أعراض|علاج|تشخيص|وقاية|تعريف|مخطط|جدول|ملاحظات|تمارين|أسئلة|chapter|unit|book|module|lecture|lesson|section|part|introduction|conclusion|summary|outline|objectives|key points|steps|causes|signs|symptoms|treatment|diagnosis|definition|overview|review|references)(?=\s|$|[:\u060C\u061B.)])/i;
+// The name of a department, a faculty or a hospital on a printed page is the
+// page's furniture, not the lecture: it titles nothing. This is the line the
+// real lecture was named after.
+const FURNITURE = /^(?:قسم|كلية|جامعة|معهد|وزارة|إدارة|هيئة|مستشفى|شعبة|إعداد|أستاذ|دكتور|faculty|university|department|college|ministry|hospital|prepared by|lecturer)(?=\s|$|[:\u060C\u061B])/i;
+// The same words anywhere in a line: a header band that the page reader glued
+// to the title under it is still a header.
+const FURNITURE_IN = /(?:^|\s)(?:قسم|كلية|جامعة|معهد|وزارة|إدارة|هيئة|مستشفى|faculty|university|department|college|ministry|hospital)(?=\s|$|[:\u060C\u061B])/i;
+// Letters glued into one run («تمريضالباطني») come from a broken producer, not
+// from a writer: a line carrying one is never a label and never a title.
+const GLUED_RUN = /[\u0621-\u064A\u0640]{16,}/;
+
+function lineKey(s) {
+  return String(s == null ? '' : s).replace(/[\s\u00A0\u0640]+/g, ' ').trim();
+}
+
+// "1." -> 1, "1.1" -> 2, and the same outline when a producer draws the number
+// after the words it belongs to ("خطوات الفحص 1.1"), which Arabic right-to-left
+// exports do. The writer's outline is the strongest structure a file carries,
+// because it does not depend on a font size the file may not report.
+function outlineDepth(text) {
+  const t = String(text == null ? '' : text).trim();
+  const lead = numberingDepth(t);
+  if (lead) return lead;
+  const multi = /(?:^|\s)(\d+(?:\.\d+)+)\.?$/.exec(t);
+  if (multi) return multi[1].split('.').length;
+  if (/(?:^|\s)\d+\.$/.test(t)) return 1;
+  return 0;
+}
+
+// A line that comes back on page after page is furniture, not structure: it must
+// never become a heading and never become the title. This is the repetition
+// signal stripChromeLines already uses, kept separate and at a lower threshold,
+// because a two-page handout never reaches the count that removes text and its
+// department header would otherwise title the lecture.
+function repeatedKeys(lines, pageCount) {
+  const seen = new Map();
+  for (const l of lines || []) {
+    const k = lineKey(l && l.text);
+    if (!k || k.length > 70) continue;
+    if (!seen.has(k)) seen.set(k, new Set());
+    seen.get(k).add(l.page == null ? 0 : l.page);
+  }
+  const need = Math.max(2, Math.ceil((pageCount || 1) * 0.5));
+  const out = new Set();
+  for (const [k, pages] of seen) if (pages.size >= need) out.add(k);
+  return out;
+}
+
+// The body size of a document: the line height used by the most lines.
+function bodyHeightOf(lines) {
   const counts = new Map();
-  for (const l of list) {
-    const h = Math.round((l.h || 0) * 2) / 2;
+  for (const l of lines || []) {
+    const h = Math.round(((l && l.h) || 0) * 2) / 2;
     if (h > 0) counts.set(h, (counts.get(h) || 0) + 1);
   }
   let body = 0;
   let best = -1;
   for (const [h, n] of counts) {
-    if (n > best || (n === best && h < body)) {
-      best = n;
-      body = h;
-    }
+    if (n > best || (n === best && h < body)) { best = n; body = h; }
   }
+  return body;
+}
+
+// The largest label on a page: the line a reader sees as that page's title.
+function largestLabelOnPage(lines, page, body) {
+  let best = null;
+  for (const l of lines || []) {
+    if ((l.page == null ? 0 : l.page) !== page) continue;
+    const t = lineKey(l.text);
+    if (!t || t.length > 120 || SENT_END.test(t) || GLUED_RUN.test(t) || FURNITURE.test(t)) continue;
+    if (!/[\u0621-\u064A]|[A-Za-z]/.test(t)) continue;
+    if (!best || (l.h || 0) > (best.h || 0)) best = { text: t, h: l.h || 0 };
+  }
+  if (!best) return '';
+  // A title is set larger than the body; a header line is not.
+  if (body > 0 && best.h < body * 1.15) return '';
+  return best.text;
+}
+
+function isLabelText(text) {
+  const t = lineKey(text);
+  if (t.length < 3 || t.length > 90) return false;
+  // A trailing outline number ("خطوات الفحص 1.1") ends in a dot that is not the
+  // end of a sentence: judge the words before it.
+  const core = t.replace(/\s*\d+(?:\.\d+)*\.?$/, '');
+  if (SENT_END.test(core)) return false;
+  if (!/[\u0621-\u064A]|[A-Za-z]/.test(t)) return false;
+  return true;
+}
+
+// The decision. `ev` carries only what the source can prove:
+//   sizeRatio   this line's height over the document's body height (PDF)
+//   bold        the paragraph is set in bold (DOCX <strong>, PPTX b="1")
+//   firstOnPage the first real line of its page or slide
+//   pageLines   how many lines that page carries (a slide has few)
+//   repeated    the line comes back on most pages
+//   introduces  something longer follows it
+function headingType(text, ev) {
+  const t = lineKey(text);
+  const e = ev || {};
+  const say = (type, why) => { if (e.report) e.report.why = why; return type; };
+  if (!isLabelText(t)) return '';
+  // A line that opens with punctuation is a fragment the producer split, not a
+  // label a writer set.
+  if (/^[.,;:\u060C\u061B\u061F!?)\]\-\u2013\u2014]/.test(t)) return '';
+  if (GLUED_RUN.test(t)) return '';
+  if (FURNITURE.test(t)) return '';
+  if (e.repeated && e.repeated.has(t)) return '';
+  if (isJunkLine(t, { expectArabic: e.expectArabic !== false })) return '';
+  const words = t.split(' ').length;
+  // "محاضرة 3 — الفرقة الثانية" sits under the title; it is the lecture's
+  // reference line, not one of its sections.
+  if (/^(?:ال)?(?:محاضرة|درس|lecture|lesson)\s+\S+\s*[—–-]\s*\S/.test(t)) return '';
+  const num = outlineDepth(t);
+  // The writer's own outline, at any type size and in either reading order.
+  if (num && t.length <= 90 && words <= 12 && !CLAUSE_PUNCT.test(t)) {
+    return say('h' + Math.min(3, Math.max(1, num)), 'number');
+  }
+  // A section word opens a section even when the type size says nothing.
+  if (t.length <= 70 && words <= 8 && HEAD_HINT.test(t)) return say('h1', 'word');
+  // A short label ending in a colon introduces the lines under it.
+  if (t.length <= 60 && words <= 8 && /[:\uFF1A]$/.test(t)) return say('h1', 'colon');
+  const ratio = Number(e.sizeRatio) || 0;
+  // A glossary or a table prints every line at one size and one shape; a line
+  // is a heading only when the page sets it apart, which means it is taller
+  // than the line under it as well as taller than the body.
+  const big = ratio >= 1.22 && (e.tallerThanNext !== false || e.introduces);
+  const bold = !!e.bold;
+  if (big || bold) {
+    if (t.length > 90 || words > 14) return '';
+    if (big && ratio >= 1.45) return say('h1', 'size');
+    if (big) return say('h2', 'size');
+    // Bold and nothing else to go on. A heading in bold is followed by text
+    // that is not bold; a file with every paragraph in bold is not a file of
+    // headings, so there the line is left as text.
+    return e.nextBold ? '' : say('h1', 'bold');
+  }
+  // The first lines of a page or a slide title it. A page of prose opens
+  // wherever the previous page stopped, so this only applies to a page with a
+  // slide's few lines; a running header is excluded by being furniture, by
+  // repeating, or by being set smaller than the body.
+  const sparse = e.pageLines != null && e.pageLines > 0 && e.pageLines <= 10;
+  const starts = e.firstOnPage ? (e.introduces || sparse) : (sparse && e.introduces);
+  if (starts && !CLAUSE_PUNCT.test(t)
+      && !(ratio > 0 && ratio < 0.95) && t.length <= 55 && words <= 7) {
+    return say('h2', 'position');
+  }
+  return '';
+}
+
+// Apply the rule to a block list that already carries what its source knew. A
+// heading has to introduce something: the block after it is longer and is not
+// itself bold. Headings are also capped, so a file of short lines cannot turn
+// into a file of headings.
+function promoteBlocks(blocks, opts) {
+  const o = opts || {};
+  const list = (blocks || []).filter((b) => b && lineKey(b.text));
+  const out = [];
+  const cap = Math.max(1, Math.round(list.length * 0.45));
+  let promoted = 0;
+  for (let i = 0; i < list.length; i++) {
+    const b = list[i];
+    const text = lineKey(b.text);
+    if (b.type && b.type !== 'p') { out.push({ type: b.type, text }); promoted++; continue; }
+    const next = list[i + 1];
+    const nextText = next ? lineKey(next.text) : '';
+    const introduces = !nextText
+      || (!next.bold && (nextText.length > text.length * 1.4 || nextText.length > text.length + 30));
+    const type = promoted < cap ? headingType(text, {
+      bold: !!b.bold,
+      sizeRatio: b.sizeRatio || 0,
+      firstOnPage: !!b.firstOnPage,
+      repeated: o.repeated || null,
+      expectArabic: o.expectArabic,
+      nextBold: !!(next && next.bold),
+      introduces
+    }) : '';
+    if (type) { out.push({ type, text }); promoted++; }
+    else out.push({ type: 'p', text });
+  }
+  return out;
+}
+
+// PDF blocks from the lines, using the height each line was drawn at: the body
+// height is the most common line height in the file, and anything clearly
+// taller is a heading. A PDF carries no <h1>, only a font size, so that is the
+// strongest signal a printed document gives about its structure; headingType
+// covers the files that print every line at one size, or report none at all.
+function pdfBlocksFromLines(lines, hints) {
+  const list = (lines || []).filter((l) => l && l.text && String(l.text).trim());
+  if (!list.length) return [];
+  const body = bodyHeightOf(list);
   if (!body) return [];
-  const blocks = [];
-  const BULLET = /^\s*([-*•·]|\d+[.)]|[\u0623-\u064A]\))/;
+  const repeated = (hints && hints.repeated) || null;
+  // The lines that can title their page: on a page with a slide's few lines,
+  // the first two that are neither furniture nor repeated (a printed page puts
+  // its header above its title); otherwise only the topmost.
+  const byPage = new Map();
   for (const l of list) {
+    const p = l.page == null ? 0 : l.page;
+    if (!byPage.has(p)) byPage.set(p, []);
+    byPage.get(p).push(l);
+  }
+  const pageLines = new Map();
+  const pageFirst = new Set();
+  byPage.forEach((arr, p) => {
+    pageLines.set(p, arr.length);
+    const usable = arr.filter((l) => (l.h || 0) >= body * 0.85 && lineKey(l.text));
+    if (!usable.length) return;
+    usable.sort((a, b) => (b.y || 0) - (a.y || 0));
+    const take = arr.length <= 10 ? 2 : 1;
+    let taken = 0;
+    for (const l of usable) {
+      const t = lineKey(l.text);
+      if (FURNITURE.test(t) || (repeated && repeated.has(t))) continue;
+      pageFirst.add(p + '|' + Math.round((l.y || 0) * 10));
+      taken++;
+      if (taken >= take) break;
+    }
+  });
+  const BULLET = /^\s*([-*•·]|\d+[.)]|[\u0623-\u064A]\))/;
+  // What each line proves on its own. A heading is only as good as the evidence
+  // behind it: an outline number, a section word, a colon, or a real difference
+  // in size or weight are the document saying so. Position — a short line near
+  // the top of a page — is a guess, and on a terminology sheet every entry looks
+  // like that.
+  const rows = [];
+  for (let i = 0; i < list.length; i++) {
+    const l = list[i];
     const text = String(l.text).trim();
     if (!text) continue;
     const ratio = (l.h || body) / body;
-    const type = ratio >= 1.45 ? 'h1' : ratio >= 1.12 ? 'h2' : ratio >= 1.04 ? 'h3' : 'p';
-    const prev = blocks[blocks.length - 1];
-    // A printed line is a line of a paragraph, not a paragraph: when the
-    // previous body line does not end a sentence, this one continues it.
-    if (type === 'p' && prev && prev.type === 'p' && !/[.!?\u061F:\u061B]$/.test(prev.text)
-        && prev.text.length > 30 && !BULLET.test(text)) {
-      prev.text += ' ' + text;
-      continue;
+    const next = list[i + 1];
+    const nextText = next ? lineKey(next.text) : '';
+    const tallerThanNext = !next || (l.h || 0) >= (next.h || 0) * 1.08;
+    const introduces = !!nextText && nextText.length > lineKey(text).length;
+    const report = {};
+    let type = headingType(text, {
+      sizeRatio: ratio,
+      tallerThanNext,
+      firstOnPage: pageFirst.has((l.page == null ? 0 : l.page) + '|' + Math.round((l.y || 0) * 10)),
+      pageLines: pageLines.get(l.page == null ? 0 : l.page) || 0,
+      repeated,
+      introduces,
+      report
+    });
+    if (!type && ratio >= 1.12 && (tallerThanNext || introduces)) {
+      type = ratio >= 1.45 ? 'h1' : 'h2';
+      report.why = 'size';
     }
-    blocks.push({ type, text });
+    rows.push({ text, type, why: type ? (report.why || 'position') : '' });
+  }
+  // Assemble blocks, keeping only the headings in `keep`.
+  const assemble = (keep) => {
+    const out = [];
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i];
+      const type = keep.has(i) ? r.type : '';
+      if (type) { out.push({ type, text: r.text }); continue; }
+      const prev = out[out.length - 1];
+      // A printed line is a line of a paragraph, not a paragraph: when the
+      // previous body line does not end a sentence, this one continues it.
+      if (prev && prev.type === 'p' && !/[.!?\u061F:\u061B]$/.test(prev.text)
+          && prev.text.length > 30 && !BULLET.test(r.text)) {
+        prev.text += ' ' + r.text;
+        continue;
+      }
+      out.push({ type: 'p', text: r.text });
+    }
+    return out;
+  };
+  let keep = new Set();
+  rows.forEach((r, i) => { if (r.type) keep.add(i); });
+  let blocks = assemble(keep);
+  // Past about a quarter of the blocks, a document is not marking its structure
+  // any more, it is printing a list. Drop the position-only headings until the
+  // count is back under the line, keeping a proportional share of them across
+  // the whole file rather than truncating from the front.
+  // A slide is a page that carries a handful of lines, and on a slide the first
+  // line is the title by convention: there, position is the structure, not a
+  // guess, so a deck keeps every slide title it has.
+  let pageTotal = 0;
+  pageLines.forEach((n) => { pageTotal += n; });
+  const slideLike = pageLines.size > 0 && pageTotal / pageLines.size <= 10;
+  let limit = Math.round(blocks.length * 0.25);
+  // The quarter rule is a rule about long files: a two-page handout with eleven
+  // headings over twenty-two blocks is normal structure, not a printed list.
+  const longEnough = blocks.length >= 60;
+  for (let pass = 0; pass < 3 && !slideLike && longEnough && keep.size > limit; pass++) {
+    const weak = [];
+    rows.forEach((r, i) => { if (r.why === 'position') weak.push(i); });
+    const strong = keep.size - weak.length;
+    const budget = Math.max(0, limit - strong);
+    const drop = weak.length > budget ? weak.length - budget : 0;
+    if (drop > 0) {
+      const step = weak.length / drop;
+      for (let k = 0; k < drop; k++) keep.delete(weak[Math.floor((k + 1) * step) - 1]);
+      blocks = assemble(keep);
+      limit = Math.round(blocks.length * 0.25);
+    } else {
+      break;
+    }
   }
   return blocks;
 }
@@ -3015,6 +3595,28 @@ function pdfBlocksFromLines(lines) {
 function blocksFromHtml(html) {
   const doc = new DOMParser().parseFromString(html, 'text/html');
   const blocks = [];
+  // A paragraph set in bold is how a Word file that never used a Heading style
+  // says "this is a heading": mammoth writes it as <p><strong>…</strong></p>,
+  // and a tag-only reading saw an ordinary paragraph. The share, not the
+  // presence, is what counts, so a bold word inside a sentence stays a sentence.
+  const boldShare = (el) => {
+    const total = (el.textContent || '').replace(/\s+/g, ' ').trim().length;
+    if (!total) return 0;
+    let bold = 0;
+    for (const s of Array.from(el.querySelectorAll('strong, b'))) {
+      bold += (s.textContent || '').replace(/\s+/g, ' ').trim().length;
+    }
+    return Math.min(1, bold / total);
+  };
+  const push = (type, text, el) => {
+    if (!text) return;
+    // Block text reaches generation, not only the screen: repair a Latin↔Arabic word
+    // boundary here so outputs are not built from glued words.
+    if (type === 'p') text = repairScriptBoundaries(text);
+    const block = { type, text };
+    if (type === 'p' && el && boldShare(el) >= 0.8) block.bold = true;
+    blocks.push(block);
+  };
   const walk = (node) => {
     for (const el of Array.from(node.children)) {
       const tag = el.tagName.toLowerCase();
@@ -3024,14 +3626,12 @@ function blocksFromHtml(html) {
         continue;
       }
       if (tag === 'p' || tag === 'blockquote') {
-        const text = el.textContent.replace(/\s+/g, ' ').trim();
-        if (text) blocks.push({ type: 'p', text });
+        push('p', el.textContent.replace(/\s+/g, ' ').trim(), el);
         continue;
       }
       if (tag === 'ul' || tag === 'ol') {
         for (const li of Array.from(el.children)) {
-          const text = li.textContent.replace(/\s+/g, ' ').trim();
-          if (text) blocks.push({ type: 'p', text });
+          push('p', li.textContent.replace(/\s+/g, ' ').trim(), li);
         }
         continue;
       }
@@ -3043,14 +3643,12 @@ function blocksFromHtml(html) {
         continue;
       }
       if (el.children.length) walk(el);
-      else {
-        const text = el.textContent.replace(/\s+/g, ' ').trim();
-        if (text) blocks.push({ type: 'p', text });
-      }
+      else push('p', el.textContent.replace(/\s+/g, ' ').trim(), el);
     }
   };
   walk(doc.body);
-  return blocks;
+  // A Heading 1 already arrived as a heading; the rest is decided from the text.
+  return promoteBlocks(blocks, {});
 }
 
 async function extractDocx(file) {
@@ -3077,6 +3675,7 @@ async function extractDocx(file) {
 
 // ---------- PPTX ----------
 const DRAW = 'http://schemas.openxmlformats.org/drawingml/2006/main';
+const PRES = 'http://schemas.openxmlformats.org/presentationml/2006/main';
 
 async function extractPptx(file) {
   const JSZip = window.JSZip;
@@ -3089,24 +3688,60 @@ async function extractPptx(file) {
     .filter((x) => x.m)
     .sort((a, b) => Number(a.m[1]) - Number(b.m[1]));
   if (!names.length) throw new ExtractError('err.pptx');
-  const blocks = [];
+  // A slide states its own structure in the title placeholder; a text box with
+  // no placeholder is body. A line that comes back on slide after slide is the
+  // deck's furniture and is left out, the same way a running header is left out
+  // of a printed page.
+  const slides = [];
+  const slideLines = [];
   for (let i = 0; i < names.length; i++) {
     const xml = await zip.files[names[i].n].async('string');
     const doc = new DOMParser().parseFromString(xml, 'application/xml');
-    const paras = Array.from(doc.getElementsByTagNameNS(DRAW, 'p'));
-    const lines = [];
-    for (const p of paras) {
-      const runs = Array.from(p.getElementsByTagNameNS(DRAW, 't')).map((t) => t.textContent || '');
-      const line = runs.join('').replace(/\s+/g, ' ').trim();
-      if (line) lines.push(line);
+    const titles = [];
+    const body = [];
+    const addLine = (list, p) => {
+      const runs = Array.from(p.getElementsByTagNameNS(DRAW, 't'));
+      const line = runs.map((t) => t.textContent || '').join('').replace(/\s+/g, ' ').trim();
+      if (!line) return;
+      let boldRuns = 0;
+      for (const r of runs) {
+        const holder = r.parentNode;
+        const pr = holder && holder.getElementsByTagNameNS ? holder.getElementsByTagNameNS(DRAW, 'rPr')[0] : null;
+        const b = pr && pr.getAttribute('b');
+        if (b === '1' || b === 'true') boldRuns++;
+      }
+      list.push({ text: line, bold: runs.length > 0 && boldRuns === runs.length });
+      slideLines.push({ text: line, page: i + 1 });
+    };
+    for (const sp of Array.from(doc.getElementsByTagNameNS(PRES, 'sp'))) {
+      const ph = sp.getElementsByTagNameNS(PRES, 'ph')[0];
+      const kind = ph ? String(ph.getAttribute('type') || '') : '';
+      const isTitle = kind === 'title' || kind === 'ctrTitle';
+      for (const p of Array.from(sp.getElementsByTagNameNS(DRAW, 'p'))) {
+        addLine(isTitle ? titles : body, p);
+      }
     }
-    if (!lines.length) continue;
-    blocks.push({ type: 'h2', text: lines[0] });
-    for (const line of lines.slice(1)) blocks.push({ type: 'p', text: line });
+    if (!titles.length && !body.length) {
+      // A shape tree this reader does not understand: read every paragraph.
+      for (const p of Array.from(doc.getElementsByTagNameNS(DRAW, 'p'))) addLine(body, p);
+    }
+    slides.push({ titles, body });
   }
-  const text = cleanText(blocksToText(blocks));
+  const repeated = repeatedKeys(slideLines, names.length);
+  const blocks = [];
+  for (let i = 0; i < slides.length; i++) {
+    const s = slides[i];
+    const usable = s.titles.concat(s.body).filter((l) => !repeated.has(lineKey(l.text)));
+    if (!usable.length) continue;
+    // The first surviving line titles the slide. With a title placeholder that
+    // is the slide's title; without one it is the first line of the slide.
+    blocks.push({ type: i === 0 ? 'h1' : 'h2', text: usable[0].text });
+    for (const line of usable.slice(1)) blocks.push({ type: 'p', text: line.text, bold: line.bold });
+  }
+  const finalBlocks = promoteBlocks(blocks, { repeated });
+  const text = cleanText(blocksToText(finalBlocks));
   if (!text) throw new ExtractError('err.empty');
-  return { text, blocks };
+  return { text, blocks: finalBlocks };
 }
 
 // ---------- plain text ----------
@@ -3118,7 +3753,7 @@ async function extractPlain(file) {
   return { text, blocks: blocks.length ? blocks : blocksFromPlainText(text) };
 }
 
-async function extractFile(file, { onStatus, lang } = {}) {
+async function extractFile(file, { onStatus, lang, signal } = {}) {
   if (!file) throw new ExtractError('err.read');
   if (file.size > MAX_BYTES) throw new ExtractError('err.tooLarge');
   const ext = extOf(file.name);
@@ -3140,8 +3775,26 @@ async function extractFile(file, { onStatus, lang } = {}) {
   let out;
   if (ext === 'pdf') {
     if (onStatus) onStatus(0, 0);
-    out = await extractPdf(file, (p, n) => onStatus && onStatus(p, n));
-    out.blocks = pdfBlocksFromLines(out.lines);
+    out = await extractPdf(file, (p, n) => onStatus && onStatus(p, n), signal);
+    if (out.ocrPending) {
+      // No text yet. The file is still the lecture the student picked, so the
+      // preview opens on it with its title and the «اقرأه صور» control in
+      // reach, instead of the upload ending in a message with nothing to press.
+      return {
+        title: guessTitle('', [], file.name, { mode: 'ocr' }),
+        blocks: [],
+        text: '',
+        pages: out.pages || 0,
+        kind: 'pdf',
+        sections: sectionize([]),
+        source: file.name,
+        ocr: out.ocr || null,
+        needsReview: true,
+        ocrPending: true,
+        cleanup: { dropped: 0, stripped: 0, noise: 0, remapped: 0 }
+      };
+    }
+    out.blocks = pdfBlocksFromLines(out.lines, out.titleHints);
     if (!out.blocks.length) out.blocks = blocksFromPlainText(out.text);
   } else if (ext === 'docx') {
     out = await extractDocx(file);
@@ -3157,7 +3810,16 @@ async function extractFile(file, { onStatus, lang } = {}) {
   const text = cleanupText(cleanText(out.text || blocksToText(blocks)));
   if (text.replace(/\s/g, '').length < 60) throw new ExtractError('err.empty');
 
-  const title = guessTitle(text, blocks, file.name);
+  // The title comes from the document's own structure, not from whichever line
+  // the page furniture put first: its first real heading, then the largest line
+  // of page one, then the file name. Only a pasted text, which has neither
+  // pages nor headings, still takes its first line.
+  const titleMode = out.titleMode || (ext === 'pdf' ? 'pdf' : ext === 'pptx' ? 'pptx' : ext === 'docx' ? 'docx' : 'text');
+  const title = guessTitle(text, blocks, file.name, {
+    mode: titleMode,
+    repeated: out.titleHints ? out.titleHints.repeated : null,
+    page1Largest: out.titleHints ? out.titleHints.page1Largest : ''
+  });
 
   const sections = sectionize(blocks);
   return {
@@ -3170,7 +3832,7 @@ async function extractFile(file, { onStatus, lang } = {}) {
     source: file.name,
     // a file read by OCR must be reviewed by the user before anything is built
     ocr: out.ocr || null,
-    needsReview: !!(out.ocr && out.ocr.used),
+    needsReview: !!(out.ocr && out.ocr.used) || !!out.ocrPending,
     cleanup: cleanup.stats
   };
 }
@@ -3222,14 +3884,67 @@ function textFromPaste(raw) {
   return { title, blocks, text, pages: 0, kind: 'pasted', sections: sectionize(blocks), source: 'pasted' };
 }
 
-function guessTitle(text, blocks, source) {
+function guessTitle(text, blocks, source, hints) {
+  const h = hints || {};
+  const mode = h.mode || 'text';
+  const repeated = h.repeated || null;
   const firstLineText = String(text || '').split('\n').map((l) => l.trim()).find(Boolean) || '';
-  if (firstLineText && firstLineText.length <= 90 && !/[.!?\u061F]$/.test(firstLineText)) {
-    return firstLineText.replace(/^#+\s*/, '').slice(0, 120);
-  }
-  const firstHeading = (blocks || []).find((b) => b.type !== 'p' && b.text && b.text.length > 2);
-  if (firstHeading) return firstHeading.text.slice(0, 120);
   const base = String(source || '').replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim();
+  const usable = (s) => {
+    const t = lineKey(s);
+    if (!t || t.length < 3 || t.length > 120) return '';
+    if (GLUED_RUN.test(t)) return '';
+    if (repeated && repeated.has(t)) return '';
+    return t;
+  };
+  const heads = (blocks || [])
+    .filter((b) => b && b.type !== 'p')
+    .map((b) => usable(b.text))
+    .filter(Boolean);
+  // The document's own opening: its first real heading, or the first line when
+  // that line reads like a title. A department name in the page header reads
+  // like one too, which is how a real lecture was once named after its header,
+  // so furniture is skipped here and never becomes the title.
+  const opening = (blocks || []).slice(0, 6).map((b) => {
+    const t = usable(b.text);
+    if (!t || FURNITURE.test(t)) return '';
+    if (b.type !== 'p') return t;
+    return t.length <= 90 && !SENT_END.test(t) ? t : '';
+  }).filter(Boolean);
+
+  // Text read from page images has no type size and no reliable page furniture,
+  // so its first line is the top of page one: the title, unless that line is
+  // the header the pages share.
+  if (mode === 'ocr') {
+    const first = usable(firstLineText);
+    if (first && first.length <= 60 && !SENT_END.test(first)
+        && !FURNITURE.test(first) && !FURNITURE_IN.test(first)) {
+      return first.slice(0, 120);
+    }
+    if (heads.length) return heads[0].slice(0, 120);
+    if (opening.length) return opening[0].slice(0, 120);
+    return base.slice(0, 120);
+  }
+
+  // A printed file: the document's first real heading, then the largest line of
+  // page one, then the file name.
+  if (mode === 'pdf') {
+    if (opening.length) return opening[0].slice(0, 120);
+    if (heads.length) return heads[0].slice(0, 120);
+    if (usable(h.page1Largest)) return usable(h.page1Largest).slice(0, 120);
+    return base.slice(0, 120);
+  }
+
+  // A Word file and a deck carry no page furniture into their blocks, so their
+  // opening line is as good as a marked heading when nothing is marked.
+  if (opening.length) return opening[0].slice(0, 120);
+  if (heads.length) return heads[0].slice(0, 120);
+  if (mode === 'docx' || mode === 'pptx') return base.slice(0, 120);
+
+  // Pasted text: the first line was always the title and still is.
+  if (usable(firstLineText) && firstLineText.length <= 90 && !SENT_END.test(firstLineText)) {
+    return usable(firstLineText).slice(0, 120);
+  }
   return (firstLine(text, 70) || base).slice(0, 120);
 }
 
@@ -3259,6 +3974,653 @@ const SAMPLE_TEXT = `العلامات الحيوية: قياسها وتفسير�
 
 
 return { lineCandidates, arScore, MAX_BYTES, ExtractError, textLooksBroken, extractFile, extractWithOcr, textFromPaste, guessTitle, SAMPLE_TEXT };
+})();
+
+/* ---- local.js ---- */
+__a17mods['local'] = (function () {
+'use strict';
+const { normalizeAr } = __a17mods['text'];
+const { splitSentences } = __a17mods['text'];
+const { tokenSpans } = __a17mods['text'];
+const { AR_STOP } = __a17mods['text'];
+const { isJunkLine } = __a17mods['text'];
+// Local (no-key) outputs: the gate and the repairs.
+//
+// "بدون مفتاح" is the product's base, not a fallback, so what this module
+// produces is the main study material a student reads. It does three jobs:
+//
+//  * the values table never prints a number the lecture did not give, and
+//    never invents a unit: a row needs a full sentence, and a unit comes from
+//    a closed list or from the measurement named in the same clause;
+//  * a summary never fuses a heading into its sentence, never repeats a point
+//    and never keeps a doubled bullet;
+//  * a cloze blank is answered by a real term that stands in the lecture, with
+//    wrong options from the same class, and a glossary entry is a term, not a
+//    structural label ("ملاحظة").
+//
+// One code path only: generate.js calls these, and nothing here is a second
+// copy of a function that lives in another module.
+
+
+// ---------------------------------------------------------------------------
+// units the app is allowed to print
+// ---------------------------------------------------------------------------
+// A unit is never guessed from the nearest word: either the lecture wrote it
+// next to the number, or the same clause names the measurement and the unit is
+// marked as inferred. Anything else is not a row.
+const UNIT_ALIASES = new Map();
+function alias(canon, list) {
+  list.forEach((a) => UNIT_ALIASES.set(normalizeAr(String(a).replace(/\s+/g, ' ').trim()), canon));
+}
+alias('%', ['%', '٪', 'بالمئة', 'بالمائة', 'في المئة', 'في المائة', 'نسبة مئوية', 'percent']);
+alias('نبضة في الدقيقة', ['نبضة في الدقيقة', 'نبضات في الدقيقة', 'نبضة/دقيقة', 'نبضه في الدقيقه', 'bpm', 'beat per minute', 'beats per minute']);
+alias('نفس في الدقيقة', ['نفس في الدقيقة', 'نفساً في الدقيقة', 'نفسا في الدقيقة', 'أنفاس في الدقيقة', 'نفس/دقيقة', 'breath per minute', 'breaths per minute']);
+alias('ملليمتر زئبق', ['ملليمتر زئبق', 'ملم زئبق', 'مم زئبق', 'مللي متر زئبق', 'mmHg', 'mm hg']);
+alias('درجة مئوية', ['درجة مئوية', 'درجات مئوية', '°c', 'celsius', 'مئوية']);
+alias('درجة فهرنهايت', ['درجة فهرنهايت', '°f', 'fahrenheit']);
+alias('كجم', ['كيلوجرام', 'كيلو جرام', 'كجم', 'كغ', 'kg', 'kilogram']);
+alias('جرام', ['جرام', 'جم', 'غرام', 'g', 'gram']);
+alias('ملغ', ['ملغ', 'مليجرام', 'ملليجرام', 'mg', 'milligram']);
+alias('ملغ/دل', ['ملغ/دل', 'ملغ لكل ديسيلتر', 'مليجرام/ديسيلتر', 'mg/dl']);
+alias('جم/دل', ['جم/دل', 'جرام/ديسيلتر', 'g/dl']);
+alias('مل', ['مل', 'ملل', 'ملليلتر', 'ملليتر', 'ml', 'millilitre', 'milliliter']);
+alias('لتر', ['لتر', 'ل', 'l', 'litre', 'liter']);
+alias('ساعة', ['ساعة', 'ساعات', 'ساعه', 'hour', 'hours', 'hr', 'h']);
+alias('دقيقة', ['دقيقة', 'دقائق', 'دقيقه', 'minute', 'minutes', 'min']);
+alias('يوم', ['يوم', 'أيام', 'ايام', 'day', 'days']);
+alias('أسبوع', ['أسبوع', 'اسبوع', 'أسابيع', 'اسابيع', 'week', 'weeks']);
+alias('شهر', ['شهر', 'أشهر', 'اشهر', 'شهور', 'month', 'months']);
+alias('سنة', ['سنة', 'سنه', 'سنوات', 'سنين', 'عام', 'أعوام', 'year', 'years']);
+alias('سم', ['سم', 'سنتيمتر', 'سنتيمترا', 'cm', 'centimetre', 'centimeter']);
+alias('ملم', ['ملم', 'مليمتر', 'مم', 'mm', 'millimetre', 'millimeter']);
+alias('متر', ['متر', 'أمتار', 'm', 'metre', 'meter']);
+alias('سعرة', ['سعرة', 'سعرة حرارية', 'سعرات', 'كيلو كالوري', 'kcal', 'calorie', 'calories']);
+
+const KNOWN_UNITS = Array.from(new Set(UNIT_ALIASES.values()));
+
+function canonicalUnit(raw) {
+  const key = normalizeAr(String(raw || '').replace(/\s+/g, ' ').trim());
+  if (!key) return '';
+  return UNIT_ALIASES.get(key) || '';
+}
+
+// The measurement a lecture names when it writes the number bare. The cue has
+// to sit in the number's own clause, not anywhere in the sentence: a list item
+// «5-تجنب المشاكل الاجتماعية» shares a sentence with «معدل التنفس» and must
+// never inherit its unit.
+const UNIT_CUES = [
+  { re: /(?:ضغط\s+الدم|الانقباضي|الانبساطي|ضغط\s+انقباضي|ضغط\s+انبساطي)/, unit: 'ملليمتر زئبق' },
+  { re: /(?:معدل\s+النبض|النبضات|نبضات|النبض)/, unit: 'نبضة في الدقيقة' },
+  { re: /(?:معدل\s+التنفس|التنفس|النفس)/, unit: 'نفس في الدقيقة' },
+  { re: /(?:درجة\s+الحرارة|الحرارة|حرارة\s+الجسم)/, unit: 'درجة مئوية' },
+  { re: /(?:التشبع|تشبّع|تشبع|الأكسجين|الاوكسجين)/, unit: '%' }
+];
+
+function cueUnit(clause) {
+  const s = String(clause || '');
+  for (const c of UNIT_CUES) if (c.re.test(s)) return c.unit;
+  return '';
+}
+
+// ---------------------------------------------------------------------------
+// values table gate
+// ---------------------------------------------------------------------------
+// «5-تجنب…» is a numbered list item, not a measurement. A list marker is digits
+// followed by a separator and then a letter; «5-10%» is a range and survives.
+const LIST_MARKER = /^\s*[([«]?\s*(\d{1,3}|[\u0660-\u0669]{1,3})\s*[).:\-\u2013\u2014]\s*(?=[^\d\s])/;
+const LABEL_LINE = /^(?:ملاحظة|ملاحظه|ملحوظة|تنبيه|تذكير|تذكر|مثال|أمثلة|امثلة|سؤال|إجابة|اجابة|هام|مهم|تعريف|ملخص|خلاصة|الهدف|أهداف|اهداف|مراجع|المراجع|الفصل|القسم|البند)\s*[:：]/;
+
+function clauseOf(context, value) {
+  // the context a row carries is already one clause; split again so a value
+  // glued to a neighbouring clause cannot borrow its measurement
+  const parts = String(context || '').split(/[\u060C\u061B;:.!?\u061F\u2026]+/);
+  const bare = normalizeAr(String(value || ''));
+  for (const p of parts) if (normalizeAr(p).indexOf(bare.split('/')[0].trim()) !== -1) return p.trim();
+  return String(context || '').trim();
+}
+
+function tokenCount(s) {
+  return tokenSpans(String(s || '')).length;
+}
+
+function contentCount(s) {
+  return tokenSpans(String(s || '')).filter((t) => t.raw.length > 2 && !AR_STOP.has(t.norm.replace(/^و/, ''))).length;
+}
+
+// A row is only worth memorising when it sits in a sentence that says what is
+// being measured. A fragment, a label, a bare list item are not sentences.
+function fullSentence(clause) {
+  const s = String(clause || '').trim();
+  if (s.length < 12) return false;
+  if (LABEL_LINE.test(s)) return false;
+  if (/[:：]\s*$/.test(s)) return false;
+  if (tokenCount(s) < 4) return false;
+  if (contentCount(s) < 2) return false;
+  return true;
+}
+
+// The unit has to be written right after the number, not merely present
+// somewhere in the clause. Read from the source, not from what the extractor
+// claimed: «ملغ/دل» is not «مل» with a stray letter after it.
+function unitAt(tailText) {
+  const tail = normalizeAr(String(tailText || '').replace(/^[\s\u00A0]+/, ''));
+  if (!tail) return '';
+  const keys = Array.from(UNIT_ALIASES.keys()).sort((a, b) => b.length - a.length);
+  for (const key of keys) {
+    if (tail.indexOf(key) !== 0) continue;
+    const next = tail.charAt(key.length);
+    // a letter right after the match means the word continues: «مل» inside «ملغ»
+    if (next && /[\u0621-\u064A]/.test(next)) continue;
+    return UNIT_ALIASES.get(key);
+  }
+  return '';
+}
+
+function unitWrittenAfter(clause, value) {
+  const s = String(clause || '');
+  const v = String(value || '').trim();
+  // «120 / 80» in the row, «120/80» in the sentence: match the number the way
+  // the lecture may have spaced it, then read what follows it.
+  const pattern = v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    .replace(/\s*\/\s*/g, '\\s*\\/\\s*')
+    .replace(/\s*[-\u2013\u2014]\s*/g, '\\s*[-\u2013\u2014]\\s*')
+    .replace(/\s+/g, '\\s*');
+  let at = -1;
+  let len = v.length;
+  try {
+    const m = new RegExp(pattern).exec(s);
+    if (m) { at = m.index; len = m[0].length; }
+  } catch (e) { at = -1; }
+  if (at === -1) {
+    at = s.indexOf(v);
+    len = v.length;
+  }
+  if (at === -1) return '';
+  return unitAt(s.slice(at + len));
+}
+
+function gateValueRows(rows) {
+  const out = [];
+  const seen = new Set();
+  for (const r of rows || []) {
+    if (!r || r.value === undefined || r.value === null) continue;
+    const value = String(r.value).replace(/\s+/g, ' ').trim();
+    if (!value) continue;
+    const context = String(r.context || '').replace(/\s+/g, ' ').trim();
+    if (!context) continue;
+
+    // 1. a numbered list item is not a value
+    const marker = LIST_MARKER.exec(context);
+    if (marker && normalizeAr(marker[1]) === normalizeAr(value.split(/[\s/-]/)[0])) continue;
+
+    // 2. a row needs a full sentence around it
+    const clause = clauseOf(context, value);
+    if (!fullSentence(clause) || !fullSentence(context)) continue;
+
+    // 3. the unit comes from the closed list, written or named in the clause
+    const writtenUnit = unitWrittenAfter(clause, value);
+    const cue = cueUnit(clause);
+    let unit = '';
+    let inferred = false;
+    if (writtenUnit) {
+      unit = writtenUnit;
+    } else if (cue) {
+      // the lecture named the measurement but did not write the unit: say so
+      unit = cue;
+      inferred = true;
+    } else {
+      // nothing in the clause stands behind a unit: the row is an invention
+      continue;
+    }
+
+    const key = normalizeAr(value) + '|' + normalizeAr(unit) + '|' + normalizeAr(context);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const row = { value, unit, context, heading: r.heading || '' };
+    if (inferred) { row.inferred = true; row.deletable = true; }
+    out.push(row);
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// summary repair
+// ---------------------------------------------------------------------------
+const BULLET_LEAD = /^(?:[\u2022\u25AA\u25CF\u25E6*\-\u2013\u2014>]+\s*)+/;
+const NUMBER_LEAD = /^(?:\(?\d{1,2}[).\-]\s*)+/;
+
+function squash(s) {
+  return String(s || '').replace(/\s+/g, ' ').trim();
+}
+
+function noSpace(s) {
+  return squash(s).replace(/\s+/g, '');
+}
+
+// Where a heading ends inside a fused sentence: «1. التعريفي» + «يصيب…» read as
+// «1. التعريفييصيب…». Compare without spaces and map the index back.
+function fusedSplit(point, heading) {
+  const p = squash(point);
+  const h = squash(heading);
+  if (!h || h.length < 4 || h.length > 90) return null;
+  const pNo = noSpace(p);
+  const hNo = noSpace(h);
+  if (hNo.length < 4 || pNo.length <= hNo.length + 8) return null;
+  if (pNo.slice(0, hNo.length) !== hNo) return null;
+  // map the position back to the original string
+  let seen = 0;
+  let cut = -1;
+  for (let i = 0; i < p.length; i++) {
+    if (/\s/.test(p[i])) continue;
+    if (seen === hNo.length) { cut = i; break; }
+    seen++;
+  }
+  if (cut === -1) return null;
+  const rest = p.slice(cut).trim();
+  if (rest.length < 12) return null;
+  return { heading: h, rest };
+}
+
+// «1. التعريفييصيب…»: the numbering plus a word-final suffix running straight
+// into a verb-initial letter, with no space at the junction, is a heading that
+// lost its line break.
+const NUMBERED_LEAD = /^\s*(\d{1,2})[.)]\s*/;
+const VERB_INITIAL = 'يتنأ';
+
+function gluedHeading(text) {
+  const s = String(text || '');
+  const m = NUMBERED_LEAD.exec(s);
+  const start = m ? m[0].length : 0;
+  const body = s.slice(start);
+  const tok = (/^\S+/.exec(body) || [''])[0];
+  // with a numbering the glue may sit anywhere in the first phrase; without one
+  // only an over-long first word (no Arabic word is 11 letters glued) is a tell
+  if (!m && tok.length < 11) return null;
+  const limit = m ? Math.min(30, body.length - 10) : Math.min(tok.length - 4, body.length - 10);
+  for (let i = 5; i <= limit; i++) {
+    const prev = body.charAt(i - 1);
+    const next = body.charAt(i);
+    if (!prev || !next) break;
+    if (/\s/.test(prev) || /\s/.test(next)) continue;
+    if (VERB_INITIAL.indexOf(next) === -1) continue;
+    if (!/[\u064A\u0647\u0646]/.test(prev) && !/ات$/.test(body.slice(0, i))) continue;
+    const head = body.slice(0, i).trim();
+    const rest = body.slice(i).trim();
+    if (head.length < 4 || rest.length < 12) continue;
+    return { heading: (s.slice(0, start).trim() + ' ' + head).trim(), rest };
+  }
+  return null;
+}
+
+// The same repair, for the places that show a raw sentence: a mind-map label,
+// a question's source line. One function, one behaviour.
+function stripGluedHeading(text) {
+  const src = String(text || '');
+  const glue = gluedHeading(src);
+  return glue ? glue.rest : src;
+}
+
+function repairSummary(summary, blocks) {
+  const src = summary || {};
+  const headings = [];
+  for (const b of blocks || []) {
+    if (!b || b.type === 'p') continue;
+    const t = squash(b.text);
+    if (t && headings.indexOf(t) === -1) headings.push(t);
+  }
+  headings.sort((a, b) => b.length - a.length);
+
+  const seen = new Set();
+  const bullets = [];
+  for (const group of src.bullets || []) {
+    const groupHeading = squash(group && group.heading);
+    let derived = groupHeading;
+    const points = [];
+    for (const raw of (group && group.points) || []) {
+      // keep the numbering while the heading is looked for: «1.» is what tells a
+      // fused heading from a normal sentence
+      let text = squash(String(raw || '').replace(BULLET_LEAD, ''));
+      if (!text || text.length < 12) continue;
+      let heading = groupHeading;
+      // a heading glued to its sentence becomes a heading and a sentence again
+      const candidates = groupHeading ? [groupHeading].concat(headings) : headings;
+      for (const h of candidates) {
+        const split = fusedSplit(text, h);
+        if (!split) continue;
+        if (!heading) heading = split.heading;
+        text = split.rest;
+        break;
+      }
+      // No heading of its own to match: the numbering itself is the tell. A
+      // paragraph that opens with «1.» and runs straight into a word carries a
+      // heading that lost its line break («1. التعريفييصيب…»).
+      if (!heading) {
+        const glued = gluedHeading(text);
+        if (glued) { heading = glued.heading; text = glued.rest; }
+      }
+      text = squash(text.replace(BULLET_LEAD, '').replace(NUMBER_LEAD, ''));
+      // «ملاحظة: التشخيص يحتاج…» is an instruction, not a note about the heading
+      text = squash(text.replace(/^(?:ملاحظة|ملحوظة|تنبيه|تذكير|هام|مهم)\s*[:\uFF1A]\s*/, ''));
+      if (!text || text.length < 12) continue;
+      if (!derived && heading) derived = heading;
+      const key = normalizeAr(text).replace(/[^\p{L}\p{N}]/gu, '');
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      points.push(text);
+    }
+    if (points.length) bullets.push({ heading: derived, points });
+  }
+  const count = bullets.reduce((n, b) => n + b.points.length, 0);
+  return {
+    bullets,
+    ar: String(src.ar || ''),
+    en: String(src.en || ''),
+    count
+  };
+}
+
+// ---------------------------------------------------------------------------
+// glossary repair
+// ---------------------------------------------------------------------------
+// A structural label is not a term: «ملاحظة: لا توقف الدواء» is an instruction,
+// and «ملاحظة» must never become a glossary entry or a blank's answer.
+const LABEL_WORDS = new Set([
+  'ملاحظه', 'ملاحظة', 'ملحوظه', 'تنبيه', 'تذكير', 'تذكر', 'مثال', 'امثله', 'أمثلة',
+  'سؤال', 'اجابه', 'إجابة', 'هام', 'مهم', 'تعريف', 'ملخص', 'خلاصه', 'خلاصة',
+  'الهدف', 'اهداف', 'أهداف', 'مراجع', 'المراجع', 'الفصل', 'القسم', 'البند',
+  'محتوي', 'المحتوي', 'محتوى', 'المحتوى', 'نقطه', 'نقطة', 'نقاط', 'ملاحظات',
+  'ملحوظات', 'تعليق', 'تعليقات', 'مفتاح', 'طريقه', 'طريقة'
+]);
+
+function isLabelWord(word) {
+  const norm = normalizeAr(String(word || '')).replace(/^ال/, '');
+  return LABEL_WORDS.has(norm);
+}
+
+// Not a term either: a quantifier or an adverb makes a blank meaningless, and
+// as a wrong option it is noise rather than a plausible answer.
+const FUNCTIONISH = new Set([
+  'اكثر', 'أكثر', 'اقل', 'أقل', 'افضل', 'أفضل', 'اكبر', 'أكبر', 'اصغر', 'أصغر',
+  'معظم', 'حوالي', 'تقريبا', 'غالبا', 'احيانا', 'جدا', 'ايضا', 'كذلك', 'جميع',
+  'بعض', 'نفسه', 'نفسها', 'الامر', 'الشيء', 'الحالات', 'حالة', 'حالات'
+]);
+
+function isFunctionWord(word) {
+  return FUNCTIONISH.has(normalizeAr(String(word || '')).replace(/^و/, ''));
+}
+
+function firstHeadingOf(blocks) {
+  // term -> the first heading whose section mentions it
+  const map = new Map();
+  let heading = '';
+  for (const b of blocks || []) {
+    if (!b) continue;
+    if (b.type !== 'p') { heading = squash(b.text); continue; }
+    for (const span of tokenSpans(b.text)) {
+      if (span.raw.length < 4) continue;
+      if (isLabelWord(span.raw)) continue;
+      if (AR_STOP.has(span.norm)) continue;
+      if (!map.has(span.norm) && heading) map.set(span.norm, heading);
+    }
+  }
+  return map;
+}
+
+function refineGlossary(rows, blocks) {
+  const headingOf = firstHeadingOf(blocks);
+  const byTerm = new Map();
+  for (const r of rows || []) {
+    if (!r || !r.term) continue;
+    const term = squash(String(r.term).replace(/^[«"']+|[»"']+$/g, '')).replace(/[:：]$/, '');
+    if (term.length < 3 || term.length > 46) continue;
+    if (term.split(/\s+/).length > 4) continue;
+    if (/[\d\u0660-\u0669]/.test(term)) continue;
+    if (isLabelWord(term)) continue;
+    const definition = squash(r.definition);
+    if (!definition || definition.split(/\s+/).length < 3) continue;
+    // a definition that only repeats its own term teaches nothing
+    if (normalizeAr(definition).indexOf(normalizeAr(term)) === 0 && definition.split(/\s+/).length < 5) continue;
+    const key = normalizeAr(term);
+    const heading = headingOf.get(key) || headingOf.get(normalizeAr(term.replace(/^ال/, ''))) || squash(r.heading);
+    const prev = byTerm.get(key);
+    if (!prev || definition.length > prev.definition.length) {
+      byTerm.set(key, { term, definition, heading });
+    }
+  }
+  return Array.from(byTerm.values());
+}
+
+// ---------------------------------------------------------------------------
+// cloze repair
+// ---------------------------------------------------------------------------
+function docTerms(blocks) {
+  const freq = new Map();      // normalised word -> { n, raw }
+  const inHeading = new Set();
+  for (const b of blocks || []) {
+    if (!b) continue;
+    for (const span of tokenSpans(b.text)) {
+      const norm = span.norm.replace(/^و/, '');
+      if (norm.length < 3) continue;
+      const rec = freq.get(norm);
+      if (rec) rec.n++;
+      else freq.set(norm, { n: 1, raw: span.raw });
+      if (b.type !== 'p') inHeading.add(norm);
+    }
+  }
+  return { freq, inHeading };
+}
+
+function shapeSuffix(word) {
+  const w = String(word || '').trim();
+  if (/(?:ية|ي)$/.test(w)) return 'nisba';
+  if (/(?:ات|ون|ين|ان)$/.test(w)) return 'plural';
+  return 'plain';
+}
+
+function femEnding(word) {
+  return /(?:ة|ه|ات|ية|ى)$/.test(String(word || '').trim());
+}
+
+function bareStem(word) {
+  let w = normalizeAr(String(word || '').trim());
+  w = w.replace(/^(وال|بال|كال|فال|لل|ال|وب|ول|ب|ل|ك|ف)/, '');
+  w = w.replace(/(ات|ون|ين|ان|ها|هم|هن|ه|ي|ة|ا)$/, '');
+  return w;
+}
+
+function sharedRoot(a, b) {
+  const sa = bareStem(a);
+  const sb = bareStem(b);
+  if (!sa || !sb) return false;
+  if (sa === sb) return true;
+  return sa.length >= 3 && sb.length >= 3 && (sa.startsWith(sb) || sb.startsWith(sa));
+}
+
+// A word that can stand as an answer: a term of the lecture, not a stop word,
+// not a structural label, not a number.
+function isTermWord(raw, doc) {
+  const w = String(raw || '').trim();
+  if (!w) return false;
+  if (/^[\d\u0660-\u0669.,%/\-\u2013]+$/.test(w)) return false;
+  if (w.replace(/[^\p{L}]/gu, '').length < 4) return false;
+  const norm = normalizeAr(w).replace(/^و/, '');
+  if (AR_STOP.has(norm)) return false;
+  if (isLabelWord(w)) return false;
+  if (isFunctionWord(w)) return false;
+  if (!doc.freq.has(norm)) return false;
+  return true;
+}
+
+function termScore(raw, doc) {
+  const norm = normalizeAr(raw).replace(/^و/, '');
+  const rec = doc.freq.get(norm);
+  let s = (rec ? rec.n : 0) * 2;
+  if (doc.inHeading.has(norm)) s += 3;
+  if (/^ال/.test(String(raw))) s += 1;
+  if (shapeSuffix(raw) !== 'plain') s += 0.5;
+  return s;
+}
+
+function lcg(seed) {
+  let s = seed >>> 0 || 7;
+  return () => {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+
+function seedOf(str) {
+  let h = 2166136261;
+  for (let i = 0; i < String(str).length; i++) {
+    h ^= String(str).charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function shuffle(list, rnd) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    const tmp = a[i];
+    a[i] = a[j];
+    a[j] = tmp;
+  }
+  return a;
+}
+
+function pickClassDistractors(answer, doc, sentence, rnd, need) {
+  const ansNorm = normalizeAr(answer);
+  const ansTail = shapeSuffix(answer);
+  const ansFem = femEnding(answer);
+  const inSentence = new Set(tokenSpans(sentence).map((s) => s.norm));
+  const pool = [];
+  for (const [norm, rec] of doc.freq) {
+    if (inSentence.has(norm)) continue;
+    if (norm === ansNorm) continue;
+    if (AR_STOP.has(norm)) continue;
+    if (isLabelWord(norm)) continue;
+    if (isFunctionWord(norm)) continue;
+    if (norm.length < 4) continue;
+    if (sharedRoot(norm, answer)) continue;
+    pool.push({ norm, raw: rec.raw, n: rec.n });
+  }
+  const rank = (c) => {
+    let s = 0;
+    if (shapeSuffix(c.raw) === ansTail) s += 4;
+    if (femEnding(c.raw) === ansFem) s += 2;
+    if (Math.abs(c.raw.length - String(answer).length) <= 2) s += 2;
+    s += Math.min(2, c.n);
+    return s;
+  };
+  const ordered = shuffle(pool, rnd).sort((a, b) => rank(b) - rank(a));
+  const out = [];
+  for (const c of ordered) {
+    if (out.length >= need) break;
+    if (out.some((o) => sharedRoot(o, c.raw))) continue;
+    out.push(c.raw);
+  }
+  return out;
+}
+
+// Rebuild a question around a better target in the same sentence.
+function rebuildQuestion(sentence, span, doc) {
+  const answer = span.raw;
+  if (!isTermWord(answer, doc)) return null;
+  const rnd = lcg(seedOf(sentence) + span.start);
+  const wrong = pickClassDistractors(answer, doc, sentence, rnd, 3);
+  if (wrong.length < 3) return null;
+  const options = shuffle([answer].concat(wrong), rnd);
+  return {
+    stem: sentence.slice(0, span.start) + '______' + sentence.slice(span.end),
+    options,
+    answerIndex: options.indexOf(answer),
+    explanation: sentence,
+    heading: ''
+  };
+}
+
+// Options have to be words of the same class as the answer. A function word
+// («الأقل», «أكثر») is not a wrong answer, it is noise.
+function cleanOptions(q, doc, sentence) {
+  const answer = q.options[q.answerIndex];
+  if (answer === undefined) return null;
+  const keep = [];
+  q.options.forEach((o) => {
+    const raw = String(o || '').trim();
+    if (!raw) return;
+    if (normalizeAr(raw) === normalizeAr(answer)) return;
+    if (!isTermWord(raw, doc)) return;
+    if (sharedRoot(raw, answer)) return;
+    if (keep.some((k) => normalizeAr(k) === normalizeAr(raw))) return;
+    keep.push(raw);
+  });
+  if (keep.length >= 3) {
+    const options = [answer].concat(keep.slice(0, 3));
+    return { options, answerIndex: 0 };
+  }
+  const rnd = lcg(seedOf(sentence) + 11);
+  const extra = pickClassDistractors(answer, doc, sentence, rnd, 3);
+  const merged = keep.slice();
+  for (const e of extra) {
+    if (merged.length >= 3) break;
+    if (merged.some((m) => normalizeAr(m) === e)) continue;
+    merged.push(e);
+  }
+  if (merged.length < 3) return null;
+  const options = [answer].concat(merged.slice(0, 3));
+  return { options, answerIndex: 0 };
+}
+
+function refineMcq(questions, blocks) {
+  const doc = docTerms(blocks);
+  const out = [];
+  const usedSentences = new Set();
+  for (const q of questions || []) {
+    if (!q || !Array.isArray(q.options) || q.options.length < 2) continue;
+    const rawSentence = squash(q.explanation || '');
+    const answer = q.options[q.answerIndex];
+    if (!rawSentence || answer === undefined) continue;
+    if (usedSentences.has(rawSentence)) continue;
+    // a numbered list item or a label line is not a sentence to ask about
+    if (LIST_MARKER.test(rawSentence) || LABEL_LINE.test(rawSentence)) continue;
+    // a heading that lost its line break comes off before the blank is placed
+    const glue = gluedHeading(rawSentence);
+    const sentence = glue ? glue.rest : rawSentence;
+    if (sentence.length < 24) continue;
+
+    let made = null;
+    if (!glue && isTermWord(answer, doc)) {
+      const cleaned = cleanOptions(q, doc, sentence);
+      if (cleaned) {
+        made = {
+          stem: q.stem,
+          options: cleaned.options,
+          answerIndex: cleaned.answerIndex,
+          explanation: q.explanation,
+          heading: q.heading || ''
+        };
+      }
+    }
+    if (!made) {
+      // the blank sits on a label or a function word: move it to the strongest
+      // real term of the same sentence
+      const spans = tokenSpans(sentence)
+        .filter((s) => isTermWord(s.raw, doc))
+        .sort((a, b) => termScore(b.raw, doc) - termScore(a.raw, doc));
+      for (const span of spans) {
+        made = rebuildQuestion(sentence, span, doc);
+        if (made) break;
+      }
+    }
+    if (!made) continue;
+    usedSentences.add(rawSentence);
+    out.push(made);
+  }
+  return out;
+}
+
+return { KNOWN_UNITS, canonicalUnit, gateValueRows, stripGluedHeading, repairSummary, isLabelWord, isFunctionWord, refineGlossary, isTermWord, refineMcq };
 })();
 
 /* ---- providers.js ---- */
@@ -4093,12 +5455,18 @@ const { AR_STOP } = __a17mods['text'];
 const { extractGlossary } = __a17mods['text'];
 const { extractValues } = __a17mods['text'];
 const { isJunkLine } = __a17mods['text'];
+const { gateValueRows } = __a17mods['local'];
+const { refineGlossary } = __a17mods['local'];
+const { repairSummary } = __a17mods['local'];
+const { refineMcq } = __a17mods['local'];
+const { stripGluedHeading } = __a17mods['local'];
 const { callModel } = __a17mods['providers'];
 const { PROMPTS } = __a17mods['providers'];
 const { MERGE_SUMMARY_PROMPT } = __a17mods['providers'];
 const { ProviderError } = __a17mods['providers'];
 const { presetOf } = __a17mods['providers'];
 // Orchestration: local (no key) or provider generation, per output, with progress.
+
 
 
 // How many candidate lines the junk filter refused, per run (reported, not shown).
@@ -4144,7 +5512,7 @@ function localMindmap(blocks, title, lang = 'ar') {
   const scored = scoreSentences(blocks);
   const scoreOf = new Map(scored.map((s) => [s.text, s.score]));
 
-  const leaf = (s) => ({ label: mapLabel(s), children: [] });
+  const leaf = (s) => ({ label: mapLabel(stripGluedHeading(s)), children: [] });
   const expectArabic = documentIsArabic(blocks);
   const addPoints = (node, group, max) => {
     const sents = [];
@@ -4324,12 +5692,15 @@ function localSummary(blocks, lang = 'ar') {
     .sort((a, b) => a.order - b.order);
   const ar = spare.map((s) => trimClause(s.text, 220)).join(' ');
 
-  return {
+  // A heading that got glued to its sentence («1. التعريفيصيب…»), a doubled
+  // bullet and a repeated point are fixed here, in one place, before the
+  // summary reaches the page or an export.
+  return repairSummary({
     bullets,
     ar,
     en: '',
     count: bullets.reduce((n, b) => n + b.points.length, 0)
-  };
+  }, blocks);
 }
 
 // ---------- cloze ----------
@@ -4494,10 +5865,12 @@ function localMcq(blocks, lang = 'ar', limit) {
     if (items.length >= wanted) break;
     const sentence = cand.text;
     if (isJunkLine(sentence, { expectArabic })) { genStats.junkSentences++; rejected++; continue; }
-    if (sentence.length < 55 || sentence.length > 340) continue;
+    // shorter sentences are still real study material when the blank lands on a
+    // term; refineMcq drops the ones that do not
+    if (sentence.length < 38 || sentence.length > 340) continue;
     if (usedSentences.has(sentence)) continue;
     const spans = tokenSpans(sentence);
-    if (spans.length < 8) continue;
+    if (spans.length < 6) continue;
     const sentenceTokens = new Set(spans.map((s) => s.norm));
     const rnd = mulberry32(hashOf(sentence) || 7);
 
@@ -4553,7 +5926,12 @@ function localMcq(blocks, lang = 'ar', limit) {
     usedSentences.add(sentence);
   }
 
-  return { questions: items.slice(0, wanted), count: Math.min(items.length, wanted), rejected };
+  // A blank whose answer is a structural label («ملاحظة») or a function word is
+  // repaired - the blank moves to a real term of the same sentence - or dropped,
+  // and the wrong options come from the answer's own class.
+  const refined = refineMcq(items, blocks);
+  const questions = refined.slice(0, wanted);
+  return { questions, count: questions.length, rejected };
 }
 
 function pickPhraseDistractors(phrases, answer, sentence, rnd, sectionHint, need = 3) {
@@ -4584,11 +5962,14 @@ function pickPhraseDistractors(phrases, answer, sentence, rnd, sectionHint, need
 }
 
 function localGlossary(blocks, lang = 'ar') {
-  return extractGlossary(blocks, 24);
+  return refineGlossary(extractGlossary(blocks, 24), blocks);
 }
 
+// The extractor in text.js proposes rows; this gate is what the student sees.
+// A row without a full sentence around it, or with a unit the lecture never
+// gave, never reaches the table - whatever the extractor proposes.
 function localValues(blocks, lang = 'ar') {
-  return extractValues(blocks, 40);
+  return gateValueRows(extractValues(blocks, 40));
 }
 
 function countMindmap(node) {
@@ -6010,6 +7391,16 @@ ${docxBody(state, keys)}
 }
 
 // ---------- PDF: block model shared by both writers ----------
+
+// Word and PowerPoint sometimes carry list bullets as private-use glyphs from the Symbol
+// and Wingdings fonts (U+F0B7 etc.). No embedded text font can draw those code points, and
+// refusing a whole export over a bullet is worse than the bullet: map the common ones to a
+// real bullet and drop any other private-use character.
+const PUA_BULLETS = /[\uF0A4\uF0A7\uF0A8\uF0B7\uF0D2\uF0D8\uF0E0\uF0FC\uF076\uF0B1\uF0A1]/g;
+function normalizeGlyphText(s) {
+  return String(s == null ? '' : s).replace(PUA_BULLETS, '\u2022').replace(/[\uE000-\uF8FF]/g, '');
+}
+
 function pdfBlocks(state, keys) {
   const lang = state.lang;
   const blocks = [];
@@ -6033,7 +7424,9 @@ function pdfBlocks(state, keys) {
       });
     } else if (key === 'mindmap') {
       const walk = (n, d) => {
-        blocks.push({ type: d === 0 ? 'h2' : 'li', text: String(n.label || n.title || ''), indent: Math.min(3, d) });
+        // Indentation carries the hierarchy, so a deep branch must stay visibly deeper.
+        // Six levels of 12pt still leave the line 410pt wide on a 595pt page.
+        blocks.push({ type: d === 0 ? 'h2' : 'li', text: String(n.label || n.title || ''), indent: Math.min(6, d) });
         for (const c of n.children || []) walk(c, d + 1);
       };
       walk(v, 0);
@@ -6060,6 +7453,7 @@ function pdfBlocks(state, keys) {
       });
     }
   }
+  for (const b of blocks) if (typeof b.text === 'string') b.text = normalizeGlyphText(b.text);
   return blocks;
 }
 
@@ -6106,7 +7500,43 @@ function loadScript(src) {
 
 function pdfTextEngineReady() { return !!enginePromise; }
 
-// Loads fontkit + bidi-js + the embedded Arabic font. Rejects when the assets are
+// A character the writer was asked to set and no embedded font can draw. It is thrown,
+// never swallowed: the old writer skipped the glyph (`if (!gid) continue;`) and the file
+// came out with a drug name missing, which is the worst kind of quiet failure.
+class PdfGlyphError extends Error {
+  constructor(missing, kind) {
+    const list = [...missing.values()];
+    const hex = (cp) => 'U+' + cp.toString(16).toUpperCase().padStart(4, '0');
+    const shown = list.slice(0, 12).map((m) => `«${m.ch}» ${hex(m.ch.codePointAt(0))}${m.text ? ' — ' + m.text.slice(0, 40) : ''}`);
+    const more = list.length > 12 ? ` و${list.length - 12} غيرها / and ${list.length - 12} more` : '';
+    super(`PDF export refused: ${list.length} character(s) no embedded font can draw: ${shown.join('، ')}${more}. `
+      + `تعذّر تصدير PDF: ${list.length} حرفًا لا يوجد في الخطوط المدمجة، ومنها ${list.slice(0, 6).map((m) => '«' + m.ch + '»').join('، ')}. لم يُكتب ملف ناقص.`);
+    this.name = 'PdfGlyphError';
+    this.code = kind || 'glyph';
+    this.missing = list.map((m) => ({ ch: m.ch, codepoint: m.ch.codePointAt(0) }));
+  }
+}
+
+// The PDF writer embeds two fonts and chooses per glyph. Noto Sans Arabic is an
+// Arabic-script-only family: it has no Latin letters at all, so the second font is not a
+// nicety, it is the other half of the alphabet. DejaVu Sans covers Latin, Greek,
+// punctuation, math and the symbols study notes use, and its licence is free and
+// redistributable (Bitstream Vera + the public-domain DejaVu changes, version 2.37,
+// glyf outlines). Both ship as deferred assets, so the text PDF still works offline.
+const PDF_FONTS = [
+  { file: 'NotoSansArabic-Regular.ttf', base: 'NotoSansArabic-Regular', role: 'arabic' },
+  { file: 'DejaVuSans.ttf', base: 'DejaVuSans', role: 'latin' }
+];
+
+// A deploy that loses the Latin font, or ships one without Latin, must fail here rather
+// than write blank glyphs: this is the exact defect that shipped once already.
+const LATIN_PROBE = 'AaZz09%()[]{}<>=+-*/.,:;!?\'"&@#_|~^°±×÷½–—…•';
+
+function canDraw(font, cp) {
+  try { return !!font.hasGlyphForCodePoint(cp); } catch (e) { return false; }
+}
+
+// Loads fontkit + bidi-js + both embedded fonts. Rejects when the assets are
 // not available (first visit offline), so the caller can fall back to the print PDF.
 function loadPdfEngine() {
   if (enginePromise) return enginePromise;
@@ -6114,31 +7544,59 @@ function loadPdfEngine() {
     if (!window.fontkit) await loadScript(assetUrl('fontkit.umd.min.js'));
     if (!window.bidi_js) await loadScript(assetUrl('bidi.min.js'));
     if (!window.fontkit || !window.bidi_js) throw new Error('asset');
-    const res = await fetch(assetUrl('NotoSansArabic-Regular.ttf'));
-    if (!res.ok) throw new Error('font');
-    const fontBytes = new Uint8Array(await res.arrayBuffer());
-    const font = window.fontkit.create(fontBytes);
-    return { font, fontBytes, bidi: window.bidi_js() };
+    const fonts = [];
+    const fontBytes = [];
+    for (const spec of PDF_FONTS) {
+      const res = await fetch(assetUrl(spec.file));
+      if (!res.ok) throw new Error('font');
+      const bytes = new Uint8Array(await res.arrayBuffer());
+      fonts.push(Object.assign({ font: window.fontkit.create(bytes) }, spec));
+      fontBytes.push(bytes);
+    }
+    const gaps = new Map();
+    for (const ch of LATIN_PROBE) {
+      const cp = ch.codePointAt(0);
+      if (!fonts.some((f) => canDraw(f.font, cp))) gaps.set(cp, { ch, text: 'font probe' });
+    }
+    if (gaps.size) throw new PdfGlyphError(gaps, 'font');
+    return { fonts, fontBytes, bidi: window.bidi_js() };
   })().catch((e) => { enginePromise = null; throw e; });
   return enginePromise;
 }
 
-function makeShaper(font) {
-  const UPEM = font.unitsPerEm || 1000;
+// The characters in these blocks that no embedded font can draw. Empty means the text PDF
+// cannot silently lose a character. A build or CI gate can call this before shipping.
+function pdfCoverageGaps(blocks, engine) {
+  return [...missingGlyphs(blocks, engine.fonts).values()]
+    .map((m) => ({ char: m.ch, codepoint: m.ch.codePointAt(0), text: m.text }));
+}
+
+// `fonts` is the embedded face list in priority order: Arabic first, then the Latin
+// companion. Two fonts number their glyphs independently, so every glyph record carries
+// the face it came from (`fi`) and advances are read from that face's own unitsPerEm.
+function makeShaper(fonts) {
+  const UPEM = fonts.map((f) => f.unitsPerEm || 1000);
   const gidCache = new Map();
   const advCache = new Map();
+  const glyphIn = (fi, cp) => {
+    try { return fonts[fi].hasGlyphForCodePoint(cp) ? fonts[fi].glyphForCodePoint(cp).id : 0; } catch (e) { return 0; }
+  };
   const glyphFor = (cp) => {
     if (gidCache.has(cp)) return gidCache.get(cp);
-    let gid = 0;
-    try { gid = font.hasGlyphForCodePoint(cp) ? font.glyphForCodePoint(cp).id : 0; } catch (e) { gid = 0; }
-    gidCache.set(cp, gid);
-    return gid;
+    let hit = null;
+    for (let fi = 0; fi < fonts.length && !hit; fi++) {
+      const gid = glyphIn(fi, cp);
+      if (gid) hit = { fi, gid };
+    }
+    gidCache.set(cp, hit);
+    return hit;
   };
-  const advOf = (gid) => {
-    if (advCache.has(gid)) return advCache.get(gid);
+  const advOf = (fi, gid) => {
+    const key = fi + ':' + gid;
+    if (advCache.has(key)) return advCache.get(key);
     let a = 0;
-    try { a = font.getGlyph(gid).advanceWidth / UPEM; } catch (e) { a = 0; }
-    advCache.set(gid, a);
+    try { a = fonts[fi].getGlyph(gid).advanceWidth / UPEM[fi]; } catch (e) { a = 0; }
+    advCache.set(key, a);
     return a;
   };
   const jtOf = (cp) => JOIN.get(cp) || 'U';
@@ -6155,8 +7613,8 @@ function makeShaper(font) {
     for (let i = 0; i < cps.length; i++) {
       const cp = cps[i];
       if (jtOf(cp) === 'T') {
-        const gid = glyphFor(cp);
-        if (gid) glyphs[i] = { gid, chars: [cp], adv: advOf(gid) };
+        const g = glyphFor(cp);
+        if (g) glyphs[i] = { fi: g.fi, gid: g.gid, chars: [cp], adv: advOf(g.fi, g.gid) };
         continue;
       }
       const pi = prevNT(i);
@@ -6165,25 +7623,27 @@ function makeShaper(font) {
       const joinNext = ni >= 0 && connectsForward(cp) && connectsBackward(cps[ni]);
       if (cp === 0x644 && ni >= 0 && LIGS.has('lam+' + cps[ni].toString(16))) {
         const lig = LIGS.get('lam+' + cps[ni].toString(16));
-        const gid = glyphFor(joinPrev ? (lig[1] || lig[0]) : lig[0]);
-        if (gid) {
+        const g = glyphFor(joinPrev ? (lig[1] || lig[0]) : lig[0]);
+        if (g) {
           // A ligature glyph stands for two characters. The text stream is written in
           // visual order, so the pair is recorded in the order an extractor reverses.
-          glyphs[i] = { gid, chars: [cps[ni], cp], adv: advOf(gid) };
+          glyphs[i] = { fi: g.fi, gid: g.gid, chars: [cps[ni], cp], adv: advOf(g.fi, g.gid) };
           skip.add(ni);
+          continue;
         }
-        continue;
+        // No ligature glyph in any face: fall through and set the lam on its own. The old
+        // code `continue`d here and dropped both letters without a word.
       }
       const table = FORMS.get(cp);
-      let gid = 0;
+      let g = null;
       if (table) {
         const idx = joinPrev && joinNext ? 3 : joinPrev ? 1 : joinNext ? 2 : 0;
         const pcp = table[idx] || table[0];
-        if (pcp) gid = glyphFor(pcp);
+        if (pcp) g = glyphFor(pcp);
       }
-      if (!gid) gid = glyphFor(cp);
-      if (!gid) continue;
-      glyphs[i] = { gid, chars: [cp], adv: advOf(gid) };
+      if (!g) g = glyphFor(cp);
+      if (!g) continue; // unreachable for block text: the coverage check throws first
+      glyphs[i] = { fi: g.fi, gid: g.gid, chars: [cp], adv: advOf(g.fi, g.gid) };
     }
     return { glyphs, skip };
   }
@@ -6192,6 +7652,17 @@ function makeShaper(font) {
   function layoutLine(text, size, bidi) {
     const { glyphs, skip } = shapeLogical(text);
     const levels = bidi.getEmbeddingLevels(text, 'auto');
+    const lv = levels.levels || [];
+    // W5: a European terminator next to a European number belongs to the number. The
+    // vendored bidi build leaves a lone "%" at the paragraph level, so "5%" was drawn
+    // with the sign on the wrong side of the digits. Set it to the number's level instead.
+    for (let i = 0; i < text.length && lv.length; i++) {
+      if (bidi.getBidiCharTypeName(text[i]) !== 'ET') continue;
+      const prev = i - 1;
+      const next = i + 1;
+      if (prev >= 0 && bidi.getBidiCharTypeName(text[prev]) === 'EN') lv[i] = lv[prev];
+      else if (next < text.length && bidi.getBidiCharTypeName(text[next]) === 'EN') lv[i] = lv[next];
+    }
     const idx = [];
     for (let i = 0; i < glyphs.length; i++) idx.push(i);
     const flips = bidi.getReorderSegments(text, levels, 0, text.length - 1);
@@ -6204,9 +7675,19 @@ function makeShaper(font) {
     let x = 0;
     for (const i of idx) {
       if (skip.has(i)) continue;
-      const g = glyphs[i];
+      let g = glyphs[i];
       if (!g) continue;
-      out.push({ gid: g.gid, chars: g.chars, x: x * size });
+      // Bidi mirroring (UAX #9 rule L4): a bracket inside a right-to-left run has to be
+      // drawn as its mirror image, or "(Paracetamol)" in an Arabic sentence comes out as
+      // ")Paracetamol(". Only brackets have a mirror; the width is the same glyph pair.
+      if ((lv[i] & 1) === 1) {
+        const mch = bidi.getMirroredCharacter(text[i]);
+        if (mch) {
+          const mg = glyphFor(mch.codePointAt(0));
+          if (mg) g = { fi: mg.fi, gid: mg.gid, chars: [mch.codePointAt(0)], adv: advOf(mg.fi, mg.gid) };
+        }
+      }
+      out.push({ fi: g.fi, gid: g.gid, chars: g.chars, x: x * size });
       x += g.adv;
     }
     const baseRtl = levels.paragraphs.length ? (levels.paragraphs[0].level % 2 === 1) : true;
@@ -6278,12 +7759,45 @@ function cleanForPdf(text) {
     .trim();
 }
 
+// Every character the writer is about to set must be drawable by one of the embedded
+// fonts. Anything else is a defect, not a detail: the export refuses to write a file with
+// a character silently missing, and names what it could not draw.
+function missingGlyphs(blocks, fonts) {
+  const missing = new Map();
+  for (const b of blocks) {
+    const text = cleanForPdf(b.text);
+    for (const ch of text) {
+      const cp = ch.codePointAt(0);
+      if (cp === 0x20 || missing.has(cp)) continue;
+      if (fonts.some((f) => canDraw(f.font, cp))) continue;
+      missing.set(cp, { ch, text });
+    }
+  }
+  return missing;
+}
+
+// Font metrics in the 1000-unit space a PDF font descriptor uses, read from the face
+// itself (Noto Sans Arabic is 1000 upem, DejaVu Sans is 2048).
+function metricsOf(font) {
+  const upem = font.unitsPerEm || 1000;
+  const s = (v) => Math.round((v || 0) * 1000 / upem);
+  const bbox = font.bbox || { minX: -500, minY: -500, maxX: 1000, maxY: 1000 };
+  return {
+    bbox: [s(bbox.minX), s(bbox.minY), s(bbox.maxX), s(bbox.maxY)].join(' '),
+    ascent: s(font.ascent),
+    descent: s(font.descent),
+    capHeight: s(font.capHeight || font.ascent * 0.7)
+  };
+}
+
 // Builds a PDF whose text is real, selectable, shaped Arabic with an embedded font.
 async function buildTextPdf(blocks, title, engine) {
-  const { font, fontBytes, bidi } = engine;
-  const shaper = makeShaper(font);
-  const widths = new Map();
-  const unicode = new Map();
+  const { fonts, fontBytes, bidi } = engine;
+  const missing = missingGlyphs(blocks, fonts);
+  if (missing.size) throw new PdfGlyphError(missing, 'glyph');
+  const shaper = makeShaper(fonts.map((f) => f.font));
+  const widths = fonts.map(() => new Map());
+  const unicode = fonts.map(() => new Map());
   const pages = [];
   let ops = [];
   let y = PAGE_H - PAGE_MARGIN;
@@ -6295,17 +7809,31 @@ async function buildTextPdf(blocks, title, engine) {
     const lines = [];
     let cur = '';
     const spaceW = shaper.measure(' ', size);
+    // One token can be wider than the column: a long drug name (N-acetyl-p-benzoquinoneimin)
+    // or a URL. Now that Latin is actually drawn, such a token would run past the page edge,
+    // so it is broken by character. Nothing else about the wrapping changes.
+    const fit = (line) => {
+      if (shaper.measure(line, size) <= maxW) return [line];
+      const parts = [];
+      let piece = '';
+      for (const ch of line) {
+        if (piece && shaper.measure(piece + ch, size) > maxW) { parts.push(piece); piece = ch; } else piece += ch;
+      }
+      if (piece) parts.push(piece);
+      return parts.length ? parts : [line];
+    };
+    const push = (line) => { for (const p of fit(line)) lines.push(p); };
     for (const w of words) {
       if (/^\s+$/.test(w)) { cur += ' '; continue; }
       const test = cur ? cur + w : w;
       if (cur.trim() && shaper.measure(test, size) > maxW) {
-        lines.push(cur.trim());
+        push(cur.trim());
         cur = w;
       } else {
         cur = test;
       }
     }
-    if (cur.trim()) lines.push(cur.trim());
+    if (cur.trim()) push(cur.trim());
     void spaceW;
     return lines.length ? lines : [''];
   };
@@ -6323,10 +7851,14 @@ async function buildTextPdf(blocks, title, engine) {
       if (y - st.lh < PAGE_MARGIN) newPage();
       const lay = shaper.layoutLine(ln, st.size, bidi);
       const x0 = lay.baseRtl ? (PAGE_W - PAGE_MARGIN - indent - lay.width) : (PAGE_MARGIN + indent);
-      ops.push(`BT /F1 ${st.size} Tf ${color} rg`);
+      ops.push(`BT ${color} rg`);
+      let face = -1;
       for (const g of lay.glyphs) {
-        if (!widths.has(g.gid)) widths.set(g.gid, Math.round(shaper.advOf(g.gid) * 1000));
-        if (!unicode.has(g.gid)) unicode.set(g.gid, String.fromCodePoint(...g.chars));
+        // One Tf per run of glyphs from the same face; each glyph carries its own absolute
+        // position, so switching faces mid-line costs one operator and nothing else.
+        if (g.fi !== face) { ops.push(`/F${g.fi + 1} ${st.size} Tf`); face = g.fi; }
+        if (!widths[g.fi].has(g.gid)) widths[g.fi].set(g.gid, Math.round(shaper.advOf(g.fi, g.gid) * 1000));
+        if (!unicode[g.fi].has(g.gid)) unicode[g.fi].set(g.gid, String.fromCodePoint(...g.chars));
         ops.push(`1 0 0 1 ${(x0 + g.x).toFixed(2)} ${(y - st.size * 0.82).toFixed(2)} Tm <${hex4(g.gid)}> Tj`);
       }
       ops.push('ET');
@@ -6342,42 +7874,57 @@ async function buildTextPdf(blocks, title, engine) {
   const add = (body) => { objs.push(body); return objs.length; };
   const addStream = (dict, data) => { const id = add(null); streams.set(id, { dict, data }); return id; };
 
-  const gids = [...widths.keys()].sort((a, b) => a - b);
-  const wArr = gids.map((g) => `${g} [${widths.get(g)}]`).join(' ');
-  const cmapEntries = [...unicode.entries()].sort((a, b) => a[0] - b[0])
-    .map(([gid, s]) => `<${hex4(gid)}> <${utf16beHex(s).slice(4)}>`).join('\n');
-  const cmap = '/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n'
-    + '/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n'
-    + '/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n'
-    + '1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n'
-    + `${unicode.size} beginbfchar\n${cmapEntries}\nendbfchar\n`
-    + 'endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend';
+  const cmapOf = (map) => {
+    const entries = [...map.entries()].sort((a, b) => a[0] - b[0])
+      .map(([gid, s]) => `<${hex4(gid)}> <${utf16beHex(s).slice(4)}>`).join('\n');
+    return '/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n'
+      + '/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n'
+      + '/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n'
+      + '1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n'
+      + `${map.size} beginbfchar\n${entries}\nendbfchar\n`
+      + 'endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend';
+  };
 
   add(null); add(null);
-  const fontId = add(null);
-  const cidId = add(null);
-  const descId = add(null);
-  const fileId = add(null);
-  const cmapId = addStream(`/Length ${latin1Bytes(cmap).length}`, latin1Bytes(cmap));
+  const faces = fonts.map((f, i) => {
+    const cmap = cmapOf(unicode[i]);
+    return {
+      fontId: add(null),
+      cidId: add(null),
+      descId: add(null),
+      fileId: add(null),
+      cmapId: addStream(`/Length ${latin1Bytes(cmap).length}`, latin1Bytes(cmap))
+    };
+  });
   const pageIds = pages.map(() => add(null));
   const contentIds = pages.map(() => add(null));
   const infoId = add(null);
 
-  const zFont = await deflate(fontBytes);
-  if (zFont) streams.set(fileId, { dict: `/Length ${zFont.length} /Length1 ${fontBytes.length} /Filter /FlateDecode`, data: zFont });
-  else streams.set(fileId, { dict: `/Length ${fontBytes.length} /Length1 ${fontBytes.length}`, data: fontBytes });
+  for (let i = 0; i < fonts.length; i++) {
+    const spec = fonts[i];
+    const face = faces[i];
+    const bytes = fontBytes[i];
+    const zFont = await deflate(bytes);
+    if (zFont) streams.set(face.fileId, { dict: `/Length ${zFont.length} /Length1 ${bytes.length} /Filter /FlateDecode`, data: zFont });
+    else streams.set(face.fileId, { dict: `/Length ${bytes.length} /Length1 ${bytes.length}`, data: bytes });
 
-  objs[fontId - 1] = `<< /Type /Font /Subtype /Type0 /BaseFont /NotoSansArabic-Regular /Encoding /Identity-H /DescendantFonts [${cidId} 0 R] /ToUnicode ${cmapId} 0 R >>`;
-  objs[cidId - 1] = `<< /Type /Font /Subtype /CIDFontType2 /BaseFont /NotoSansArabic-Regular /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor ${descId} 0 R /W [${wArr}] /CIDToGIDMap /Identity /DW 1000 >>`;
-  objs[descId - 1] = '<< /Type /FontDescriptor /FontName /NotoSansArabic-Regular /Flags 4 '
-    + '/FontBBox [-493 -548 9747 1431] /ItalicAngle 0 /Ascent 1374 /Descent -738 /CapHeight 700 /StemV 80 '
-    + `/FontFile2 ${fileId} 0 R >>`;
+    const gids = [...widths[i].keys()].sort((a, b) => a - b);
+    const wArr = gids.map((g) => `${g} [${widths[i].get(g)}]`).join(' ');
+    const m = metricsOf(spec.font);
+    objs[face.fontId - 1] = `<< /Type /Font /Subtype /Type0 /BaseFont /${spec.base} /Encoding /Identity-H /DescendantFonts [${face.cidId} 0 R] /ToUnicode ${face.cmapId} 0 R >>`;
+    objs[face.cidId - 1] = `<< /Type /Font /Subtype /CIDFontType2 /BaseFont /${spec.base} /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor ${face.descId} 0 R /W [${wArr}] /CIDToGIDMap /Identity /DW 1000 >>`;
+    objs[face.descId - 1] = `<< /Type /FontDescriptor /FontName /${spec.base} /Flags 4 `
+      + `/FontBBox [${m.bbox}] /ItalicAngle 0 /Ascent ${m.ascent} /Descent ${m.descent} /CapHeight ${m.capHeight} /StemV 80 `
+      + `/FontFile2 ${face.fileId} 0 R >>`;
+  }
+
+  const fontResources = fonts.map((f, i) => `/F${i + 1} ${faces[i].fontId} 0 R`).join(' ');
 
   pages.forEach((opsArr, i) => {
     const body = opsArr.join('\n');
     contentIds[i] = addStream(`/Length ${latin1Bytes(body).length}`, latin1Bytes(body));
     objs[pageIds[i] - 1] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PAGE_W} ${PAGE_H}] `
-      + `/Resources << /Font << /F1 ${fontId} 0 R >> /ProcSet [/PDF /Text] >> /Contents ${contentIds[i]} 0 R >>`;
+      + `/Resources << /Font << ${fontResources} >> /ProcSet [/PDF /Text] >> /Contents ${contentIds[i]} 0 R >>`;
   });
   objs[0] = '<< /Type /Catalog /Pages 2 0 R >>';
   objs[1] = `<< /Type /Pages /Kids [${pageIds.map((id) => id + ' 0 R').join(' ')}] /Count ${pages.length} >>`;
@@ -6666,6 +8213,10 @@ async function exportOne(state, keys, format) {
       downloadBlob(name, blob);
       return { name, kind: 'pdf-text', text: true, count: used.length, names };
     } catch (e) {
+      // A character no embedded font can draw is a real defect: log it by name so it can
+      // never pass as a clean export, then still hand the student a complete document
+      // (the print pages draw it with the device fonts) and say it came out as images.
+      if (e && e.name === 'PdfGlyphError') console.error('[a17] PDF text export refused:', e.message);
       // Offline on a first visit, or the font/shaping assets could not load: fall back
       // to the print-style pages rather than failing the export.
       const blob = await makePrintPdf(state, used);
@@ -6720,7 +8271,7 @@ async function exportAllZip(state, keys) {
   return { name, count: files, names: [...names, mdLabel], keys: used.length };
 }
 
-return { safeName, titleSlug, fileName, downloadBlob, toMarkdown, normalizeGlossary, normalizeValues, makeDocx, AR_FORMS, AR_LIGS, AR_JOIN, pdfTextEngineReady, loadPdfEngine, makeTextPdf, makePrintPdf, writtenKeys, exportOne, exportableKeys, exportAllZip };
+return { safeName, titleSlug, fileName, downloadBlob, toMarkdown, normalizeGlossary, normalizeValues, makeDocx, normalizeGlyphText, AR_FORMS, AR_LIGS, AR_JOIN, pdfTextEngineReady, PdfGlyphError, PDF_FONTS, loadPdfEngine, pdfCoverageGaps, makeTextPdf, makePrintPdf, writtenKeys, exportOne, exportableKeys, exportAllZip };
 })();
 
 /* ---- storage.js ---- */
@@ -6738,6 +8289,8 @@ const CAP_BYTES = 200 * 1024 * 1024;   // hard ceiling for the whole library
 const WARN_RATIO = 0.85;               // start warning before the ceiling
 const LS_INDEX = 'a17.library.v2';
 const LS_DRAFT = 'a17.draft.v1';
+const LS_PERSIST = 'a17.persist.v1';
+const LS_BACKUP = 'a17.backup.v1';
 const DB_NAME = 'mudarasa';
 const DB_VERSION = 1;
 const STORES = ['lectures', 'texts', 'drafts', 'meta'];
@@ -6937,6 +8490,8 @@ async function saveLecture(record) {
     });
   }
   await rebuildIndex();
+  // a save is the moment the library matters: ask the browser to keep it
+  if (!persistPromise) requestPersistentStorage();
   return { bytes: size, usage: usageFromIndex() };
 }
 
@@ -7227,6 +8782,7 @@ async function exportBundle(lectures) {
   zip.file('viewer.html', viewerHtml(manifest, lectures));
   zip.file('README.txt', BUNDLE_README);
   const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
+  noteBackup({ kind: 'bundle', count: lectures.length });
   return { blob, manifest };
 }
 
@@ -7282,7 +8838,134 @@ async function importBundle(file) {
   return result;
 }
 
-return { CAP_BYTES, WARN_RATIO, LS_INDEX, LS_DRAFT, StorageError, storageAvailable, openDb, bytesOfText, recordBytes, fmtBytes, readIndex, writeIndex, usageFromIndex, browserQuota, listFull, getLecture, evictionCandidate, saveLecture, LS_LEGACY, migrateLegacyLibrary, deleteLecture, clearLibrary, saveDraft, loadDraft, clearDraft, draftPointer, BUNDLE_FORMAT, BUNDLE_VERSION, exportBundle, readBundle, importBundle };
+// ---------- durable storage protection ----------
+// A student's library can disappear without a single failed write: iOS Safari
+// deletes a site's data after seven days without a visit, and every browser
+// evicts under disk pressure. persist() is the only way to ask the browser to
+// keep this origin; it is a request, not a guarantee, so the app also says
+// plainly that the library lives on this device only and shows when it was
+// last backed up.
+let persistPromise = null;
+let persistKnown = null;
+
+async function requestPersistentStorage(opts) {
+  // the student may press the button again after a refusal: ask the browser anew
+  if (opts && opts.force) persistPromise = null;
+  if (persistPromise) return persistPromise;
+  persistPromise = (async () => {
+    const out = { supported: false, persisted: false, askedAt: Date.now() };
+    try {
+      const sm = typeof navigator !== 'undefined' ? navigator.storage : null;
+      if (sm && typeof sm.persist === 'function') {
+        out.supported = true;
+        let kept = false;
+        try { if (typeof sm.persisted === 'function') kept = await sm.persisted(); } catch (e) { kept = false; }
+        if (!kept) {
+          try { kept = await sm.persist(); } catch (e) { kept = false; }
+        }
+        out.persisted = !!kept;
+      }
+    } catch (e) { /* the browser refused to answer */ }
+    persistKnown = out;
+    try { localStorage.setItem(LS_PERSIST, JSON.stringify(out)); } catch (e) { /* ignore */ }
+    return out;
+  })();
+  return persistPromise;
+}
+
+// What we already know, without asking again.
+function persistStatus() {
+  if (persistKnown) return persistKnown;
+  try {
+    const raw = localStorage.getItem(LS_PERSIST);
+    if (raw) {
+      const v = JSON.parse(raw);
+      if (v && typeof v === 'object') { persistKnown = v; return v; }
+    }
+  } catch (e) { /* ignore */ }
+  return { supported: null, persisted: false, askedAt: 0 };
+}
+
+function noteBackup(info) {
+  const row = {
+    at: Date.now(),
+    kind: (info && info.kind) || 'bundle',
+    count: (info && Number(info.count)) || 0
+  };
+  try { localStorage.setItem(LS_BACKUP, JSON.stringify(row)); } catch (e) { /* ignore */ }
+  return row;
+}
+
+function lastBackup() {
+  try {
+    const raw = localStorage.getItem(LS_BACKUP);
+    if (!raw) return null;
+    const v = JSON.parse(raw);
+    return v && v.at ? v : null;
+  } catch (e) { return null; }
+}
+
+// What the library actually is: one device, no server copy.
+function libraryScope() {
+  const p = persistStatus();
+  const b = lastBackup();
+  return {
+    deviceOnly: true,
+    persisted: !!p.persisted,
+    supported: p.supported,
+    backupAt: b ? b.at : 0,
+    backupCount: b ? b.count : 0
+  };
+}
+
+// ---------- install to the home screen ----------
+// A standalone app is kept differently from a tab, and on iOS it is the only
+// way a student keeps the library past the seven-day cleanup.
+let installEvent = null;
+
+function watchInstallPrompt() {
+  if (typeof window === 'undefined' || !window.addEventListener) return;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    installEvent = e;
+    try { window.dispatchEvent(new Event('a17-install-available')); } catch (err) { /* ignore */ }
+  });
+  window.addEventListener('appinstalled', () => { installEvent = null; });
+}
+
+function canPromptInstall() { return !!installEvent; }
+
+async function promptInstall() {
+  if (!installEvent) return { outcome: 'unavailable' };
+  const ev = installEvent;
+  installEvent = null;
+  try {
+    ev.prompt();
+    const choice = await ev.userChoice;
+    return { outcome: (choice && choice.outcome) || 'dismissed' };
+  } catch (e) {
+    return { outcome: 'failed' };
+  }
+}
+
+function isStandalone() {
+  try {
+    if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+    if (typeof navigator !== 'undefined' && navigator.standalone === true) return true;
+  } catch (e) { /* ignore */ }
+  return false;
+}
+
+function isIosSafari() {
+  try {
+    const ua = String((typeof navigator !== 'undefined' && navigator.userAgent) || '');
+    if (!/iPad|iPhone|iPod/.test(ua)) return false;
+    // every iOS browser is WebKit, but only Safari has "Add to Home Screen"
+    return !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  } catch (e) { return false; }
+}
+
+return { CAP_BYTES, WARN_RATIO, LS_INDEX, LS_DRAFT, LS_PERSIST, LS_BACKUP, StorageError, storageAvailable, openDb, bytesOfText, recordBytes, fmtBytes, readIndex, writeIndex, usageFromIndex, browserQuota, listFull, getLecture, evictionCandidate, saveLecture, LS_LEGACY, migrateLegacyLibrary, deleteLecture, clearLibrary, saveDraft, loadDraft, clearDraft, draftPointer, BUNDLE_FORMAT, BUNDLE_VERSION, exportBundle, readBundle, importBundle, requestPersistentStorage, persistStatus, noteBackup, lastBackup, libraryScope, watchInstallPrompt, canPromptInstall, promptInstall, isStandalone, isIosSafari };
 })();
 
 /* ---- app.js ---- */
@@ -7338,6 +9021,15 @@ const { migrateLegacyLibrary } = __a17mods['storage'];
 const { usageFromIndex } = __a17mods['storage'];
 const { evictionCandidate } = __a17mods['storage'];
 const { fmtBytes } = __a17mods['storage'];
+const { requestPersistentStorage } = __a17mods['storage'];
+const { persistStatus } = __a17mods['storage'];
+const { lastBackup } = __a17mods['storage'];
+const { libraryScope } = __a17mods['storage'];
+const { watchInstallPrompt } = __a17mods['storage'];
+const { canPromptInstall } = __a17mods['storage'];
+const { promptInstall } = __a17mods['storage'];
+const { isStandalone } = __a17mods['storage'];
+const { isIosSafari } = __a17mods['storage'];
 // App shell: state, wiring, i18n, settings, library, exports, storage guard.
 
 
@@ -7603,7 +9295,7 @@ function applyLang() {
   renderLibrary();
   safeLabel(renderStorageMeter);
   if (state.lecture && state.activeKeys.length) {
-    renderResults(state);
+    renderResultsWired();
   }
   fillSettingsForm();
 }
@@ -8216,7 +9908,7 @@ async function startProcessing() {
     return;
   }
   $('paneProgress').hidden = true;
-  renderResults(state);
+  renderResultsWired();
   setDirty(true);
   await saveToLibrary();
   $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -8499,7 +10191,7 @@ async function openLibraryItem(item) {
   state.staleOutputs = false;
   showExtracted();
   clearStaleNote();
-  renderResults(state);
+  renderResultsWired();
   setDirty(false);
   $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -8596,6 +10288,159 @@ function renderStorageMeter(usageIn) {
   if (be) be.textContent = x('bundle.export');
   const bi = document.getElementById('a17BundleImport');
   if (bi) bi.textContent = x('bundle.import');
+  renderProtection();
+}
+
+// ---------- durable storage protection card ----------
+// One place that says, plainly: the library is on this device only, this is
+// when it was last backed up, and this is what keeps the browser from clearing
+// it. No reassurance the app cannot keep.
+function renderProtection() {
+  const section = document.getElementById('library');
+  if (!section) return;
+  const lang = state.lang;
+  let box = document.getElementById('a17Protect');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'a17Protect';
+    box.className = 'a17-protect';
+    box.style.cssText = 'margin:14px 0 6px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff';
+    const anchor = document.getElementById('a17Bundle') || document.getElementById('a17Storage');
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor.nextSibling);
+    else section.appendChild(box);
+  }
+  const scope = libraryScope();
+  box.innerHTML = '';
+  const add = (text, cls, tag) => {
+    const p = document.createElement(tag || 'p');
+    if (cls) p.className = cls;
+    p.textContent = text;
+    p.style.margin = '0 0 6px';
+    box.appendChild(p);
+    return p;
+  };
+  const button = (label, onClick) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ghost-btn';
+    b.textContent = label;
+    b.style.marginInlineEnd = '8px';
+    b.addEventListener('click', onClick);
+    box.appendChild(b);
+    return b;
+  };
+
+  const head = add(t(lang, 'lib.protectTitle'), 'hint');
+  head.style.fontWeight = '600';
+  add(t(lang, 'lib.deviceOnly'));
+
+  if (scope.persisted) {
+    add(t(lang, 'lib.persistGranted'));
+  } else if (scope.supported === false) {
+    add(t(lang, 'lib.persistUnsupported'));
+  } else {
+    add(t(lang, 'lib.persistAsk'));
+    button(t(lang, 'lib.persistAskBtn'), async () => {
+      const res = await requestPersistentStorage({ force: true });
+      renderStorageMeter();
+      toast(res && res.persisted ? t(state.lang, 'lib.persistGranted') : t(state.lang, 'lib.persistUnsupported'));
+    });
+  }
+
+  const when = scope.backupAt ? fmtStamp(scope.backupAt, lang) : '';
+  add(when ? t(lang, 'lib.backupAt', { when }) : t(lang, 'lib.backupNever'));
+  button(t(lang, 'lib.backupNow'), async () => {
+    await doExportBundle();
+    renderStorageMeter();
+  });
+
+  if (!isStandalone()) {
+    const h2 = add(t(lang, 'lib.installTitle'));
+    h2.style.fontWeight = '600';
+    h2.style.marginTop = '10px';
+    add(t(lang, 'lib.installBody'));
+    if (canPromptInstall()) {
+      button(t(lang, 'lib.installBtn'), async () => {
+        await promptInstall();
+        renderStorageMeter();
+      });
+    } else if (isIosSafari()) {
+      add(t(lang, 'lib.installIosBody'));
+    }
+  }
+  if (isIosSafari()) add(t(lang, 'lib.persistIos'));
+}
+
+// ---------- values table: a row the student does not trust can go ----------
+// The table is drawn by render.js; the delete control is attached here so the
+// table stays one component and the action lives with the app's state.
+let valueObserver = null;
+
+function wireValueDeletes() {
+  const panels = document.getElementById('panels');
+  if (!panels) return;
+  if (panels.dataset.a17DelBound !== '1') {
+    panels.dataset.a17DelBound = '1';
+    panels.addEventListener('click', onValueRowDelete);
+  }
+  if (!valueObserver && typeof MutationObserver !== 'undefined') {
+    valueObserver = new MutationObserver(() => tagValueRows());
+    valueObserver.observe(panels, { childList: true, subtree: true });
+  }
+  tagValueRows();
+}
+
+function tagValueRows() {
+  const rows = state.outputs && state.outputs.values;
+  if (!Array.isArray(rows) || !rows.length) return;
+  const table = document.querySelector('#panels table');
+  if (!table) return;
+  const headRow = table.querySelector('thead tr');
+  if (headRow && headRow.dataset.a17Tagged !== '1') {
+    headRow.dataset.a17Tagged = '1';
+    const th = document.createElement('th');
+    th.setAttribute('aria-label', t(state.lang, 'values.deleteRow'));
+    th.style.padding = '8px 6px';
+    th.style.borderBottom = '1px solid var(--line-strong)';
+    headRow.appendChild(th);
+  }
+  const trs = table.querySelectorAll('tbody tr');
+  Array.prototype.forEach.call(trs, (tr, i) => {
+    if (tr.dataset.a17Tagged === '1' || i >= rows.length) return;
+    tr.dataset.a17Tagged = '1';
+    const td = document.createElement('td');
+    td.style.padding = '8px 6px';
+    td.style.borderBottom = '1px solid var(--line)';
+    td.style.verticalAlign = 'top';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'quiet-btn icon-only';
+    btn.dataset.a17Del = String(i);
+    btn.title = t(state.lang, 'values.deleteRow');
+    btn.setAttribute('aria-label', t(state.lang, 'values.deleteRow'));
+    btn.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg>';
+    td.appendChild(btn);
+    tr.appendChild(td);
+  });
+}
+
+async function onValueRowDelete(ev) {
+  const target = ev.target && ev.target.closest ? ev.target.closest('[data-a17-del]') : null;
+  if (!target) return;
+  const idx = Number(target.dataset.a17Del);
+  const rows = state.outputs && state.outputs.values;
+  if (!Array.isArray(rows) || !Number.isInteger(idx) || idx < 0 || idx >= rows.length) return;
+  rows.splice(idx, 1);
+  renderResultsWired();
+  toast(t(state.lang, 'values.deleted'));
+  if (state.lecture && state.lecture.id && state.lastSavedAt) {
+    try { await saveToLibrary(); } catch (e) { /* the table change stays on screen either way */ }
+  }
+}
+
+function renderResultsWired() {
+  renderResults(state);
+  wireValueDeletes();
 }
 
 function warnLowSpace() {
@@ -8768,7 +10613,7 @@ async function restoreDraft() {
     : OUTPUT_KEYS.filter((k) => outputCount(k, state.outputs) > 0);
   showExtracted();
   if (state.activeKeys.length) {
-    renderResults(state);
+    renderResultsWired();
     if (draft.staleOutputs) markOutputsStale();
   }
   setDirty(true);
@@ -8842,7 +10687,7 @@ function wire() {
         : `${res.ocr.pagesRead} pages read, ${res.ocr.chars} characters` + (unread ? ` — ${unread} page(s) could not be read` : ' — review the text before processing');
     } catch (e) {
       note.textContent = e.code === 'ocr.noEngine'
-        ? (state.lang === 'ar' ? 'محرك القراءة غير محفوظ على الجهاز — تحتاج اتصالًا واحدًا أول مرة.' : 'The reading engine is not cached on this device — one connection is needed the first time.')
+        ? (state.lang === 'ar' ? 'محرك القراءة مش محفوظ على الجهاز. بعد أول زيارة، المحاضرات العربية تشتغل أوفلاين؛ أول صفحة إنجليزية محتاجة اتصال مرة واحدة.' : 'The reading engine is not cached on this device. After one visit, Arabic lectures work offline; the first English page needs one online visit.')
         : (state.lang === 'ar' ? 'تعذّرت قراءة الملف صورًا.' : 'The file could not be read as images.');
     } finally {
       btn.disabled = false;
@@ -8900,6 +10745,12 @@ function wire() {
   $('navHow').addEventListener('click', () => $('how').scrollIntoView({ behavior: 'smooth' }));
   $('navLib').addEventListener('click', () => $('library').scrollIntoView({ behavior: 'smooth' }));
   ensureCameraButton();
+
+  // Durable storage: ask once at start, and again whenever the browser offers to
+  // install the app (a standalone app is kept differently from a tab).
+  watchInstallPrompt();
+  window.addEventListener('a17-install-available', () => { renderStorageMeter(); });
+  requestPersistentStorage().then(() => { renderStorageMeter(); }).catch(() => {});
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {

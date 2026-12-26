@@ -162,7 +162,100 @@
     });
   }, true);
 
-  /* ---- 3. leave the "getting ready" state once the app has wired itself ---- */
+  /* ---- 3. a file that is only pictures ----
+     extract.js dispatches these while it reads a whole file as page images: a
+     photographed handout has no text layer at all, so the read is the only way
+     to a lecture and it can run for minutes on a phone. It gets a cancel next
+     to the upload status, and when it cannot run the preview says why in the
+     same words the rest of the app uses, instead of the file ending in a
+     message with nothing to press. */
+  var ocrCancel = null;
+
+  function isArabic() { return (html.getAttribute('lang') || 'ar') !== 'en'; }
+
+  function clearCancel() {
+    if (ocrCancel && ocrCancel.parentNode) ocrCancel.parentNode.removeChild(ocrCancel);
+    ocrCancel = null;
+  }
+
+  function showCancel() {
+    if (ocrCancel) return;
+    var status = d.getElementById('uploadStatus');
+    if (!status || !status.parentNode) return;
+    var btn = d.createElement('button');
+    btn.type = 'button';
+    btn.className = 'preview-toggle';
+    btn.id = 'a17OcrCancel';
+    btn.textContent = isArabic() ? 'إلغاء القراءة' : 'Cancel reading';
+    btn.addEventListener('click', function (event) {
+      event.preventDefault();
+      btn.disabled = true;
+      btn.textContent = isArabic() ? 'جارٍ الإلغاء…' : 'Cancelling…';
+      try { d.dispatchEvent(new CustomEvent('a17:cancel-extraction')); } catch (e) { /* older engine */ }
+    });
+    status.parentNode.insertBefore(btn, status.nextSibling);
+    ocrCancel = btn;
+  }
+
+  // The app relabels this control for a readable PDF; for a file with no text
+  // layer the honest label is the plain one.
+  function resetOcrCopy() {
+    var label = d.getElementById('ocrBtnLabel');
+    var note = d.getElementById('ocrNote');
+    if (label) {
+      label.textContent = isArabic()
+        ? 'النص طالع بحروف مقلوبة؟ اقرأه صور'
+        : 'Text looks garbled? Read it as images';
+    }
+    if (note) { note.textContent = ''; note.hidden = true; }
+  }
+
+  function markNoText(detail) {
+    var why = detail && detail.reason;
+    var btn = d.getElementById('ocrBtn');
+    var label = d.getElementById('ocrBtnLabel');
+    var note = d.getElementById('ocrNote');
+    var ar = isArabic();
+    if (label) {
+      label.textContent = ar ? 'اقرأه صور — الملف صور بلا نص' : 'Read as images — this file has no text layer';
+    }
+    if (note) {
+      if (why === 'ocr.noEngine' || why === 'ocr.unavailable') {
+        note.textContent = ar
+          ? 'محرك القراءة غير محفوظ على الجهاز — تحتاج اتصالًا واحدًا أول مرة، ثم يبقى على الجهاز.'
+          : 'The reading engine is not cached on this device — one connection is needed the first time, then it stays on the device.';
+      } else if (why === 'ocr.cancelled') {
+        note.textContent = ar
+          ? 'أُلغيت القراءة. اضغط «اقرأه صور» لتبدأ من جديد.'
+          : 'Reading was cancelled. Press “Read as images” to start again.';
+      } else {
+        note.textContent = ar
+          ? 'الملف كله صور بلا طبقة نص، فلم يظهر نص للاستخراج. اضغط «اقرأه صور» ليُقرأ على الجهاز — الملف الطويل قد يستغرق دقائق.'
+          : 'The file is all page images with no text layer, so there was no text to extract. Press “Read as images” to read it on this device — a long file can take minutes.';
+      }
+      note.hidden = false;
+    }
+    if (btn) btn.hidden = false;
+  }
+
+  d.addEventListener('a17:ocr-start', function () {
+    showCancel();
+    resetOcrCopy();
+  });
+  d.addEventListener('a17:ocr-end', function () { clearCancel(); });
+  d.addEventListener('a17:ocr-pending', function (event) {
+    clearCancel();
+    // The app opens the preview right after the extraction resolves and relabels
+    // the control there, so this waits one task to have the last word.
+    var detail = event && event.detail;
+    setTimeout(function () { markNoText(detail); }, 0);
+  });
+  d.addEventListener('change', function (event) {
+    var t = event.target;
+    if (t && t.id === 'fileInput') { clearCancel(); resetOcrCopy(); }
+  }, true);
+
+  /* ---- 4. leave the "getting ready" state once the app has wired itself ---- */
   function markReady() {
     if (!html.classList.contains('app-booting')) return;
     html.classList.remove('app-booting');

@@ -16,7 +16,7 @@ export const OCR_CONF = 60;              // words below this are highlighted
 export const MIN_PAGE_CHARS = 8;         // no text layer at all
 export const SPARSE_PAGE_CHARS = 40;     // a header or a page number only
 export const RENDER_SCALE = 2;
-export const LANGS = 'ara+eng';
+export const LANGS = 'ara+eng';            // the full set; DEFAULT_LANGS is what loads first
 const MAX_PIXELS = 4.2e6;                // keeps a scale-2 A4 page inside mobile memory
 
 // ---------- per-page decision ----------
@@ -60,17 +60,55 @@ export function ocrAvailable() {
 }
 
 // ---------- engine ----------
-// Where the engine files live. The default is the sibling vendor folder of this
-// module (app/ocr.js → app/vendor-tesseract-). A build that moves them
-// can point somewhere else once, at start-up.
+// The engine and the language models are served from this repo, never from a CDN.
+// A student who read one page in a lecture hall with no signal has to be able to
+// read the next one, so nothing on this path may need the network after the first
+// use. What ships, and where it came from (all Apache-2.0, see
+// vendor-ocr-LICENSES.txt for the byte hashes):
+//
+//   vendor-ocr-tesseract.min.js        tesseract.js 6.0.1
+//   vendor-ocr-worker.min.js           tesseract.js 6.0.1
+//   vendor-ocr-core-simd-lstm.wasm.js  tesseract.js-core 6.0.0 (SIMD)
+//   vendor-ocr-core-lstm.wasm.js       tesseract.js-core 6.0.0 (no SIMD: older iPhones)
+//   vendor-ocr-ara.traineddata.gz      @tesseract.js-data/ara 4.0.0_best_int
+//   vendor-ocr-eng.traineddata.gz      @tesseract.js-data/eng 4.0.0_best_int
+//
+// Pinned by content: the build copies these bytes, so there is no moving branch
+// to drift under the app. The language models are NOT fetched through tesseract's
+// langPath; ocr.js fetches the .gz itself (the service worker caches it like any
+// other asset) and seeds tesseract's own IndexedDB cache, which it reads before
+// it ever touches the network. That seed is what makes the offline session work.
+export const OCR_LOCAL = {
+  script: 'vendor-ocr-tesseract.min.js',
+  worker: 'vendor-ocr-worker.min.js',
+  coreSimd: 'vendor-ocr-core-simd-lstm.wasm.js',
+  corePlain: 'vendor-ocr-core-lstm.wasm.js',
+  lang: {
+    ara: 'vendor-ocr-ara.traineddata.gz',
+    eng: 'vendor-ocr-eng.traineddata.gz'
+  }
+};
+
+// Kept for a build that cannot ship the engine files, and as the last-resort
+// language path for a browser with IndexedDB disabled. The language URL is pinned
+// to a commit, not to the gh-pages branch it used to follow.
+export const OCR_CDN = {
+  script: 'https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js',
+  worker: 'https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/worker.min.js',
+  core: 'https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0',
+  lang: 'https://cdn.jsdelivr.net/gh/naptha/tessdata@806cd9adc8c6e8abc11c782db1818c990576bebc/4.0.0_fast'
+};
+
+// The app reads Arabic by default. English is a 2.9 MB model that most pages never
+// need, so it is loaded only when a page turns out to carry English (see ocrCanvas).
+export const DEFAULT_LANGS = 'ara';
+
 let assetsBase = null;
 let assetsOverride = null;
 
-// Accepts either a directory (default file names inside it) or an explicit map,
-// because a bundler that renames files cannot be served by a directory alone:
-// tesseract builds `${corePath}/<its own file name>` and
-// `${langPath}/<lang>.traineddata.gz` itself, so those two must stay folders
-// with the original names inside.
+// Accepts either a directory (the original names inside it) or an explicit map.
+// A directory works for script/worker/core; the language files are addressed
+// individually now, because a flat build has no directories to put them in.
 export function setOcrAssetsBase(value) {
   if (!value) { assetsBase = null; assetsOverride = null; return; }
   if (typeof value === 'string') {
@@ -82,56 +120,107 @@ export function setOcrAssetsBase(value) {
     script: value.script || '',
     worker: value.worker || '',
     core: value.core ? String(value.core).replace(/[/]?$/, '') : '',
-    lang: value.lang ? String(value.lang).replace(/[/]?$/, '') : ''
+    coreSimd: value.coreSimd || '',
+    corePlain: value.corePlain || '',
+    lang: value.lang ? String(value.lang).replace(/[/]?$/, '') : '',
+    langs: value.langs || null
   };
   assetsBase = null;
 }
 
-// The engine is served from jsDelivr by default, at pinned versions: the app
-// build does not ship vendor/tesseract any more, and a default that points at a
-// folder which is not there is a 404 in production. A self-hosted build calls
-// setOcrAssetsBase('/vendor-tesseract-') once and gets the local files back.
-export const OCR_CDN = {
-  script: 'https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js',
-  worker: 'https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/worker.min.js',
-  core: 'https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0',
-  lang: 'https://cdn.jsdelivr.net/gh/naptha/tessdata@gh-pages/4.0.0_fast'
-};
-
 // Deliberately no module-relative URL resolution here: the build inlines
 // modules into a classic script, where that syntax is a parse error. Everything
-// is either the pinned CDN constant above or an explicit base the caller passes.
+// is either the self-hosted constant above or an explicit base the caller passes.
 function documentRelative(path) {
   try { return new URL(path, document.baseURI).href; } catch (e) { return path; }
 }
 
-// Where the engine is read from, resolved in one place.
+function trimSlash(value) { return String(value || '').replace(/[/]?$/, ''); }
+
+// Where the engine is read from, resolved in one place. Every entry is an absolute
+// URL: script and worker are files, core is one file per build (chosen by SIMD
+// support), and each language is its own file.
 export function ocrAssetUrls() {
-  if (assetsOverride) {
-    const o = assetsOverride;
+  const o = assetsOverride;
+  if (o) {
+    const langs = {};
+    const map = o.langs || {};
+    for (const code of Object.keys(map)) langs[code] = documentRelative(map[code]);
     return {
-      script: o.script || OCR_CDN.script,
-      worker: o.worker || OCR_CDN.worker,
-      core: o.core || OCR_CDN.core,
-      lang: o.lang || OCR_CDN.lang,
+      script: documentRelative(o.script || OCR_LOCAL.script),
+      worker: documentRelative(o.worker || OCR_LOCAL.worker),
+      coreSimd: o.coreSimd ? documentRelative(o.coreSimd) : '',
+      corePlain: o.corePlain ? documentRelative(o.corePlain) : '',
+      coreDir: o.core ? documentRelative(trimSlash(o.core)) : '',
+      langs,
+      langDir: o.lang ? documentRelative(trimSlash(o.lang)) : '',
       base: 'override'
     };
   }
   if (assetsBase) {
     const base = assetsBase;
     return {
-      script: base + 'tesseract.min.js',
-      worker: base + 'worker.min.js',
-      core: base + 'core',
-      lang: base + 'lang',
+      script: documentRelative(base + 'tesseract.min.js'),
+      worker: documentRelative(base + 'worker.min.js'),
+      coreSimd: '',
+      corePlain: '',
+      coreDir: documentRelative(trimSlash(base + 'core')),
+      langs: {},
+      langDir: documentRelative(trimSlash(base + 'lang')),
       base
     };
   }
-  return Object.assign({}, OCR_CDN, { base: 'cdn' });
+  const langs = {};
+  for (const code of Object.keys(OCR_LOCAL.lang)) langs[code] = documentRelative(OCR_LOCAL.lang[code]);
+  return {
+    script: documentRelative(OCR_LOCAL.script),
+    worker: documentRelative(OCR_LOCAL.worker),
+    coreSimd: documentRelative(OCR_LOCAL.coreSimd),
+    corePlain: documentRelative(OCR_LOCAL.corePlain),
+    coreDir: '',
+    langs,
+    langDir: '',
+    base: 'local'
+  };
 }
 
 export function ocrAssetsBase() {
   return ocrAssetUrls().base;
+}
+
+export function normalizeLangs(value) {
+  const raw = typeof value === 'string' ? value.split('+') : (value || []);
+  const out = [];
+  for (const item of raw) {
+    const code = String(item == null ? '' : item).trim();
+    if (code && out.indexOf(code) < 0) out.push(code);
+  }
+  return out.length ? out : [DEFAULT_LANGS];
+}
+
+// The same test tesseract.js-core runs before it picks a build: a tiny module that
+// only validates if the browser understands SIMD.
+let simdFlag = null;
+export function simdSupported() {
+  if (simdFlag !== null) return simdFlag;
+  try {
+    simdFlag = typeof WebAssembly === 'object' && WebAssembly.validate(new Uint8Array([
+      0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11
+    ]));
+  } catch (e) {
+    simdFlag = false;
+  }
+  return simdFlag;
+}
+
+// tesseract accepts a directory for corePath and picks the file itself; when we
+// hand it one exact file it uses that file. The local build hands it one file so a
+// flat deploy needs no directories.
+export function coreAssetUrl(urls) {
+  const u = urls || ocrAssetUrls();
+  if (simdSupported() && u.coreSimd) return u.coreSimd;
+  if (!simdSupported() && u.corePlain) return u.corePlain;
+  return u.coreDir;
 }
 
 // A build-time guard: names the engine file that is missing instead of failing
@@ -139,15 +228,19 @@ export function ocrAssetsBase() {
 export async function checkOcrAssets(opts) {
   const o = opts || {};
   const urls = ocrAssetUrls();
-  const langs = String(o.langs || LANGS).split('+').filter(Boolean);
+  const langs = normalizeLangs(o.langs || DEFAULT_LANGS);
   const probes = [
     { name: 'script', url: urls.script },
     { name: 'worker', url: urls.worker },
-    { name: 'core', url: urls.core + '/tesseract-core-simd-lstm.wasm.js' }
+    { name: 'core', url: coreAssetUrl(urls) }
   ];
-  for (const lang of langs) probes.push({ name: 'lang-' + lang, url: urls.lang + '/' + lang + '.traineddata.gz' });
+  for (const code of langs) {
+    const direct = urls.langs[code];
+    probes.push({ name: 'lang-' + code, url: direct || (urls.langDir ? urls.langDir + '/' + code + '.traineddata.gz' : '') });
+  }
   const missing = [];
   for (const probe of probes) {
+    if (!probe.url) { missing.push({ name: probe.name, url: '', status: 0 }); continue; }
     try {
       const res = await fetch(probe.url, { method: 'GET', cache: 'no-store' });
       if (!res.ok) missing.push({ name: probe.name, url: probe.url, status: res.status });
@@ -172,37 +265,132 @@ export function loadTesseract() {
     s.onerror = () => reject(new OcrError('ocr.noEngine', { url: scriptUrl }));
     document.head.appendChild(s);
   });
+  scriptPromise.catch(() => { scriptPromise = null; });
   return scriptPromise;
 }
 
-let workerPromise = null;
-let currentLogger = null;
+// ---------- language models: fetch once, then hand them to tesseract's cache ----------
+// tesseract keeps traineddata in IndexedDB (database 'keyval-store', store 'keyval',
+// key './<lang>.traineddata') and reads that cache before it builds any URL. Writing
+// the model into that same store is what lets the engine start with no network: the
+// bytes come from our own file, cached by the service worker on the page side.
+const IDB_NAME = 'keyval-store';
+const IDB_STORE = 'keyval';
+const langBytes = new Map();
 
+function idbOpen() {
+  return new Promise((resolve, reject) => {
+    if (typeof indexedDB === 'undefined') { reject(new Error('no indexedDB')); return; }
+    let req;
+    try { req = indexedDB.open(IDB_NAME); } catch (e) { reject(e); return; }
+    req.onupgradeneeded = () => { try { req.result.createObjectStore(IDB_STORE); } catch (e) { /* exists */ } };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error || new Error('indexedDB open failed'));
+  });
+}
+
+function idbGet(db, key) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, 'readonly');
+    const req = tx.objectStore(IDB_STORE).get(key);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function idbPut(db, key, value) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, 'readwrite');
+    tx.objectStore(IDB_STORE).put(value, key);
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error('indexedDB write aborted'));
+  });
+}
+
+async function langBytesFor(code) {
+  if (langBytes.has(code)) return langBytes.get(code);
+  const url = ocrAssetUrls().langs[code];
+  if (!url) throw new OcrError('ocr.noEngine', { url: code });
+  let res;
+  try {
+    res = await fetch(url);
+  } catch (e) {
+    throw new OcrError('ocr.noEngine', { url });
+  }
+  if (!res || !res.ok) throw new OcrError('ocr.noEngine', { url });
+  const bytes = new Uint8Array(await res.arrayBuffer());
+  langBytes.set(code, bytes);
+  return bytes;
+}
+
+// Returns true when every requested model is in the cache tesseract reads.
+async function seedLangCache(codes) {
+  const need = codes.slice();
+  const bytes = [];
+  for (const code of need) bytes.push(await langBytesFor(code));
+  let db;
+  try { db = await idbOpen(); } catch (e) { return false; }
+  try {
+    for (let i = 0; i < need.length; i++) {
+      const key = './' + need[i] + '.traineddata';
+      const have = await idbGet(db, key);
+      if (have && have.byteLength) continue;
+      await idbPut(db, key, bytes[i]);
+    }
+    return true;
+  } catch (e) {
+    return false;
+  } finally {
+    try { db.close(); } catch (e) { /* already closed */ }
+  }
+}
+
+let currentLogger = null;
+let workerState = { key: '', promise: null };
+
+// One worker per language set. Asking for a different set (ara → ara+eng) retires
+// the old worker instead of silently reusing one that never loaded the model.
 export async function getWorker(opts) {
   const o = opts || {};
-  if (!workerPromise) {
-    workerPromise = (async () => {
-      const T = await loadTesseract();
-      const urls = ocrAssetUrls();
-      const worker = await T.createWorker(o.langs || LANGS, 1, {
-        workerPath: urls.worker,
-        corePath: urls.core,
-        langPath: urls.lang,
-        cacheMethod: 'write',
-        logger: (m) => { if (currentLogger) currentLogger(m); }
-      });
-      await worker.setParameters({ preserve_interword_spaces: '1', tessedit_pageseg_mode: '3' });
-      return worker;
-    })();
-    workerPromise.catch(() => { workerPromise = null; });
+  const codes = normalizeLangs(o.langs || DEFAULT_LANGS);
+  const key = codes.join('+');
+  if (workerState.key === key && workerState.promise) return workerState.promise;
+  const previous = workerState;
+  workerState = { key: '', promise: null };
+  if (previous.promise) {
+    try { const old = await previous.promise; await old.terminate(); } catch (e) { /* it never started */ }
   }
-  return workerPromise;
+  const promise = (async () => {
+    const T = await loadTesseract();
+    const urls = ocrAssetUrls();
+    let seeded = false;
+    try { seeded = await seedLangCache(codes); } catch (e) { seeded = false; }
+    const worker = await T.createWorker(key, 1, {
+      workerPath: urls.worker,
+      corePath: coreAssetUrl(urls),
+      // A seeded cache is read before any URL is built, so langPath is only the
+      // fallback for a browser that refused IndexedDB.
+      langPath: seeded ? (urls.langDir || undefined) : OCR_CDN.lang,
+      cacheMethod: seeded ? 'readOnly' : 'write',
+      // Same-origin worker instead of a blob wrapper: a blob worker is not covered
+      // by the service worker, and then its core script would miss the offline cache.
+      workerBlobURL: false,
+      logger: (m) => { if (currentLogger) currentLogger(m); }
+    });
+    await worker.setParameters({ preserve_interword_spaces: '1', tessedit_pageseg_mode: '3' });
+    return worker;
+  })();
+  workerState = { key, promise };
+  promise.catch(() => { if (workerState.promise === promise) workerState = { key: '', promise: null }; });
+  return promise;
 }
 
 export async function terminateWorker() {
-  if (!workerPromise) return;
-  try { const w = await workerPromise; await w.terminate(); } catch (e) { /* ignore */ }
-  workerPromise = null;
+  const state = workerState;
+  workerState = { key: '', promise: null };
+  if (!state.promise) return;
+  try { const w = await state.promise; await w.terminate(); } catch (e) { /* ignore */ }
 }
 
 function collectWords(blocks) {
@@ -224,10 +412,8 @@ function collectWords(blocks) {
 }
 
 // tesseract.js v6 returns text only unless blocks are asked for explicitly.
-export async function ocrCanvas(canvas, opts) {
-  const o = opts || {};
-  if (!canvas) throw new OcrError('ocr.noCanvas');
-  const worker = await getWorker({ langs: o.langs });
+async function recognizeOnce(canvas, o, codes) {
+  const worker = await getWorker({ langs: codes.join('+') });
   currentLogger = typeof o.onProgress === 'function' ? o.onProgress : null;
   let data;
   try {
@@ -247,8 +433,56 @@ export async function ocrCanvas(canvas, opts) {
     words,
     lines,
     engine: 'tesseract',
-    langs: o.langs || LANGS
+    langs: codes.join('+')
   };
+}
+
+const ARABIC_CHARS = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/g;
+const LATIN_CHARS = /[A-Za-z]/g;
+const ENG_MIN_LATIN = 24;      // a few stray letters are noise, not a paragraph
+const ENG_MIN_SHARE = 0.2;     // English has to be a real part of the page
+const ENG_UNREADABLE = 25;     // below this tesseract is guessing, not reading
+let engUpgradeSticky = false;  // once a document needs English, keep it for its pages
+
+export function scriptMix(text) {
+  const s = String(text || '');
+  const arabic = (s.match(ARABIC_CHARS) || []).length;
+  const latin = (s.match(LATIN_CHARS) || []).length;
+  return { arabic, latin, total: arabic + latin };
+}
+
+// Two ways a page says it needs English. Either the Arabic reading already shows
+// Latin words, or it shows a word it could not read at all: an English term
+// ("resting membrane potential") comes back from the Arabic model as confident-
+// looking Arabic nonsense, and only the English model reads it.
+export function needsEnglish(mix, words) {
+  if (mix.latin >= ENG_MIN_LATIN && mix.latin / Math.max(1, mix.total) >= ENG_MIN_SHARE) return true;
+  for (const w of words || []) {
+    if (Number.isFinite(w.conf) && w.conf < ENG_UNREADABLE) return true;
+  }
+  return false;
+}
+
+// The page is read with the Arabic model first; if it turns out to carry real
+// English, it is read once more with ara+eng and the better reading is kept.
+// A caller that passes `langs` gets exactly what it asked for.
+export async function ocrCanvas(canvas, opts) {
+  const o = opts || {};
+  if (!canvas) throw new OcrError('ocr.noCanvas');
+  const requested = normalizeLangs(o.langs || DEFAULT_LANGS);
+  if (!o.langs && engUpgradeSticky && requested.indexOf('eng') < 0) {
+    return recognizeOnce(canvas, o, requested.concat('eng'));
+  }
+  const first = await recognizeOnce(canvas, o, requested);
+  if (o.langs || requested.indexOf('eng') >= 0) return first;
+  const mix = scriptMix(first.text);
+  if (!needsEnglish(mix, first.words)) return first;
+  const both = await recognizeOnce(canvas, o, requested.concat('eng'));
+  const mix2 = scriptMix(both.text);
+  const better = mix2.latin > mix.latin || both.confidence > first.confidence + 3;
+  if (!better) return first;
+  engUpgradeSticky = true;
+  return Object.assign(both, { upgradedFrom: requested.join('+') });
 }
 
 // ---------- image cleanup ----------
@@ -621,7 +855,7 @@ export async function ocrPdfFile(fileOrBuffer, opts) {
     text: pages.map((x) => x.text).filter(Boolean).join('\n\n'),
     pages,
     numPages: pdf.numPages,
-    langs: o.langs || LANGS,
+    langs: o.langs || DEFAULT_LANGS,
     empty: pages.every((x) => !String(x.text || '').replace(/\s/g, '').length)
   };
 }
