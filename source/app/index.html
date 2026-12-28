@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="app-booting">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مُدارسة — من محاضرة إلى مواد مذاكرة</title>
+<meta name="description" content="ارفع محاضرة أو كتابًا (PDF أو Word أو PowerPoint أو نصًا) واحصل على ملخص، مخطط، وأسئلة مذاكرة. كل شيء يجري داخل متصفحك.">
+<meta name="theme-color" content="#F6F2EA">
+<!-- Content-Security-Policy: no inline script can run unless the build put it there and
+     hashed it. connect-src is limited to the provider endpoints the app can call. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://generativelanguage.googleapis.com https://api.groq.com https://api.openai.com; worker-src 'self' blob: https://cdn.jsdelivr.net; child-src 'self' blob:; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" sizes="180x180">
+<!-- The two faces the first screen actually needs: body text and display headings.
+     Preloaded so they can land inside the font-display: optional block period; if they
+     miss it the page keeps the system face for this visit and uses them next time. -->
+<link rel="preload" as="font" type="font/woff2" href="fonts/Qw3CZRtWPQCuHme67tEYUIx3Kh0PHR9N6Ys43PWrfQ.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/J7acnpd8CGxBHp2VkaY6zp5yGw.woff2" crossorigin>
+<!-- build:css -->
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/perf.css">
+<!-- /build:css -->
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M8 10l4 4 4-4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M4 5l16 14M9.5 7.2A9.6 9.6 0 0 1 12 6.9c6 0 9.5 5.1 9.5 5.1a17 17 0 0 1-3.2 3.4M6.2 8.6A17.6 17.6 0 0 0 2.5 12S6 17.1 12 17.1a9.4 9.4 0 0 0 3-.5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 14.5a1.6 1.6 0 0 0 .3 1.8l.1.1a1.9 1.9 0 1 1-2.7 2.7l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5v.2a1.9 1.9 0 1 1-3.8 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a1.9 1.9 0 1 1-2.7-2.7l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H4a1.9 1.9 0 1 1 0-3.8h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a1.9 1.9 0 1 1 2.7-2.7l.1.1a1.6 1.6 0 0 0 1.8.3H10a1.6 1.6 0 0 0 1-1.5V4a1.9 1.9 0 1 1 3.8 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a1.9 1.9 0 1 1 2.7 2.7l-.1.1a1.6 1.6 0 0 0-.3 1.8V10a1.6 1.6 0 0 0 1.5 1h.2a1.9 1.9 0 1 1 0 3.8h-.1a1.6 1.6 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-lang" viewBox="0 0 24 24"><path d="M3 6h9M7.5 6c0 4.5-2 7.5-4.5 9M5.5 10.5c1 2.4 3 4.2 5.5 5M12.5 20l4-10 4 10M14 17h5"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="2.5" y="16" width="6" height="4" rx="1"/><rect x="15.5" y="16" width="6" height="4" rx="1"/><path d="M12 7v4.5M5.5 16v-4.5h13V16"/></symbol>
+  <symbol id="i-checklist" viewBox="0 0 24 24"><path d="M3.5 6.5l1.8 1.8 3-3M3.5 15l1.8 1.8 3-3M11.5 7h9M11.5 15.5h9"/></symbol>
+  <symbol id="i-lines" viewBox="0 0 24 24"><path d="M4 7h16M4 12h12M4 17h8"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4.5L15.8 4.7a2 2 0 0 1 2.8 0l.7.7a2 2 0 0 1 0 2.8L8.5 19 4 20z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M4.5 19.5h15"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 18H5a1.5 1.5 0 0 1-1.5-1.5V11A1.5 1.5 0 0 1 5 9.5h14A1.5 1.5 0 0 1 20.5 11v5.5A1.5 1.5 0 0 1 19 18h-2"/><rect x="7" y="14" width="10" height="6.5" rx="1"/></symbol>
+  <symbol id="i-word" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M9 12l1.5 5L12 13l1.5 4L15 12"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M15 9V5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15H9"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 6.5h15M9.5 6.5V4h5v2.5M6.5 6.5l1 13h9l1-13"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M17 17l2-2M14 14l2-2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10.5 5 8 4.5 4 5v13c4-.5 6.5 0 8 1.5 1.5-1.5 4-2 8-1.5V5c-4-.5-6.5 0-8 1.5zM12 6.5v13"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#" id="brandHome" aria-label="مُدارسة">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26"><path d="M16 8.2C13.8 6.3 10.4 5.6 5.5 6.2v17.2c4.9-.6 8.3.1 10.5 2 2.2-1.9 5.6-2.6 10.5-2V6.2c-4.9-.6-8.3.1-10.5 2z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M16 8.2v17.2" fill="none" stroke="currentColor" stroke-width="2.1"/></svg>
+      </span>
+      <span class="brand-name" data-i18n="brand">مُدارسة</span>
+    </a>
+    <div class="header-actions">
+      <button class="quiet-btn nav-btn" id="navHow" data-i18n="nav.how">كيف يعمل</button>
+      <button class="quiet-btn nav-btn" id="navLib" data-i18n="nav.library">مكتبتي</button>
+      <button class="ghost-btn lang-btn" id="langToggle" aria-label="Switch language">
+        <svg class="ico" aria-hidden="true"><use href="#i-lang"/></svg><span id="langLabel">English</span>
+      </button>
+      <button class="icon-btn" id="settingsBtn" data-i18n-aria-label="settings.title" aria-label="الإعدادات">
+        <svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container main">
+  <div class="hero-grid">
+    <section class="hero">
+      <p class="kicker" data-i18n="hero.kicker">أداة مذاكرة تعمل داخل متصفحك</p>
+      <h1 class="display">
+        <span data-i18n="hero.title1">من محاضرة…</span>
+        <span data-i18n="hero.title2">إلى ما تحتاجه للمذاكرة</span>
+      </h1>
+      <p class="hero-body" data-i18n="hero.body">ارفع المحاضرة أو الكتاب، واختر ما تريد إنتاجه: ملخص، مخطط، وأسئلة تدريب. الاستخراج يجري على جهازك، والملف لا يُرفع إلى أي خادم.</p>
+      <ul class="claims">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.claim1">بلا حساب ولا تسجيل</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.claim2">الملفات تبقى في جهازك</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.claim3">PDF · Word · PowerPoint · TXT · MD أو نص ملصوق</span></li>
+      </ul>
+    </section>
+
+    <section class="work" id="workCard" aria-busy="true">
+      <div class="card work-card">
+        <div class="boot-veil" id="bootVeil">
+          <span class="boot-dot" aria-hidden="true"></span>
+          <span class="boot-text" id="bootText" data-boot-ar="بيتجهّز…" data-boot-en="Getting ready…">بيتجهّز…</span>
+        </div>
+        <div class="card-head">
+          <div class="tabs" role="tablist" aria-label="طريقة الإدخال">
+            <button class="tab" role="tab" id="tabUpload" data-tab="upload" aria-selected="true" aria-controls="paneUpload" data-i18n="tab.upload">رفع ملف</button>
+            <button class="tab" role="tab" id="tabPaste" data-tab="paste" aria-selected="false" aria-controls="panePaste" data-i18n="tab.paste">لصق نص</button>
+          </div>
+          <button class="quiet-btn icon-only" id="resetBtn" hidden data-i18n-aria-label="card.reset" aria-label="إغلاق وبدء من جديد">
+            <svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>
+          </button>
+        </div>
+
+        <div class="pane" id="paneUpload" role="tabpanel" aria-labelledby="tabUpload">
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-describedby="dropHint">
+            <svg class="dz-ico" aria-hidden="true"><use href="#i-upload"/></svg>
+            <p class="dz-title" data-i18n="drop.title">اسحب الملف إلى هنا</p>
+            <p class="dz-hint" id="dropHint" data-i18n="drop.hint">أو اضغط للاختيار — PDF · DOCX · PPTX · TXT · MD</p>
+            <span class="ghost-btn dz-btn" data-i18n="drop.choose">اختر ملفًا</span>
+            <input type="file" id="fileInput" accept=".pdf,.docx,.pptx,.txt,.md,.markdown,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain,text/markdown" hidden>
+          </div>
+          <div id="cameraMount"></div>
+          <div class="pane-foot">
+            <button class="ghost-btn" id="cameraBtn" data-i18n="camera.open">التقط بالكاميرا</button>
+            <button class="quiet-btn" id="sampleBtnUpload" data-i18n="sample.load">جرّب نصًا تجريبيًا</button>
+            <span class="status-line" id="uploadStatus" aria-live="polite"></span>
+          </div>
+          <p class="error-line" id="errUpload" hidden><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+        </div>
+
+        <div class="pane" id="panePaste" role="tabpanel" aria-labelledby="tabPaste" hidden>
+          <label class="field-label" for="pasteArea" data-i18n="paste.label">النص</label>
+          <textarea id="pasteArea" class="field textarea" rows="8" data-i18n-placeholder="paste.placeholder" placeholder="ألصق هنا نص المحاضرة أو الفصل من الكتاب…"></textarea>
+          <div class="pane-foot">
+            <button class="primary" id="extractBtn" data-i18n="paste.extract">استخراج النص</button>
+            <button class="quiet-btn" id="sampleBtnPaste" data-i18n="sample.load">جرّب نصًا تجريبيًا</button>
+          </div>
+          <p class="error-line" id="errPaste" hidden><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+        </div>
+
+        <div class="pane" id="paneExtracted" hidden>
+          <input id="titleInput" class="field title-field" type="text" data-i18n-placeholder="extracted.titlePlaceholder" placeholder="عنوان المحاضرة (اختياري)">
+          <p class="meta-line" id="metaLine"></p>
+
+          <button class="preview-toggle" id="previewToggle" aria-expanded="false" aria-controls="previewArea">
+            <svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg>
+            <span data-i18n="extracted.preview">معاينة النص المستخرج وتعديله</span>
+            <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </button>
+          <button class="preview-toggle" id="ocrBtn" hidden>
+            <svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg>
+            <span id="ocrBtnLabel">النص طالع بحروف مقلوبة؟ اقرأه صور</span>
+          </button>
+          <p class="hint" id="ocrNote" hidden></p>
+          <div class="preview-wrap" id="previewWrap" hidden>
+            <p class="hint" data-i18n="extracted.previewHint">راجع النص هنا قبل المعالجة — يمكنك تصحيحه أو حذف أي جزء.</p>
+            <textarea id="previewArea" class="field textarea" rows="9"></textarea>
+            <p class="error-line" id="errPreview" hidden><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+          </div>
+
+          <h2 class="card-h" data-i18n="picker.title">اختر المخرجات</h2>
+          <div class="mode-switch" role="radiogroup" aria-label="وضع المعالجة">
+            <button class="mode-opt" role="radio" data-mode="local" aria-checked="true">
+              <svg class="ico" aria-hidden="true"><use href="#i-lines"/></svg>
+              <span class="mode-name" data-i18n="mode.local">بدون مفتاح — استخراج مباشر</span>
+              <span class="mode-sub" data-i18n="mode.localSub">مجاني وفوري ومن جهازك</span>
+            </button>
+            <button class="mode-opt" role="radio" data-mode="provider" aria-checked="false">
+              <svg class="ico" aria-hidden="true"><use href="#i-key"/></svg>
+              <span class="mode-name" data-i18n="mode.provider">بمفتاح — توليد</span>
+              <span class="mode-sub" id="modeProviderSub" data-i18n="mode.providerSub">جودة أعلى، والنص يُرسل إلى المزوّد</span>
+            </button>
+          </div>
+
+          <div class="options" id="outputOptions"></div>
+          <p class="mode-note" id="modeNote" aria-live="polite"></p>
+          <button class="primary block" id="processBtn">
+            <svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>
+            <span data-i18n="picker.start">ابدأ المعالجة</span>
+          </button>
+        </div>
+
+        <div class="pane" id="paneProgress" hidden>
+          <p class="kicker" data-i18n="progress.kicker">جارٍ العمل</p>
+          <h2 class="card-h" id="progressTitle" data-i18n="progress.title">توليد المخرجات</h2>
+          <ul class="progress-list" id="progressList" aria-live="polite"></ul>
+          <div class="pane-foot">
+            <button class="ghost-btn" id="cancelBtn" data-i18n="progress.cancel">إلغاء</button>
+            <span class="status-line" id="progressStatus"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="results" id="results" hidden aria-live="polite">
+    <div class="results-head">
+      <div class="results-head-main">
+        <p class="kicker" data-i18n="results.kicker">اكتملت المعالجة</p>
+        <h2 class="display-sm" id="resultsTitle"></h2>
+        <p class="meta-line" id="resultsMeta"></p>
+        <p class="partial-note" id="partialNote" hidden></p>
+      </div>
+      <div class="stamp" id="stamp">
+        <div class="stamp-ring">
+          <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="rgba(165,54,39,.15)" stroke-width="3"/><circle id="stampArc" cx="32" cy="32" r="29" fill="none" stroke="#A53627" stroke-width="3" stroke-linecap="round" transform="rotate(-90 32 32)" stroke-dasharray="182" stroke-dashoffset="0"/></svg>
+          <span class="stamp-num" id="stampNum"></span>
+        </div>
+        <span class="stamp-cap" data-i18n="results.stamp">تمت المعالجة</span>
+      </div>
+    </div>
+
+    <div class="results-tabs" role="tablist" id="resultsTabs" aria-label="المخرجات"></div>
+
+    <div class="export-row">
+      <button class="ghost-btn" id="expMd"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span>Markdown</span></button>
+      <button class="ghost-btn" id="expDocx"><svg class="ico" aria-hidden="true"><use href="#i-word"/></svg><span>Word</span></button>
+      <button class="ghost-btn" id="expPdf"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span>PDF</span></button>
+      <button class="ghost-btn" id="expPrint"><svg class="ico" aria-hidden="true"><use href="#i-printer"/></svg><span data-i18n="export.print">طباعة</span></button>
+      <button class="quiet-btn" id="expAll" data-i18n="export.all">تنزيل الكل</button>
+    </div>
+
+    <div class="panels" id="panels"></div>
+  </section>
+
+  <section class="how" id="how">
+    <h2 class="display-sm" data-i18n="how.title">كيف يعمل</h2>
+    <ol class="steps">
+      <li><span class="step-num">1</span><h3 data-i18n="how.s1t">ارفع المحاضرة</h3><p data-i18n="how.s1b">ملف PDF أو Word أو PowerPoint أو نص. الاستخراج يجري داخل المتصفح، فلا يُرفع الملف إلى خادم.</p></li>
+      <li><span class="step-num">2</span><h3 data-i18n="how.s2t">راجع النص واختر</h3><p data-i18n="how.s2b">صحّح النص المستخرج، ثم اختر المخرجات التي تريدها، وحدّد وضع المعالجة: بدون مفتاح أو بمفتاح.</p></li>
+      <li><span class="step-num">3</span><h3 data-i18n="how.s3t">ذاكر وصدّر</h3><p data-i18n="how.s3b">تظهر النتائج في تبويبات، ويمكنك تصديرها Word أو PDF أو Markdown، أو طباعتها.</p></li>
+    </ol>
+  </section>
+
+  <section class="library" id="library">
+    <div class="library-head">
+      <h2 class="display-sm" data-i18n="lib.title">مكتبتي</h2>
+      <p class="hint" data-i18n="lib.hint">كل محاضرة تعالجها تُحفظ في متصفحك هنا.</p>
+    </div>
+    <div class="library-tools">
+      <label class="search-wrap">
+        <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" id="libSearch" class="field search" data-i18n-placeholder="lib.search" placeholder="ابحث في العناوين">
+      </label>
+      <span class="meta-line" id="libCount"></span>
+    </div>
+    <ul class="lib-list" id="libList"></ul>
+    <p class="empty" id="libEmpty" data-i18n="lib.empty">لا محاضرات محفوظة بعد.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p data-i18n="footer.p1">أداة مذاكرة تعمل في متصفحك — بلا حساب، ولا رفع لملفاتك إلى أي خادم.</p>
+    <p class="footer-note" data-i18n="footer.p2">بدون مفتاح: كل شيء على جهازك. بمفتاح: يُرسل نص المحاضرة إلى المزوّد الذي تختاره فقط.</p>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="settingsModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-head">
+      <h2 class="card-h" id="settingsTitle" data-i18n="settings.title">الإعدادات</h2>
+      <button class="quiet-btn icon-only" id="settingsClose" aria-label="إغلاق"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <label class="field-label" for="provSelect" data-i18n="settings.provider">المزوّد</label>
+      <select id="provSelect" class="field select"></select>
+
+      <label class="field-label" for="baseUrl" data-i18n="settings.base">رابط الواجهة (Base URL)</label>
+      <input id="baseUrl" class="field" type="url" dir="ltr" autocomplete="off" spellcheck="false">
+
+      <label class="field-label" for="modelName" data-i18n="settings.model">النموذج</label>
+      <input id="modelName" class="field" type="text" dir="ltr" autocomplete="off" spellcheck="false">
+
+      <label class="field-label" for="apiKey" data-i18n="settings.key">مفتاح الـ API</label>
+      <input id="apiKey" class="field" type="password" dir="ltr" autocomplete="off" spellcheck="false" placeholder="sk-…">
+      <p class="hint" data-i18n="settings.keyStored">المفتاح محفوظ على هذا الجهاز، في تخزين المتصفح.</p>
+
+      <p class="hint" id="providerHelp"></p>
+      <div id="connTest"></div>
+      <p class="hint" data-i18n="settings.note">يُحفظ المفتاح في متصفحك فقط، ولا يُرسل إلى أي جهة سوى مزوّد النموذج الذي تختاره.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="primary" id="settingsSave" data-i18n="settings.save">حفظ</button>
+      <button class="ghost-btn" id="settingsCancel" data-i18n="settings.close">إغلاق</button>
+      <span class="status-line" id="settingsStatus"></span>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="consentModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+    <div class="modal-head">
+      <h2 class="card-h" id="consentTitle" data-i18n="consent.title">قبل أن يُرسل النص</h2>
+    </div>
+    <div class="modal-body">
+      <p id="consentBody"></p>
+      <p class="hint" data-i18n="consent.note">الملف نفسه لا يُرسل، بل النص المستخرج فقط. في الوضع بدون مفتاح لا يُرسل شيء إطلاقًا.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="primary" id="consentOk" data-i18n="consent.ok">متابعة</button>
+      <button class="ghost-btn" id="consentCancel" data-i18n="consent.cancel">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden role="status" aria-live="polite">
+  <span id="toastText"></span>
+  <button class="quiet-btn" id="toastAction" hidden></button>
+</div>
+
+<script src="assets/boot.js"></script>
+<!-- build:js -->
+<script type="module" src="assets/app.js"></script>
+<!-- /build:js -->
+</body>
+</html>

@@ -10,7 +10,7 @@
 // Nothing here writes to the DOM outside the panel it is given, and nothing is
 // generated from OCR text until a human presses «أكدت النص».
 
-const { callVision, visionAvailable } = window.__a17mods['providers'];
+import { callVision, visionAvailable } from './providers.js';
 
 export const OCR_CONF = 60;              // words below this are highlighted
 export const MIN_PAGE_CHARS = 8;         // no text layer at all
@@ -64,14 +64,14 @@ export function ocrAvailable() {
 // A student who read one page in a lecture hall with no signal has to be able to
 // read the next one, so nothing on this path may need the network after the first
 // use. What ships, and where it came from (all Apache-2.0, see
-// vendor-ocr-LICENSES.txt for the byte hashes):
+// vendor/ocr-LICENSES.txt for the byte hashes):
 //
-//   vendor-ocr-tesseract.min.js        tesseract.js 6.0.1
-//   vendor-ocr-worker.min.js           tesseract.js 6.0.1
-//   vendor-ocr-core-simd-lstm.wasm.js  tesseract.js-core 6.0.0 (SIMD)
-//   vendor-ocr-core-lstm.wasm.js       tesseract.js-core 6.0.0 (no SIMD: older iPhones)
-//   vendor-ocr-ara.traineddata.gz      @tesseract.js-data/ara 4.0.0_best_int
-//   vendor-ocr-eng.traineddata.gz      @tesseract.js-data/eng 4.0.0_best_int
+//   vendor/ocr-tesseract.min.js        tesseract.js 6.0.1
+//   vendor/ocr-worker.min.js           tesseract.js 6.0.1
+//   vendor/ocr-core-simd-lstm.wasm.js  tesseract.js-core 6.0.0 (SIMD)
+//   vendor/ocr-core-lstm.wasm.js       tesseract.js-core 6.0.0 (no SIMD: older iPhones)
+//   vendor/ocr-ara.traineddata.gz      @tesseract.js-data/ara 4.0.0_best_int
+//   vendor/ocr-eng.traineddata.gz      @tesseract.js-data/eng 4.0.0_best_int
 //
 // Pinned by content: the build copies these bytes, so there is no moving branch
 // to drift under the app. The language models are NOT fetched through tesseract's
@@ -79,13 +79,13 @@ export function ocrAvailable() {
 // other asset) and seeds tesseract's own IndexedDB cache, which it reads before
 // it ever touches the network. That seed is what makes the offline session work.
 export const OCR_LOCAL = {
-  script: 'vendor-ocr-tesseract.min.js',
-  worker: 'vendor-ocr-worker.min.js',
-  coreSimd: 'vendor-ocr-core-simd-lstm.wasm.js',
-  corePlain: 'vendor-ocr-core-lstm.wasm.js',
+  script: 'vendor/ocr-tesseract.min.js',
+  worker: 'vendor/ocr-worker.min.js',
+  coreSimd: 'vendor/ocr-core-simd-lstm.wasm.js',
+  corePlain: 'vendor/ocr-core-lstm.wasm.js',
   lang: {
-    ara: 'vendor-ocr-ara.traineddata.gz',
-    eng: 'vendor-ocr-eng.traineddata.gz'
+    ara: 'vendor/ocr-ara.traineddata.gz',
+    eng: 'vendor/ocr-eng.traineddata.gz'
   }
 };
 
@@ -721,7 +721,7 @@ let arScoreRef = null;
 async function getArScore() {
   if (arScoreRef) return arScoreRef;
   try {
-    const mod = await Promise.resolve(window.__a17mods['extract']);
+    const mod = await import('./extract.js');
     arScoreRef = mod.arScore;
   } catch (e) {
     arScoreRef = null;
@@ -791,7 +791,7 @@ async function ensurePdfWorker(lib, opts) {
   if (lib.GlobalWorkerOptions.workerSrc) return;
   const candidates = [];
   if (opts && opts.pdfWorkerSrc) candidates.push(String(opts.pdfWorkerSrc));
-  candidates.push(documentRelative('vendor-pdf.worker.min.js'));
+  candidates.push(documentRelative('vendor/pdf.worker.min.js'));
   candidates.push(documentRelative('assets/pdf.worker.min.js'));
   for (const url of candidates) {
     try {

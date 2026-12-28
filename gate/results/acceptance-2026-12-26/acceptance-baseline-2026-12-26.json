@@ -1,0 +1,23 @@
+[
+ {
+  "label": "f4",
+  "opened": "extracted",
+  "title": {
+   "ok": true,
+   "why": "«الدييمعجرن»"
+  },
+  "summary": {
+   "ok": true,
+   "why": "«والكتابة - اختصارا- تحويل الأصوات اللغوية إلى رموز معروفة مجتمععليهاء …»"
+  },
+  "blanks": {
+   "ok": true,
+   "why": "12 cards, every answer is a content word with an explanation"
+  },
+  "readable": {
+   "ok": false,
+   "why": "41% of 291 tokens look like noise"
+  },
+  "pass": false
+ }
+]

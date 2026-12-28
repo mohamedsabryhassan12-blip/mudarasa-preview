@@ -1,12 +1,12 @@
 {
-  "built_at": "2026-12-26T08:35:19.316Z",
-  "source": "/workspace/a17/work/app",
-  "out": "/workspace/a17/work/dist",
-  "version": "9772bf35e593",
-  "html_bytes": 489043,
-  "inline_script_bytes": 431273,
+  "built_at": "2026-12-25T12:19:02.800Z",
+  "source": "/workspace/integ/app",
+  "out": "/workspace/integ/dist-flat",
+  "version": "5bab70e9a1f1",
+  "html_bytes": 404543,
+  "inline_script_bytes": 346773,
   "inline_style_bytes": 36448,
-  "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net 'sha256-d7H5bQuGEXVyE+DTRTtwfzh+7NFSXwUtP/tPGLHvVY4='; style-src 'self' 'sha256-S7m0LOmr8l7//gHmLhg94oqzxDp5KR7AOB5JaDySEIo=' 'sha256-dB6rU8g5yPE8HlVfJmeO5SS8unCaJ669TSAdx2Dcgbk='; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://generativelanguage.googleapis.com https://api.groq.com https://api.openai.com; worker-src 'self' blob: https://cdn.jsdelivr.net; child-src 'self' blob:; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'",
+  "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net 'sha256-kwOy2dN1WMQmtgSPUxRfq77OoaV6BAmhzSOoZpzfALg='; style-src 'self' 'sha256-S7m0LOmr8l7//gHmLhg94oqzxDp5KR7AOB5JaDySEIo=' 'sha256-dB6rU8g5yPE8HlVfJmeO5SS8unCaJ669TSAdx2Dcgbk='; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://generativelanguage.googleapis.com https://api.groq.com https://api.openai.com; worker-src 'self' blob: https://cdn.jsdelivr.net; child-src 'self' blob:; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'",
   "flat": true,
   "flat_names": [
     [
@@ -42,10 +42,6 @@
       "vendor-jszip.min.js"
     ],
     [
-      "vendor/DejaVuSans.ttf",
-      "vendor-DejaVuSans.ttf"
-    ],
-    [
       "vendor/NotoSansArabic-Regular.ttf",
       "vendor-NotoSansArabic-Regular.ttf"
     ],
@@ -62,36 +58,12 @@
       "vendor-jscanify.js"
     ],
     [
-      "vendor/ocr-LICENSES.txt",
-      "vendor-ocr-LICENSES.txt"
-    ],
-    [
-      "vendor/ocr-ara.traineddata.gz",
-      "vendor-ocr-ara.traineddata.gz"
-    ],
-    [
-      "vendor/ocr-core-lstm.wasm.js",
-      "vendor-ocr-core-lstm.wasm.js"
-    ],
-    [
-      "vendor/ocr-core-simd-lstm.wasm.js",
-      "vendor-ocr-core-simd-lstm.wasm.js"
-    ],
-    [
-      "vendor/ocr-eng.traineddata.gz",
-      "vendor-ocr-eng.traineddata.gz"
-    ],
-    [
-      "vendor/ocr-tesseract.min.js",
-      "vendor-ocr-tesseract.min.js"
-    ],
-    [
-      "vendor/ocr-worker.min.js",
-      "vendor-ocr-worker.min.js"
-    ],
-    [
       "assets/camera.js",
       "camera.js"
+    ],
+    [
+      "assets/local.js",
+      "local.js"
     ],
     [
       "assets/ocr.js",
@@ -161,21 +133,15 @@
     "icon-192.png",
     "icon-512.png",
     "camera.js",
+    "local.js",
     "ocr.js"
   ],
-  "ocr_assets": "The OCR engine and language data ship with the app as vendor-ocr-* files; nothing is fetched from a CDN at runtime. What the service worker warms after the first visit: the Arabic traineddata, the SIMD core, tesseract.min.js and worker.min.js. Shipped but NOT warmed (cached on first use, which is online by definition): vendor-ocr-eng.traineddata.gz and the non-SIMD core, vendor-ocr-core-lstm.wasm.js.",
-  "ocr_warm": [
-    "vendor-ocr-ara.traineddata.gz",
-    "vendor-ocr-core-simd-lstm.wasm.js",
-    "vendor-ocr-tesseract.min.js",
-    "vendor-ocr-worker.min.js"
-  ],
+  "ocr_assets": "tesseract core/lang are loaded from cdn.jsdelivr.net at first OCR use (needs network once; the language model is then kept in IndexedDB). Not shipped, not precached.",
   "modules_inlined": [
     "i18n",
     "text",
     "bidi",
     "extract",
-    "local",
     "providers",
     "generate",
     "mindmap",
@@ -199,7 +165,6 @@
     }
   ],
   "deferred_precache": [
-    "./vendor/DejaVuSans.ttf",
     "./vendor/NotoSansArabic-Regular.ttf",
     "./vendor/bidi.min.js",
     "./vendor/fontkit.umd.min.js"
@@ -211,7 +176,7 @@
     },
     {
       "path": "boot.js",
-      "bytes": 10651
+      "bytes": 6414
     },
     {
       "path": "camera.js",
@@ -267,7 +232,11 @@
     },
     {
       "path": "index.html",
-      "bytes": 489043
+      "bytes": 404543
+    },
+    {
+      "path": "local.js",
+      "bytes": 4466
     },
     {
       "path": "manifest.webmanifest",
@@ -275,15 +244,11 @@
     },
     {
       "path": "ocr.js",
-      "bytes": 40732
+      "bytes": 30445
     },
     {
       "path": "sw.js",
-      "bytes": 6921
-    },
-    {
-      "path": "vendor-DejaVuSans.ttf",
-      "bytes": 757076
+      "bytes": 4777
     },
     {
       "path": "vendor-NotoSansArabic-Regular.ttf",
@@ -308,34 +273,6 @@
     {
       "path": "vendor-mammoth.browser.min.js",
       "bytes": 642194
-    },
-    {
-      "path": "vendor-ocr-LICENSES.txt",
-      "bytes": 1814
-    },
-    {
-      "path": "vendor-ocr-ara.traineddata.gz",
-      "bytes": 1661906
-    },
-    {
-      "path": "vendor-ocr-core-lstm.wasm.js",
-      "bytes": 3954181
-    },
-    {
-      "path": "vendor-ocr-core-simd-lstm.wasm.js",
-      "bytes": 3954569
-    },
-    {
-      "path": "vendor-ocr-eng.traineddata.gz",
-      "bytes": 2952873
-    },
-    {
-      "path": "vendor-ocr-tesseract.min.js",
-      "bytes": 62961
-    },
-    {
-      "path": "vendor-ocr-worker.min.js",
-      "bytes": 111162
     },
     {
       "path": "vendor-pdf.min.js",

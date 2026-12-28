@@ -1,0 +1,300 @@
+{
+ "label": "f3",
+ "url": "https://mohamedsabryhassan12-blip.github.io/mudarasa-preview/",
+ "fixture": "/workspace/a17/gate/fixtures/f3-terminology.pdf",
+ "bootMs": 338,
+ "steps": [],
+ "extractMs": 1008,
+ "extractState": "extracted",
+ "title": "Doctor Hypo 1",
+ "previewChars": 0,
+ "ocrButtonVisible": true,
+ "genMs": 1027,
+ "generated": true,
+ "outputs": {
+  "tabs": [
+   "الخريطة الذهنية\n٢٦",
+   "بطاقات ملء الفراغ\n١٢",
+   "الملخص\n٨٦",
+   "مسرد المصطلحات\n١"
+  ],
+  "panels": {
+   "mindmap": "الخريطة الذهنية\nمخطط\nقائمة\nنسخ المخطط\n\nمولّد من نص المحاضرة — وضع بدون مفتاح\n\nاطوِ الكل\nافتح الكل\nDoctor Hypo 1−\nMedical Terminology – ALQunfudah Institute Page 1 Medical Terminology\nBook 1\nBook 1 - Unit 1−\nHospital departments أقسام المستشفى قسم الأطفال Pediatrics قسم الأجنّـة Obstetrics قسم الأشعة Radiology قسم دراسة الأمراض Pathology قسم الجراحة Surgery Cardiology قسم القلب Dermatology قسم الجلدية Orthopedics قسم العظام قسم الطوارئ Emergency الصيدلية Pharmacy\nBook 1 - Unit 2−\nPediatrician طبيب الأطفال\nObstetrician طبيب التوليد\nHospital staff كادر المستشفى\nRadiologist طبيب الأشعة−\nأخصائي علم الأمراض Pathologist\nCardiologist طبيب القلب−\nGeneral practitioner ممارس عام أو طبيب عام Pharmacist صيدلي\nDermatologist طبيب الجلدية\nLab Technician فني المختبر−\nAnesthesiologist طبيب التخدير\nBook 1 - Unit 3−\nHospital equipment معدات المستشفى Medical supplies الأدوات الطبية الكرسي المتحرك Wheelchair Doctor Hypo 2 Medical Terminology – ALQunfudah Institute Page 2 Pressure mattresses الفراش الطبي مالبس المريض Gown القسطرة Bedpans Syringes الإبر وعاء به الإبر المستخدمة Sharp container\nالشاش Gauze−\nالقفازات المطاطية Latex gloves\nBiohazard waste container وعاء حفظ المخلفات الخطرة اسطوانة الأكسجين Oxygen tank\nBook 1 - Unit 4−\nParts of the body أجزاء الجسم\nHand يد\nالورك Hip−\nالإصابات الرياضية الشائعة Common sports injuries Broken wrist كسر المعصم التواءالكوع Elbow sprain التواء Sprain X-Ray أشعة Scratches = scrapes خربشة – خدوش Bruising كدمات Pain ألم A deep cut جرح عميق\n\nاضغط عقدة لطيّها أو فتحها. اسحب للتحريك، وقرّب بإصبعين للتكبير.",
+   "mcq": "بطاقات ملء الفراغقائمةبطاقات مراجعةأظهر كل الإجاباتنسخمولّد من نص المحاضرة — وضع بدون مفتاح١.البشرة–طبقة ______ الخارجية Epidermis أدمة–الطبقة الوسطى Dermis تحت الجلد–الطبقة الداخلية Hypodermis Subcutaneous fats دهون تحت الجلد رضوض–كدمات Contusion Discoloration تغير اللون الخدش–الحك-التآكل Abrasion حَبُّ الشباب Acne المسام PoreأOpenبBloodجالأبعاددالجلدأظهر الإجابةالتعليل: البشرة–طبقة الجلد الخارجية Epidermis أدمة–الطبقة الوسطى Dermis تحت الجلد–الطبقة الداخلية Hypodermis Subcutaneous fats دهون تحت الجلد رضوض–كدمات Contusion Discoloration تغير اللون الخدش–الحك-التآكل Abrasion حَبُّ الشباب Acne المسام Pore٢.______ )الفصل من السنة ثالثة شهور( Trimesters Fertility خصوبة البروجسترون )هرمون( ينتج في االنثىأالأثالثبالآخرجالصماءدالتصميمأظهر الإجابةالتعليل: الأثالث )الفصل من السنة ثالثة شهور( Trimesters Fertility خصوبة البروجسترون )هرمون( ينتج في االنثى٣.الزالل : نوع من البروتين العضوي Albumin أحد مخلفات الأيض أو االستقالب )الكرياتينين( Creatinine فشل أو قصور كلوي Renal Failure Progressing يتطور ) المرض ( معدل رشح الكبيبة وهي وحدة تركيب ______ GFR glomerular Filtration rateأالكِليَةبالقسطرةجالمناعةدالدقيقةأظهر الإجابةالتعليل: الزالل : نوع من البروتين العضوي Albumin أحد مخلفات الأيض أو االستقالب )الكرياتينين( Creatinine فشل أو قصور كلوي Renal Failure Progressing يتطور ) المرض ( معدل رشح الكبيبة وهي وحدة تركيب الكِليَة GFR glomerular Filtration rate٤.Inter muscular ______ ( IM ) داخل العضل ) الحقنة العضلية ( الموضعي Topical ( I.أinjectionبMedicalجcontainerدSensoryأظهر الإجابةالتعليل: Inter muscular injection ( IM ) داخل العضل ) الحقنة العضلية ( الموضعي Topical ( I.٥.______ levels of bilirubin ارتفاع نسبة البلوربين Harmless غير ضارة Bili light phototherapy التعرض للضوء الأصفرأHeightenedبequipmentجRecoveryدAssistedأظهر الإجابةالتعليل: Heightened levels of bilirubin ارتفاع نسبة البلور",
+   "__questions": [
+    {
+     "stem": "١.البشرة–طبقة ______ الخارجية Epidermis أدمة–الطبقة الوسطى Dermis تحت الجلد–الطبقة الداخلية Hypodermis Subcutaneous fats دهون تحت الجلد رضوض–كدمات Contusion Discoloration تغير اللون الخدش–الحك-التآكل Abrasion حَبُّ الشباب Acne المسام Pore",
+     "options": [
+      {
+       "text": "Open",
+       "correct": false
+      },
+      {
+       "text": "Blood",
+       "correct": false
+      },
+      {
+       "text": "الأبعاد",
+       "correct": false
+      },
+      {
+       "text": "الجلد",
+       "correct": true
+      }
+     ],
+     "explanation": "التعليل: البشرة–طبقة الجلد الخارجية Epidermis أدمة–الطبقة الوسطى Dermis تحت الجلد–الطبقة الداخلية Hypodermis Subcutaneous fats دهون تحت الجلد رضوض–كدمات Contusion Discoloration تغير اللون الخدش–الحك-التآكل Abrasion حَبُّ الشباب Acne المسام Pore"
+    },
+    {
+     "stem": "٢.______ )الفصل من السنة ثالثة شهور( Trimesters Fertility خصوبة البروجسترون )هرمون( ينتج في االنثى",
+     "options": [
+      {
+       "text": "الأثالث",
+       "correct": true
+      },
+      {
+       "text": "الآخر",
+       "correct": false
+      },
+      {
+       "text": "الصماء",
+       "correct": false
+      },
+      {
+       "text": "التصميم",
+       "correct": false
+      }
+     ],
+     "explanation": "التعليل: الأثالث )الفصل من السنة ثالثة شهور( Trimesters Fertility خصوبة البروجسترون )هرمون( ينتج في االنثى"
+    },
+    {
+     "stem": "٣.الزالل : نوع من البروتين العضوي Albumin أحد مخلفات الأيض أو االستقالب )الكرياتينين( Creatinine فشل أو قصور كلوي Renal Failure Progressing يتطور ) المرض ( معدل رشح الكبيبة وهي وحدة تركيب ______ GFR glomerular Filtration rate",
+     "options": [
+      {
+       "text": "الكِليَة",
+       "correct": true
+      },
+      {
+       "text": "القسطرة",
+       "correct": false
+      },
+      {
+       "text": "المناعة",
+       "correct": false
+      },
+      {
+       "text": "الدقيقة",
+       "correct": false
+      }
+     ],
+     "explanation": "التعليل: الزالل : نوع من البروتين العضوي Albumin أحد مخلفات الأيض أو االستقالب )الكرياتينين( Creatinine فشل أو قصور كلوي Renal Failure Progressing يتطور ) المرض ( معدل رشح الكبيبة وهي وحدة تركيب الكِليَة GFR glomerular Filtration rate"
+    },
+    {
+     "stem": "٤.Inter muscular ______ ( IM ) داخل العضل ) الحقنة العضلية ( الموضعي Topical ( I.",
+     "options": [
+      {
+       "text": "injection",
+       "correct": true
+      },
+      {
+       "text": "Medical",
+       "correct": false
+      },
+      {
+       "text": "container",
+       "correct": false
+      },
+      {
+       "text": "Sensory",
+       "correct": false
+      }
+     ],
+     "explanation": "التعليل: Inter muscular injection ( IM ) داخل العضل ) الحقنة العضلية ( الموضعي Topical ( I."
+    },
+    {
+     "stem": "٥.______ levels of bilirubin ارتفاع نسبة البلوربين Harmless غير ضارة Bili light phototherapy التعرض للضوء الأصفر",
+     "options": [
+      {
+       "text": "Heightened",
+       "correct": true
+      },
+      {
+       "text": "equipment",
+       "correct": false
+      },
+      {
+       "text": "Recovery",
+       "correct": false
+      },
+      {
+       "text": "Assisted",
+       "correct": false
+      }
+     ],
+     "explanation": "التعليل: Heightened levels of bilirubin ارتفاع نسبة البلوربين Harmless غير ضارة Bili light phototherapy التعرض للضوء الأصفر"
+    },
+    {
+     "stem": "٦.( mEq ) ______ equivalent ميلِّي مكافئ مختصر قطرات ) صيدلة ( ( gtt ) المليلتر ( mL ) ملعقة الشاي ) = ملًّي لتر ( ( tsp ) Tea spoon ( Tbsp ) Table spoon ملعقة طعام",
+     "options": [
+      {
+       "text": "Mill",
+       "correct": true
+      },
+      {
+       "text": "Clean",
+       "correct": false
+      },
+      {
+       "text": "Finger",
+       "correct": false
+      },
+      {
+       "text": "Case",
+       "correct": false
+      }
+     ],
+     "explanation": "التعليل: ( mEq ) Mill equivalent ميلِّي مكافئ مختصر قطرات ) صيدلة ( ( gtt ) المليلتر ( mL ) ملعقة الشاي ) = ملًّي لتر ( ( tsp ) Tea spoon ( Tbsp ) Table spoon ملعقة طعام"
+    },
+    {
+     "stem": "٧.______ signature توقيع ولي الأمر رقم هاتف المنزل Home phone Occur = Happen يحدث Describe يصف Injury إصابة Accident حادث",
+     "options": [
+      {
+       "text": "Guardian",
+       "correct": true
+      },
+      {
+       "text": "Patient",
+       "correct": false
+      },
+      {
+       "text": "Assessment",
+       "correct": false
+      },
+      {
+       "text": "Physician",
+       "correct": false
+      }
+     ],
+     "explanation": "التعليل: Guardian signature توقيع ولي الأمر رقم هاتف المنزل Home phone Occur = Happen يحدث Describe يصف Injury إصابة Accident حادث"
+    },
+    {
+     "stem": "٨.العمود الفقري / السلسلة الفقرية Backbone / Vertebra / Column العصب Nerve خلية ______ Nerve one Involuntary غير واعي متشابك ، محطات عصبية Synapses",
+     "options": [
+      {
+       "text": "مقطعية",
+       "correct": false
+      },
+      {
+       "text": "عصبية",
+       "correct": true
+      },
+      {
+       "text": "العملية",
+       "correct": false
+      },
+      {
+       "text": "الدموية",
+       "correct": false
+      }
+     ],
+     "explanation": "التعليل: العمود الفقري / السلسلة الفقرية Backbone / Vertebra / Column العصب Nerve خلية عصبية Nerve one Involuntary غير واعي متشابك ، محطات عصبية Synapses"
+    },
+    {
+     "stem": "٩.Displaced ______ الكسر المرَحَّل Impacted Fracture الكسر المغمور Comminuted Fracture الكسر المسحوق كسر الأطفال ) جزء منحنى والجزء الآخر مكسور ( Greenstick",
+     "options": [
+      {
+       "text": "Infection",
+       "correct": false
+      },
+      {
+       "text": "العقاقير",
+       "correct": false
+      },
+      {
+       "text": "Fracture",
+       "correct": true
+      },
+      {
+       "text": "مُسكِّن",
+       "correct": false
+      }
+     ],
+     "explanation": "التعليل: Displaced Fracture الكسر المرَحَّل Impacted Fracture الكسر المغمور Comminuted Fracture الكسر المسحوق كسر الأطفال ) جزء منحنى والجزء الآخر مكسور ( Greenstick"
+    },
+    {
+     "stem": "١٠.إعياء/ تعب شديد / إجهاد Exhaustion العمل الكتابي Paper work Ailing ______ Hard ship مشقة Interfere with يعوق / يتداخل مع الطلب / الحاجة Demand Downturn كساد Shortfall نقص / قلة ميزانية Budget Afford يتحمل",
+     "options": [
+      {
+       "text": "أخصائي",
+       "correct": false
+      },
+      {
+       "text": "الرئوي",
+       "correct": false
+      },
+      {
+       "text": "مرضي",
+       "correct": true
+      },
+      {
+       "text": "العضوي",
+       "correct": false
+      }
+     ],
+     "explanation": "التعليل: إعياء/ تعب شديد / إجهاد Exhaustion العمل الكتابي Paper work Ailing مرضي Hard ship مشقة Interfere with يعوق / يتداخل مع الطلب / الحاجة Demand Downturn كساد Shortfall نقص / قلة ميزانية Budget Afford يتحمل"
+    },
+    {
+     "stem": "١١.ثنائي الأبعاد وثالثي الأبعاد على التوالي Two-dimensional or Three- dimensional جِل–مادة مساعدة في ______ الموجات الصوتية ) استخدام موضعي ( Gel Unborn child الجنين Endoscopes مناظير يُدْخِل Feed",
+     "options": [
+      {
+       "text": "Fever",
+       "correct": false
+      },
+      {
+       "text": "Health",
+       "correct": false
+      },
+      {
+       "text": "جهاز",
+       "correct": true
+      },
+      {
+       "text": "طبيب",
+       "correct": false
+      }
+     ],
+     "explanation": "التعليل: ثنائي الأبعاد وثالثي الأبعاد على التوالي Two-dimensional or Three- dimensional جِل–مادة مساعدة في جهاز الموجات الصوتية ) استخدام موضعي ( Gel Unborn child الجنين Endoscopes مناظير يُدْخِل Feed"
+    },
+    {
+     "stem": "١٢.يفضل / ______ )حسب الأسبقية( prioritize Complaining of يشتكي من Open wound جرح مفتوح",
+     "options": [
+      {
+       "text": "الأولوية",
+       "correct": true
+      },
+      {
+       "text": "النخامية",
+       "correct": false
+      },
+      {
+       "text": "الخارجية",
+       "correct": false
+      },
+      {
+       "text": "الوقائية",
+       "correct": false
+      }
+     ],
+     "explanation": "التعليل: يفضل / الأولوية )حسب الأسبقية( prioritize Complaining of يشتكي من Open wound جرح مفتوح"
+    }
+   ],
+   "summary": "الملخصنسخمولّد من نص المحاضرة — وضع بدون مفتاحO ) Medical that given via mouth العالج عبر المستقيم ( P.Medical Terminology – ALQunfudah Institute Page 1 Medical TerminologyBook 1 - Unit 1Hospital departments أقسام المستشفى قسم الأطفال Pediatrics قسم الأجنّـة Obstetrics قسم الأشعة Radiology قسم دراسة الأمراض Pathology قسم الجراحة Surgery Cardiology قسم القلب Dermatology قسم الجلدية Orthopedics قسم العظام قسم الطوارئ Emergency الصيدلية PharmacyRadiologist طبيب الأشعةأخصائي علم الأمراض PathologistCardiologist طبيب القلبGeneral practitioner ممارس عام أو طبيب عام Pharmacist صيدليBook 1 - Unit 3Hospital equipment معدات المستشفى Medical supplies الأدوات الطبية الكرسي المتحرك Wheelchair Doctor Hypo 2 Medical Terminology – ALQunfudah Institute Page 2 Pressure mattresses الفراش الطبي مالبس المريض Gown القسطرة Bedpans Syringes الإبر وعاء به الإبر المستخدمة Sharp containerالشاش GauzeBiohazard waste container وعاء حفظ المخلفات الخطرة اسطوانة الأكسجين Oxygen tankالورك Hipالإصابات الرياضية الشائعة Common sports injuries Broken wrist كسر المعصم التواءالكوع Elbow sprain التواء Sprain X-Ray أشعة Scratches = scrapes خربشة – خدوش Bruising كدمات Pain ألم A deep cut جرح عميقالظهر BackMedical Terminology – ALQunfudah Institute Page 3 عظمة الفخذ Groin Shoulder blade عظمة الكتف Abdomen البطن الصدر Chest Pelvis الحوض الرأس Headالأنف Noseمراكز أو أعضاء الإحساس Sensory organs يتحرى أو يكتشف الصوت Detect soundMinor طفيفGuardian signature توقيع ولي الأمر رقم هاتف المنزل Home phone Occur = Happen يحدث Describe يصف Injury إصابة Accident حادثBook 1 - Unit 7Respiratory system الجهاز التنفسي Doctor Hypo 4 Medical Terminology – ALQunfudah Institute Page 4 Disease = Ailment مرضBook 1 - Unit 8Circulatory system الجهاز الدوريالصمام ValvePulmonary artery الشريان الرئوي الشريان الأورطي Aortaالوريد الأجوف Vena ",
+   "glossary": "مسرد المصطلحاتنسخمولّد من نص المحاضرة — وضع بدون مفتاحTest results نتائج الفحصالزاللنوع من البروتين العضوي Albumin أحد مخلفات الأيض أو االستقالب )الكرياتينين( Creatinine فشل أو قصور كلوي Renal Failure Progressing يتطور ) المرض ( معدل رشح الكبيبة وهي وحدة تركيب الكِليَة GFR glomerular Filtration rate"
+  },
+  "resultsText": "اكتملت المعالجة\n\nDoctor Hypo 1\n\n٢٠٬٣٦١ حرفًا · ٥ أقسام · بدون مفتاح — استخراج مباشر\n\n٤\nتمت المعالجة\nالخريطة الذهنية\n٢٦\nبطاقات ملء الفراغ\n١٢\nالملخص\n٨٦\nمسرد المصطلحات\n١\nMarkdown — تصدير الكل\nWord — تصدير الكل\nPDF (نص قابل للتحديد)\nطباعة\nتنزيل الكل (.zip)\nالخريطة الذهنية\nمخطط\nقائمة\nنسخ المخطط\n\nمولّد من نص المحاضرة — وضع بدون مفتاح\n\nاطوِ الكل\nافتح الكل\nDoctor Hypo 1−\nMedical Terminology – ALQunfudah Institute Page 1 Medical Terminology\nBook 1\nBook 1 - Unit 1−\nHospital departments أقسام المستشفى قسم الأطفال Pediatrics قسم الأجنّـة Obstetrics قسم الأشعة Radiology قسم دراسة الأمراض Pathology قسم الجراحة Surgery Cardiology قسم القلب Dermatology قسم الجلدية Orthopedics قسم العظام قسم الطوارئ Emergency الصيدلية Pharmacy\nBook 1 - Unit 2−\nPediatrician طبيب الأطفال\nObstetrician طبيب التوليد\nHospital staff كادر المستشفى\nRadiologist طبيب الأشعة−\nأخصائي علم الأمراض Pathologist\nCardiologist طبيب القلب−\nGeneral practitioner ممارس عام أو طبيب عام Pharmacist صيدلي\nDermatologist طبيب الجلدية\nLab Technician فني المختبر−\nAnesthesiologist طبيب التخدير\nBook 1 - Unit 3−\nHospital equipment معدات المستشفى Medical supplies الأدوات الطبية الكرسي المتحرك Wheelchair Doctor Hypo 2 Medical Terminology – ALQunfudah Institute Page 2 Pressure mattresses الفراش الطبي مالبس المريض Gown القسطرة Bedpans Syringes الإبر وعاء به الإبر المستخدمة Sharp container\nالشاش Gauze−\nالقفازات المطاطية Latex gloves\nBiohazard waste container وعاء حفظ المخلفات الخطرة اسطوانة الأكسجين Oxygen tank\nBook 1 - Unit 4−\nParts of the body أجزاء الجسم\nHand يد\nالورك Hip−\nالإصابات الرياضية الشائعة Common sports injuries Broken wrist كسر المعصم التواءالكوع Elbow sprain التواء Sprain X-Ray أشعة Scratches = scrapes خربشة – خدوش Bruising كدمات Pain ألم A deep cut جرح عميق\n\nاضغط عقدة لطيّها أو فتحها. اسحب للتحريك، وقرّب بإصبعين للتكبير."
+ },
+ "errors": [],
+ "files": [
+  "doctor-hypo-1-all-202220.pdf",
+  "doctor-hypo-1-all-202544.pdf"
+ ]
+}

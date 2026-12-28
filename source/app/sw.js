@@ -14,36 +14,28 @@
  * first use, so a student who opened the app once online and then went offline
  * hit a failed engine load the first time they uploaded a PDF.
  */
-const VERSION = '9772bf35e593';
+const VERSION = '__A17_VERSION__';
 const CACHE = 'a17-' + VERSION;
-const SHELL = ["./","manifest.webmanifest","boot.js","icon-192.png","icon-512.png","camera.js","ocr.js"];
+const SHELL = __A17_SHELL__;
 // Warmed after activation (best effort): the PDF export fonts. Never part of install,
 // so a first visit does not pay for them.
-const DEFERRED = ["vendor-DejaVuSans.ttf","vendor-NotoSansArabic-Regular.ttf","vendor-bidi.min.js","vendor-fontkit.umd.min.js"];
+const DEFERRED = __A17_DEFERRED__;
 // The file engines, warmed after activation in the same pass. Paths are listed for
 // both layouts: the flat build renames 'vendor/x.js' to 'vendor-x.js', and sw.js is
 // written as-is, so the layout is detected from the stamped DEFERRED list below.
 const ENGINES_FLAT = [
-  "vendor-pdf.min.js",
-  "vendor-pdf.worker.min.js",
-  "vendor-mammoth.browser.min.js",
-  "vendor-jszip.min.js",
-  "vendor-jscanify.js",
-  "vendor-ocr-ara.traineddata.gz",
-  "vendor-ocr-core-simd-lstm.wasm.js",
-  "vendor-ocr-tesseract.min.js",
-  "vendor-ocr-worker.min.js"
+  'vendor-pdf.min.js',
+  'vendor-pdf.worker.min.js',
+  'vendor-mammoth.browser.min.js',
+  'vendor-jszip.min.js',
+  'vendor-jscanify.js'
 ];
 const ENGINES_DIR = [
-  "./vendor/pdf.min.js",
-  "./vendor/pdf.worker.min.js",
-  "./vendor/mammoth.browser.min.js",
-  "./vendor/jszip.min.js",
-  "./vendor/jscanify.js",
-  "./vendor/ocr-ara.traineddata.gz",
-  "./vendor/ocr-core-simd-lstm.wasm.js",
-  "./vendor/ocr-tesseract.min.js",
-  "./vendor/ocr-worker.min.js"
+  './vendor/pdf.min.js',
+  './vendor/pdf.worker.min.js',
+  './vendor/mammoth.browser.min.js',
+  './vendor/jszip.min.js',
+  './vendor/jscanify.js'
 ];
 const DOCUMENT_KEY = SHELL[0];
 const NETWORK_TIMEOUT = 3500;

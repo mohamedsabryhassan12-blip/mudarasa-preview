@@ -1,0 +1,65 @@
+[
+ {
+  "label": "f4",
+  "opened": "extracted",
+  "title": {
+   "ok": true,
+   "why": "«الدييمعجرن»"
+  },
+  "summary": {
+   "ok": true,
+   "why": "«والكتابة - اختصارا- تحويل الأصوات اللغوية إلى رموز معروفة مجتمععليهاء …»"
+  },
+  "blanks": {
+   "ok": true,
+   "why": "12 cards, every answer is a content word with an explanation"
+  },
+  "readable": {
+   "ok": false,
+   "why": "41% of 291 tokens look like noise"
+  },
+  "pass": false
+ },
+ {
+  "label": "f4-a1b",
+  "opened": "extracted",
+  "title": {
+   "ok": true,
+   "why": "«و 6 6شكشك»"
+  },
+  "summary": {
+   "ok": false,
+   "why": "opens with a bullet or fragment: «- نَخْوٌ: ايُمُن الل حَضْرَ ابْنْ زَيدِوابنتةُ 1 2ب روا ا وَامْر أَتَه»"
+  },
+  "blanks": {
+   "ok": true,
+   "why": "11 cards, every answer is a content word with an explanation"
+  },
+  "readable": {
+   "ok": false,
+   "why": "50% of 313 tokens look like noise"
+  },
+  "pass": false
+ },
+ {
+  "label": "f4-a2",
+  "opened": "extracted",
+  "title": {
+   "ok": true,
+   "why": "«فَلَمَا سَعَيْتُ إلىشرح لغ لخر خا رصقايلاع مِنْ خلال تأليفىلِسلسلَة:»"
+  },
+  "summary": {
+   "ok": false,
+   "why": "no sentence ends in the first 320 chars: «للَّهُمْ َكِنْهَا في الفِْمَوْسٍ الأَعْلَى مِنّالجن رسال إلىأشي“ والحَ»"
+  },
+  "blanks": {
+   "ok": true,
+   "why": "11 cards, every answer is a content word with an explanation"
+  },
+  "readable": {
+   "ok": false,
+   "why": "44% of 373 tokens look like noise"
+  },
+  "pass": false
+ }
+]

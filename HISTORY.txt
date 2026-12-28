@@ -1,0 +1,11 @@
+33b3ee1 pristine
+a4dbe2a patch1 storage/local
+270d01e patch2 pdf export
+0140c0f patch3 bidi/text
+6839fa1 p4 merge + pua bullet fix
+7dd3072 text blocks fix (hand-applied hunks)
+c24c6d0 text supersede (v3, clean)
+026960d entry-paths v3 merged
+aa54a41 patch5 OCR assets + build stamps engines, dead tesseract removed
+6de3257 narrow warm, honest offline wording, version stamp after sw.js
+df64fc6 build-report: describe the shipped OCR assets and the warm set; carry the real version

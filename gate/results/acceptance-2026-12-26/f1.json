@@ -1,0 +1,302 @@
+{
+ "label": "f1",
+ "url": "https://mohamedsabryhassan12-blip.github.io/mudarasa-preview/",
+ "fixture": "/workspace/a17/gate/fixtures/f1-ppt-lecture.pdf",
+ "bootMs": 390,
+ "steps": [],
+ "extractMs": 6079,
+ "extractState": "extracted",
+ "title": "Fluid, Electrolyte, and Acid-Base",
+ "previewChars": 0,
+ "ocrButtonVisible": true,
+ "genMs": 1017,
+ "generated": true,
+ "outputs": {
+  "tabs": [
+   "الخريطة الذهنية\n٢١",
+   "بطاقات ملء الفراغ\n١٢",
+   "الملخص\n٥١",
+   "مسرد المصطلحات\n٢",
+   "جدول القيم والأرقام\n٥"
+  ],
+  "panels": {
+   "mindmap": "الخريطة الذهنية\nمخطط\nقائمة\nنسخ المخطط\n\nمولّد من نص المحاضرة — وضع بدون مفتاح\n\nاطوِ الكل\nافتح الكل\nFluid, Electrolyte, and Acid-Base−\nBalance−\nGhonem Elsayed Ghonem Medical Surgical Nursing Faculty of Nursing- S\nDr- Shereen Abd El-Moniem Ahmed Dr\nIntroduction−\nFluid, electrolyte, and acid-base balances within the body maintain the health and function of all body systems\nIn this chapter, you will learn how the body normally maintains fluid, electrolyte, and acid-base balance\nFluid surrounds all the cells in the body and is also inside cells\nCharacteristics of Body Fluids−\nFluid composition (electrolyte concentration) Degree of acidity = pH\nFluid = Water that contains dissolved or suspended substances such as glucose, mineral salts, and\nFluid concentration = Osmolality\nOverview OF Body Fluids−\n● accounts 60% of the total body weight in adult\n3 Cells :- which are also located in body fluids are the basic functional units of all living tissue e\nCations are positively charged ions – Anions are negatively charged electrolytes\nFluids−\nAverage fluid intake and output usually is about 2500 m l over a 24-hr period Location and Movement of Water and Electrolytes Intracellular Fluid (ICF) = Fluids within cells ● ~2/3 of total body⬤ water ■ 40% of the total body weight Extracellular Fluid (ECF) = Fluid outside of cells ● ~1/3 of total body water, 20% of the total body weight Three divisions\nTotal body fluid is 60% of the body weight\nInterstitial fluids are the fluids between cells and outside the blood vessels\nElectrolytes and Ions\n\nاضغط عقدة لطيّها أو فتحها. اسحب للتحريك، وقرّب بإصبعين للتكبير.",
+   "mcq": "بطاقات ملء الفراغقائمةبطاقات مراجعةأظهر كل الإجاباتنسخمولّد من نص المحاضرة — وضع بدون مفتاح١.● ______ or lung cannot compensate for itself.أKidneyبdirectجincreaseدfailأظهر الإجابةالتعليل: ● Kidney or lung cannot compensate for itself.٢.– ______, if the underlying condition is not corrected, these compensatory mechanisms will fail.أHoweverبincreasedجincreaseدassistأظهر الإجابةالتعليل: – However, if the underlying condition is not corrected, these compensatory mechanisms will fail.٣.– Age: very ______ and old at risk – Environment: excessively hot?أyoungبherbalجcounterدhistoryأظهر الإجابةالتعليل: – Age: very young and old at risk – Environment: excessively hot?٤.– ______ patients with chronic conditions about risk factors and signs and symptoms of imbalances.أTeachبEnteralجcareدeffectأظهر الإجابةالتعليل: – Teach patients with chronic conditions about risk factors and signs and symptoms of imbalances.٥.9 ______ :- is the r e t u r n of an abnormal pH to a normal pH.أCompensationبHypokalemiaجHypercalcemiaدHypocalcemiaأظهر الإجابةالتعليل: 9 Compensation :- is the r e t u r n of an abnormal pH to a normal pH.٦.– ______ average values for ABG interpretationأAssumedبexceptجGasesدArterialأظهر الإجابةالتعليل: – Assumed average values for ABG interpretation٧.– 24-______ I&O: compare intake versus output – Intake includes all liquids eaten, drunk, or received through IV.أhourبwoundجitselfدvaluesأظهر الإجابةالتعليل: – 24-hour I&O: compare intake versus output – Intake includes all liquids eaten, drunk, or received through IV.٨.– ______ surgery (physiological stress) – Gastrointestinal output – Acute illness or trauma ● Respiratory disorders ● Burns ● Trauma – Chronic illness ● Cancer ● Heart failure ● Oliguric renal diseaseأRecentبvesselsجoccurدZinkأظهر الإجابةالتعليل: – Recent surg",
+   "__questions": [
+    {
+     "stem": "١.● ______ or lung cannot compensate for itself.",
+     "options": [
+      {
+       "text": "Kidney",
+       "correct": true
+      },
+      {
+       "text": "direct",
+       "correct": false
+      },
+      {
+       "text": "increase",
+       "correct": false
+      },
+      {
+       "text": "fail",
+       "correct": false
+      }
+     ],
+     "explanation": "التعليل: ● Kidney or lung cannot compensate for itself."
+    },
+    {
+     "stem": "٢.– ______, if the underlying condition is not corrected, these compensatory mechanisms will fail.",
+     "options": [
+      {
+       "text": "However",
+       "correct": true
+      },
+      {
+       "text": "increased",
+       "correct": false
+      },
+      {
+       "text": "increase",
+       "correct": false
+      },
+      {
+       "text": "assist",
+       "correct": false
+      }
+     ],
+     "explanation": "التعليل: – However, if the underlying condition is not corrected, these compensatory mechanisms will fail."
+    },
+    {
+     "stem": "٣.– Age: very ______ and old at risk – Environment: excessively hot?",
+     "options": [
+      {
+       "text": "young",
+       "correct": true
+      },
+      {
+       "text": "herbal",
+       "correct": false
+      },
+      {
+       "text": "counter",
+       "correct": false
+      },
+      {
+       "text": "history",
+       "correct": false
+      }
+     ],
+     "explanation": "التعليل: – Age: very young and old at risk – Environment: excessively hot?"
+    },
+    {
+     "stem": "٤.– ______ patients with chronic conditions about risk factors and signs and symptoms of imbalances.",
+     "options": [
+      {
+       "text": "Teach",
+       "correct": true
+      },
+      {
+       "text": "Enteral",
+       "correct": false
+      },
+      {
+       "text": "care",
+       "correct": false
+      },
+      {
+       "text": "effect",
+       "correct": false
+      }
+     ],
+     "explanation": "التعليل: – Teach patients with chronic conditions about risk factors and signs and symptoms of imbalances."
+    },
+    {
+     "stem": "٥.9 ______ :- is the r e t u r n of an abnormal pH to a normal pH.",
+     "options": [
+      {
+       "text": "Compensation",
+       "correct": true
+      },
+      {
+       "text": "Hypokalemia",
+       "correct": false
+      },
+      {
+       "text": "Hypercalcemia",
+       "correct": false
+      },
+      {
+       "text": "Hypocalcemia",
+       "correct": false
+      }
+     ],
+     "explanation": "التعليل: 9 Compensation :- is the r e t u r n of an abnormal pH to a normal pH."
+    },
+    {
+     "stem": "٦.– ______ average values for ABG interpretation",
+     "options": [
+      {
+       "text": "Assumed",
+       "correct": true
+      },
+      {
+       "text": "except",
+       "correct": false
+      },
+      {
+       "text": "Gases",
+       "correct": false
+      },
+      {
+       "text": "Arterial",
+       "correct": false
+      }
+     ],
+     "explanation": "التعليل: – Assumed average values for ABG interpretation"
+    },
+    {
+     "stem": "٧.– 24-______ I&O: compare intake versus output – Intake includes all liquids eaten, drunk, or received through IV.",
+     "options": [
+      {
+       "text": "hour",
+       "correct": true
+      },
+      {
+       "text": "wound",
+       "correct": false
+      },
+      {
+       "text": "itself",
+       "correct": false
+      },
+      {
+       "text": "values",
+       "correct": false
+      }
+     ],
+     "explanation": "التعليل: – 24-hour I&O: compare intake versus output – Intake includes all liquids eaten, drunk, or received through IV."
+    },
+    {
+     "stem": "٨.– ______ surgery (physiological stress) – Gastrointestinal output – Acute illness or trauma ● Respiratory disorders ● Burns ● Trauma – Chronic illness ● Cancer ● Heart failure ● Oliguric renal disease",
+     "options": [
+      {
+       "text": "Recent",
+       "correct": true
+      },
+      {
+       "text": "vessels",
+       "correct": false
+      },
+      {
+       "text": "occur",
+       "correct": false
+      },
+      {
+       "text": "Zink",
+       "correct": false
+      }
+     ],
+     "explanation": "التعليل: – Recent surgery (physiological stress) – Gastrointestinal output – Acute illness or trauma ● Respiratory disorders ● Burns ● Trauma – Chronic illness ● Cancer ● Heart failure ● Oliguric renal disease"
+    },
+    {
+     "stem": "٩.______ Elsayed Ghonem Medical Surgical Nursing Faculty of Nursing- S.",
+     "options": [
+      {
+       "text": "Ghonem",
+       "correct": true
+      },
+      {
+       "text": "Shereen",
+       "correct": false
+      },
+      {
+       "text": "Prof",
+       "correct": false
+      },
+      {
+       "text": "Moniem",
+       "correct": false
+      }
+     ],
+     "explanation": "التعليل: Ghonem Elsayed Ghonem Medical Surgical Nursing Faculty of Nursing- S."
+    },
+    {
+     "stem": "١٠.______ receptors stimulating ADH production and release.",
+     "options": [
+      {
+       "text": "hypothalamus",
+       "correct": true
+      },
+      {
+       "text": "concentrations",
+       "correct": false
+      },
+      {
+       "text": "IMPORTANCE",
+       "correct": false
+      },
+      {
+       "text": "concentration",
+       "correct": false
+      }
+     ],
+     "explanation": "التعليل: hypothalamus receptors stimulating ADH production and release."
+    },
+    {
+     "stem": "١١.– it is ______ measured in milliequivelants per liter ( mEq /L) 2 Minerals :- are constituents of all body tissues and are important in maintaining physiological process e.",
+     "options": [
+      {
+       "text": "usually",
+       "correct": true
+      },
+      {
+       "text": "women",
+       "correct": false
+      },
+      {
+       "text": "edium",
+       "correct": false
+      },
+      {
+       "text": "metabolic",
+       "correct": false
+      }
+     ],
+     "explanation": "التعليل: – it is usually measured in milliequivelants per liter ( mEq /L) 2 Minerals :- are constituents of all body tissues and are important in maintaining physiological process e."
+    },
+    {
+     "stem": "١٢.– These ______ mechanisms do not correct the problem, but they assist the body in adapting.",
+     "options": [
+      {
+       "text": "compensatory",
+       "correct": true
+      },
+      {
+       "text": "compensates",
+       "correct": false
+      },
+      {
+       "text": "accumulate",
+       "correct": false
+      },
+      {
+       "text": "consciousness",
+       "correct": false
+      }
+     ],
+     "explanation": "التعليل: – These compensatory mechanisms do not correct the problem, but they assist the body in adapting."
+    }
+   ],
+   "summary": "الملخصنسخمولّد من نص المحاضرة — وضع بدون مفتاح●– MagnesiumHypomagnesemia (Mg2+) – Hypermagnesemia Overview of Body Acid-base- 4 ❖ Key definitions:- 1- A n Acid :- is a molcular ion that can release H+ ion into solution. 3 Acidosis :- is the state of excess addition of H+ ion o r less of basic ion to solutions.Fluid, Electrolyte, and Acid-BaseBalanceGhonem Elsayed Ghonem Medical Surgical Nursing Faculty of Nursing- S.IntroductionYou also will learn how imbalances develop; how various fluid, electrolyte, and acid-base imbalances affect patients; and ways to help patients maintain or restore balance safely.Characteristics of Body FluidsFluid = Water that contains dissolved or suspended substances such as glucose, mineral salts, and.Overview OF Body Fluidsit is usually measured in milliequivelants per liter ( mEq /L) 2 Minerals :- are constituents of all body tissues and are important in maintaining physiological process e.FluidsTranscellular fluids are secreted by epithelial cells and include cerebrospinal, pleural, peritoneal, and synovial fluids.● Electrolytes (mineral salts)Compounds that separate into ions (charged particles) when they dissolve in water● Ions (charged particles)If you put table salt (NaCl) in water, it separates into Na+ and Cl−.best describe Extracellular fluids?in blood plasma found in the vascularsystemoutside of the cells ~1/3 of total bodywaterAre the fluids between cells and outside the blood vessels.Types of fluidIn their presence, water is drawn out of the cell, causing it to shr ink.Body Fluid and electrolytes regulationThe methods by which water and solutes move inthe body are calledosmosis, diffusion, filtration, and active transportOsmosis⚫ When two solutions of different concentrations are separated by a semi-permeable membrane ⚫ the solut",
+   "glossary": "مسرد المصطلحاتنسخمولّد من نص المحاضرة — وضع بدون مفتاحIntroductionFluidssecreted by epithelial cells and include cerebrospinal, pleural, peritoneal, and synovial fluids.T ransportActive transportthe movement of solutes across cell membranes from a less concentrated solution to a more concentrated one.",
+   "values": "جدول القيم والأرقامنسخمولّد من نص المحاضرة — وضع بدون مفتاحالقيمةالوحدةالسياقالقسم٦٠%● accounts ٦٠% of the total body weight in adult, and ٨٠% in infant ● men have body fluid than women ● obese people have less than thin peopleOverview OF Body Fluids٨٠%● accounts ٦٠% of the total body weight in adult, and ٨٠% in infant ● men have body fluid than women ● obese people have less than thin peopleOverview OF Body Fluids٦٠%Total body fluid is ٦٠% of the body weightFluids٣%A ٣% sodium chloride solution is hypertonicTypes of fluid٤٥%٤٥% sodium chloride has a lower concentration of solute than plasmaTypes of fluid"
+  },
+  "resultsText": "اكتملت المعالجة\n\nFluid, Electrolyte, and Acid-Base\n\n١٧٬٠٠٢ حرفًا · ٤ أقسام · بدون مفتاح — استخراج مباشر\n\n٥\nتمت المعالجة\nالخريطة الذهنية\n٢١\nبطاقات ملء الفراغ\n١٢\nالملخص\n٥١\nمسرد المصطلحات\n٢\nجدول القيم والأرقام\n٥\nMarkdown — تصدير الكل\nWord — تصدير الكل\nPDF (نص قابل للتحديد)\nطباعة\nتنزيل الكل (.zip)\nالخريطة الذهنية\nمخطط\nقائمة\nنسخ المخطط\n\nمولّد من نص المحاضرة — وضع بدون مفتاح\n\nاطوِ الكل\nافتح الكل\nFluid, Electrolyte, and Acid-Base−\nBalance−\nGhonem Elsayed Ghonem Medical Surgical Nursing Faculty of Nursing- S\nDr- Shereen Abd El-Moniem Ahmed Dr\nIntroduction−\nFluid, electrolyte, and acid-base balances within the body maintain the health and function of all body systems\nIn this chapter, you will learn how the body normally maintains fluid, electrolyte, and acid-base balance\nFluid surrounds all the cells in the body and is also inside cells\nCharacteristics of Body Fluids−\nFluid composition (electrolyte concentration) Degree of acidity = pH\nFluid = Water that contains dissolved or suspended substances such as glucose, mineral salts, and\nFluid concentration = Osmolality\nOverview OF Body Fluids−\n● accounts 60% of the total body weight in adult\n3 Cells :- which are also located in body fluids are the basic functional units of all living tissue e\nCations are positively charged ions – Anions are negatively charged electrolytes\nFluids−\nAverage fluid intake and output usually is about 2500 m l over a 24-hr period Location and Movement of Water and Electrolytes Intracellular Fluid (ICF) = Fluids within cells ● ~2/3 of total body⬤ water ■ 40% of the total body weight Extracellular Fluid (ECF) = Fluid outside of cells ● ~1/3 of total body water, 20% of the total body weight Three divisions\nTotal body fluid is 60% of the body weight\nInterstitial fluids are the fluids between cells and outside the blood vessels\nElectrolytes and Ions\n\nاضغط عقدة لطيّها أو فتحها. اسحب للتحريك، وقرّب بإصبعين للتكبير."
+ },
+ "errors": [],
+ "files": [
+  "fluid-electrolyte-and-acid-base-all-202306.pdf",
+  "fluid-electrolyte-and-acid-base-all-202532.pdf"
+ ]
+}

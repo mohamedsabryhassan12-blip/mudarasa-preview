@@ -76,7 +76,7 @@
     if (!pdfLoading) {
       var wantedWorker = pdfFacade.GlobalWorkerOptions.workerSrc;
       handOver('pdfjsLib', undefined); // let pdf.js install its own global
-      pdfLoading = inject('vendor-pdf.min.js', 'pdfjsLib').then(function (lib) {
+      pdfLoading = inject('vendor/pdf.min.js', 'pdfjsLib').then(function (lib) {
         pdfReal = lib || w.pdfjsLib || null;
         if (pdfReal && pdfReal.GlobalWorkerOptions && !pdfReal.GlobalWorkerOptions.workerSrc && wantedWorker) {
           pdfReal.GlobalWorkerOptions.workerSrc = wantedWorker;
@@ -103,7 +103,7 @@
   function loadMammoth() {
     if (!mammothLoading) {
       handOver('mammoth', undefined);
-      mammothLoading = inject('vendor-mammoth.browser.min.js', 'mammoth').then(function (lib) {
+      mammothLoading = inject('vendor/mammoth.browser.min.js', 'mammoth').then(function (lib) {
         mammothReal = lib || w.mammoth || null;
         handOver('mammoth', mammothReal);
         return mammothReal;
@@ -127,7 +127,7 @@
   function loadJsZip() {
     if (!jszipLoading) {
       handOver('JSZip', undefined);
-      jszipLoading = inject('vendor-jszip.min.js', 'JSZip').then(function (lib) {
+      jszipLoading = inject('vendor/jszip.min.js', 'JSZip').then(function (lib) {
         jszipReal = lib || w.JSZip || null;
         handOver('JSZip', jszipReal);
         return jszipReal;

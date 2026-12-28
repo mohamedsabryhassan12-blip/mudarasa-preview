@@ -1,0 +1,32 @@
+/* A17 performance layer — boot state and layout stability. Loaded after styles.css. */
+
+/* ---- work card: says "getting ready" until the app is really wired ---- */
+.card.work-card{position:relative}
+.boot-veil{
+  position:absolute;inset:0;z-index:3;display:none;align-items:center;justify-content:center;gap:10px;
+  padding:16px;border-radius:var(--radius);background:rgba(252,251,247,.93);color:var(--muted);
+  font-size:.85rem;text-align:center;
+}
+html.app-booting .boot-veil{display:flex}
+html.app-booting #workCard{pointer-events:none}
+.boot-dot{width:9px;height:9px;border-radius:50%;background:var(--primary);flex:none;animation:a17-pulse 1s ease-in-out infinite}
+@keyframes a17-pulse{0%,100%{opacity:.25;transform:scale(.75)}50%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){.boot-dot{animation:none;opacity:.8}}
+
+/* ---- layout stability: state restored at boot must not move painted content ----
+   The markup ships Arabic; an English visitor's text is swapped in at boot. Until that
+   swap lands those blocks stay in flow but unpainted, so nothing jumps when it does. */
+html.app-booting #library{visibility:hidden}
+html.app-booting[data-boot-lang="en"] .site-header,
+html.app-booting[data-boot-lang="en"] .hero,
+html.app-booting[data-boot-lang="en"] #how,
+html.app-booting[data-boot-lang="en"] .site-footer{visibility:hidden}
+
+/* the language button swaps "English" for "العربية": reserve the wider label */
+.header-actions{min-height:38px}
+.lang-btn{min-width:104px;justify-content:center}
+
+/* the claims list and the work card are the two blocks the first paint depends on:
+   reserve their height so a later state change cannot move the hero or the card */
+.claims{min-height:78px}
+@media (min-width:641px){.claims{min-height:64px}}

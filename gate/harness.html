@@ -1,0 +1,58 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>a17 gate harness</title>
+<script src="/vendor/pdf.min.js"></script>
+<script src="/vendor/mammoth.browser.min.js"></script>
+<script src="/vendor/jszip.min.js"></script>
+<script>window.A17_PDF_WORKER_URL = '/vendor/pdf.worker.min.js';</script>
+<script type="module">
+import { extractFile } from '/assets/extract.js';
+import { localValues, localGlossary, localSummary } from '/assets/generate.js';
+import { makeTextPdf } from '/assets/export.js';
+
+async function b64(bytes) {
+  let s = '';
+  const CH = 0x8000;
+  for (let i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+  return btoa(s);
+}
+
+window.runGate = async function (name) {
+  const res = await fetch('/fx/' + encodeURIComponent(name));
+  const buf = await res.arrayBuffer();
+  const file = new File([buf], name, { type: '' });
+  const out = { name, bytes: buf.byteLength };
+  try {
+    const r = await extractFile(file, { lang: 'ar' });
+    out.text = r.text || '';
+    out.title = r.title || '';
+    out.pages = r.pages || null;
+    out.kind = r.kind || null;
+    out.blocks = (r.blocks || []).map((b) => ({ type: b.type, text: b.text }));
+    out.sections = (r.sections || []).length;
+    try { out.values = localValues(r.blocks || [], 'ar'); } catch (e) { out.valuesErr = String(e && e.message || e); }
+    try { out.glossary = localGlossary(r.blocks || [], 'ar'); } catch (e) { out.glossaryErr = String(e && e.message || e); }
+    try {
+      const state = {
+        lang: 'ar',
+        meta: { mode: 'local' },
+        lecture: { title: r.title || name, blocks: r.blocks || [], text: r.text || '' },
+        outputs: {
+          summary: localSummary(r.blocks || [], 'ar'),
+          glossary: localGlossary(r.blocks || [], 'ar'),
+          values: localValues(r.blocks || [], 'ar')
+        }
+      };
+      const pdf = await makeTextPdf(state, ['summary']);
+      const bytes = new Uint8Array(await new Response(pdf).arrayBuffer());
+      out.pdfLen = bytes.length;
+      out.pdfB64 = await b64(bytes);
+    } catch (e) { out.pdfErr = String(e && e.message || e); }
+  } catch (e) {
+    out.err = String(e && e.message || e);
+    out.errName = e && e.name;
+  }
+  return out;
+};
+window.__ready = true;
+</script>
